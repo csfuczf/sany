@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>借件意向单详情-厂端PC版v0.1</title>
+    <style>
+        :root {
+            --color-primary: #1A6FF5;
+            --color-success: #10B981;
+            --color-warning: #F59E0B;
+            --color-danger: #EF4444;
+            --color-text-primary: #1E293B;
+            --color-text-secondary: #64748B;
+            --color-text-tertiary: #94A3B8;
+            --color-border: #E2E8F0;
+            --color-border-light: #F1F5F9;
+            --color-bg-white: #FFFFFF;
+            --color-bg-page: #F8FAFC;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            --font-mono: 'SF Mono', 'JetBrains Mono', 'Menlo', monospace;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font-family);
+            background: var(--color-bg-page);
+            color: var(--color-text-primary);
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .page-container {
+            width: 100%;
+            max-width: 1340px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--color-text-tertiary);
+        }
+        .page-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all .18s;
+            font-family: inherit;
+        }
+        .btn-outline {
+            background: #fff;
+            border-color: var(--color-border);
+            color: var(--color-text-secondary);
+        }
+        .btn-outline:hover {
+            border-color: #CBD5E1;
+            color: var(--color-text-primary);
+            background: #F8FAFC;
+        }
+        .btn-primary {
+            background: var(--color-primary);
+            color: #fff;
+            border-color: var(--color-primary);
+        }
+        .btn-primary:hover {
+            background: #155ED4;
+        }
+        .btn-danger {
+            background: var(--color-danger);
+            color: #fff;
+            border-color: var(--color-danger);
+        }
+        .btn-danger:hover {
+            background: #DC2626;
+        }
+        .btn-warning {
+            background: var(--color-warning);
+            color: #fff;
+            border-color: var(--color-warning);
+        }
+        .btn-warning:hover {
+            background: #D97706;
+        }
+        .btn-success {
+            background: var(--color-success);
+            color: #fff;
+            border-color: var(--color-success);
+        }
+        .btn-success:hover {
+            background: #059669;
+        }
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 12px;
+            border-radius: 5px;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-danger {
+            background: #FEF2F2;
+            color: #DC2626;
+            border: 1px solid #FECACA;
+        }
+        .badge-warning {
+            background: #FFFBEB;
+            color: #D97706;
+            border: 1px solid #FDE68A;
+        }
+        .badge-success {
+            background: #ECFDF5;
+            color: #059669;
+            border: 1px solid #A7F3D0;
+        }
+        .badge-info {
+            background: #EBF3FE;
+            color: #1A6FF5;
+            border: 1px solid #BFDBFE;
+        }
+        .badge-neutral {
+            background: #F1F5F9;
+            color: #64748B;
+            border: 1px solid #E2E8F0;
+        }
+        .alert-banner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            background: #FEF2F2;
+            border: 1.5px solid #FECACA;
+            font-size: 14px;
+            color: #991B1B;
+            flex-wrap: wrap;
+        }
+        /* 新增收货信息卡片样式 */
+        .recipient-info-card {
+            background: #FFFFFF;
+            border-left: 4px solid var(--color-primary);
+            border-radius: var(--radius-md);
+            padding: 14px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-border);
+            border-left-width: 4px;
+            font-size: 13px;
+        }
+        .recipient-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-text-primary);
+            background: #F8FAFC;
+            padding: 4px 12px 4px 8px;
+            border-radius: 40px;
+            line-height: 1.4;
+        }
+        .recipient-info-item strong {
+            font-weight: 600;
+            color: var(--color-text-secondary);
+        }
+        .recipient-info-item .info-text {
+            font-weight: 500;
+            color: #1E293B;
+        }
+        @media (max-width: 640px) {
+            .recipient-info-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .recipient-info-item {
+                width: 100%;
+                border-radius: var(--radius-sm);
+            }
+        }
+        .remark-input-area {
+            margin-top: 20px;
+            background: #F9FAFB;
+            padding: 16px;
+            border-radius: 12px;
+        }
+        .remark-input-area label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .remark-input-area textarea {
+            width: 100%;
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            resize: vertical;
+        }
+        .remark-card {
+            background: #FFFBEB;
+            border-left: 5px solid var(--color-warning);
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+        }
+        .remark-card .remark-label {
+            font-weight: 700;
+            color: #B45309;
+            min-width: 56px;
+        }
+        .remark-card .remark-text {
+            color: #92400E;
+            line-height: 1.4;
+            flex: 1;
+        }
+        .collapsible-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        .collapsible-card summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--color-border-light);
+            background: #F8FAFC;
+            cursor: pointer;
+            list-style: none;
+            font-size: 14px;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+        .collapsible-card summary .card-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .collapsible-card summary .accordion-icon {
+            width: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .2s;
+            color: var(--color-text-tertiary);
+            margin-left: auto;
+        }
+        .collapsible-card[open] summary .accordion-icon {
+            transform: rotate(90deg);
+        }
+        .collapsible-card .card-body {
+            padding: 20px 24px;
+            overflow: visible;
+        }
+        
+        /* ---------- 横向生命周期 (水平时间线) ---------- */
+        .horizontal-timeline {
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 16px;
+            scrollbar-width: thin;
+        }
+        .timeline-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 100px;
+            text-align: center;
+        }
+        .node-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: var(--shadow-sm);
+            background: #E2E8F0;
+            color: #94A3B8;
+            margin-bottom: 8px;
+        }
+        .node-dot.completed {
+            background: var(--color-success);
+            color: #fff;
+        }
+        .node-dot.processing {
+            background: var(--color-warning);
+            color: #fff;
+        }
+        .node-dot.pending {
+            background: #CBD5E1;
+            color: #64748B;
+        }
+        .node-label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .timeline-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 12px;
+            font-size: 20px;
+            color: var(--color-primary);
+        }
+        .arrow-event {
+            font-size: 11px;
+            color: var(--color-text-secondary);
+            white-space: nowrap;
+        }
+        .arrow-detail {
+            font-size: 10px;
+            color: var(--color-text-tertiary);
+            text-align: center;
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+        .link {
+            color: var(--color-primary);
+            text-decoration: underline;
+            cursor: pointer;
+            font-family: var(--font-mono);
+        }
+        .link:hover {
+            color: #155ED4;
+        }
+        .timeline-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            margin: 0 2px;
+            min-width: 70px;
+        }
+
+        /* 横向审批记录 */
+        .horizontal-approval {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 12px;
+            padding: 16px 4px;
+        }
+        .approval-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1 0 auto;
+            min-width: 120px;
+            text-align: center;
+        }
+        .step-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #E2E8F0;
+            color: #94A3B8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .approval-step.done .step-circle {
+            background: var(--color-success);
+            color: #fff;
+        }
+        .approval-step.active .step-circle {
+            background: var(--color-primary);
+            color: #fff;
+        }
+        .step-label {
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .step-time {
+            font-size: 10px;
+            color: var(--color-text-tertiary);
+            font-family: var(--font-mono);
+            margin-top: 4px;
+        }
+        .step-extra {
+            font-size: 11px;
+            color: var(--color-text-secondary);
+            margin-top: 2px;
+        }
+        .approval-arrow {
+            font-size: 24px;
+            color: var(--color-primary);
+            flex-shrink: 0;
+        }
+
+        /* 表格响应式 + 条纹 + 悬停 */
+        .responsive-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        @media (max-width: 880px) {
+            .responsive-table thead {
+                display: none;
+            }
+            .responsive-table tbody tr {
+                display: block;
+                margin-bottom: 20px;
+                border: 1px solid var(--color-border);
+                border-radius: var(--radius-md);
+                background: #fff;
+                padding: 12px;
+            }
+            .responsive-table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 8px 0;
+                border-bottom: 1px solid var(--color-border-light);
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+            .responsive-table td::before {
+                content: attr(data-label);
+                font-weight: 700;
+                color: var(--color-text-secondary);
+                min-width: 110px;
+            }
+        }
+        .progress-stacked {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 180px;
+        }
+        .progress-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .progress-label {
+            font-size: 11px;
+            color: var(--color-text-secondary);
+            width: 36px;
+        }
+        .progress-bar-wrap {
+            flex: 1;
+            height: 22px;
+            background: #E2E8F0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        .progress-fill-danger { background: var(--color-danger); }
+        .progress-fill-warning { background: var(--color-warning); }
+        .progress-fill-success { background: var(--color-success); }
+        .progress-text-inner {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 8px;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 22px;
+        }
+        .accordion-group {
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            background: #fff;
+        }
+        .accordion-item {
+            border-bottom: 1px solid var(--color-border-light);
+        }
+        .accordion-item summary {
+            padding: 14px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #FAFBFC;
+            flex-wrap: wrap;
+        }
+        .accordion-item[open] summary .accordion-icon {
+            transform: rotate(90deg);
+        }
+        .accordion-icon {
+            transition: transform .2s;
+            color: var(--color-text-tertiary);
+            margin-left: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        thead th {
+            background: #F8FAFC;
+            padding: 11px 14px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--color-border);
+        }
+        .parts-table td, .parts-table th {
+            padding: 12px 14px;
+            vertical-align: middle;
+        }
+        
+        /* 日志表格专用行悬停与条纹 */
+        .log-table.striped-table tbody tr:hover {
+            background-color: #EFF3F8 !important;
+            transition: background 0.2s ease;
+            cursor: default;
+        }
+        .log-table.striped-table tbody tr:nth-child(even) {
+            background-color: #F8FAFC;
+        }
+        .log-table td, .log-table th {
+            padding: 12px 14px;
+            vertical-align: middle;
+        }
+        
+        .pagination-container {
+            display: flex;
+            justify-content: flex-end;
+            padding: 12px 16px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        /* 模态框 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 720px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--color-text-secondary);
+        }
+        .ship-table th, .ship-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--color-border-light);
+            text-align: left;
+            vertical-align: middle;
+        }
+        .ship-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .stepper {
+            display: inline-flex;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+        }
+        .stepper-btn {
+            width: 28px;
+            background: #F8FAFC;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .stepper-input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            background: white;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+        }
+        .part-card {
+            display: flex;
+            gap: 24px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-border-light);
+        }
+        .part-image {
+            flex-shrink: 0;
+            width: 160px;
+            height: 160px;
+            background: linear-gradient(145deg, #F1F5F9, #E6EEF5);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 12px -6px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+        .part-image svg {
+            width: 90px;
+            height: 90px;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+        }
+        .part-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .part-info-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px dashed var(--color-border-light);
+            padding-bottom: 10px;
+        }
+        .part-info-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            min-width: 80px;
+            letter-spacing: 0.3px;
+        }
+        .part-info-value {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            font-family: var(--font-mono);
+            word-break: break-all;
+        }
+        .part-badge {
+            background: #EEF4FF;
+            color: var(--color-primary);
+            border-radius: 40px;
+            padding: 2px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        .search-input {
+            padding: 7px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+        }
+        .striped-table tbody tr:nth-child(even) {
+            background-color: #F8FAFC;
+        }
+        .striped-table tbody tr:hover {
+            background-color: #EFF3F8;
+            transition: background 0.2s ease;
+            cursor: default;
+        }
+        .parts-table.striped-table tbody tr {
+            transition: background 0.2s ease;
+        }
+        .relation-table.striped-table td,
+        .relation-table.striped-table th {
+            padding: 15px 12px;
+        }
+        @media (max-width: 880px) {
+            .relation-table.striped-table td {
+                padding: 12px 0;
+            }
+            .parts-table.striped-table td {
+                padding: 10px 0;
+            }
+        }
+        .icon-text {
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="page-container">
+    <div class="page-header">
+        <div class="breadcrumb"><span>借件意向单管理</span><span class="sep">›</span><span>#1067445427详情</span></div>
+        <div class="page-actions">
+            <button class="btn btn-danger btn-sm">强制完成</button>
+            <button class="btn btn-danger btn-sm">取消发货</button>
+            <button class="btn btn-warning btn-sm">驳回</button>
+            <button class="btn btn-success btn-sm">审批通过</button>
+            <button class="btn btn-outline btn-sm">🖨️ 打印</button>
+            <button class="btn btn-primary btn-sm" id="directShipBtn">🚚 通知发货</button>
+        </div>
+    </div>
+
+    <!-- 增加图标：🏭 中心仓库、📍 服务站点、🛠️ 服务工程师、📞 电话 -->
+    <div class="alert-banner">
+        <div>【🏭 山西太原配件中心库 ➡ 📍 山西交文直服站 · 👤 借件人：王锦鑫(90057664) · 🛠️ 服务工程师 · 📞 18890018037】</div>
+    </div>
+
+    <!-- 新增：收货信息卡片 (意向单备注上方) -->
+    <div class="recipient-info-card">
+        <div class="recipient-info-item">
+            <span>📍</span>
+            <strong>收货地址：</strong>
+            <span class="info-text">山西省吕梁市交城县义望村</span>
+        </div>
+        <div class="recipient-info-item">
+            <span>👤</span>
+            <strong>收货人：</strong>
+            <span class="info-text">刘先生</span>
+        </div>
+        <div class="recipient-info-item">
+            <span>📞</span>
+            <strong>收货电话：</strong>
+            <span class="info-text">18988866686</span>
+        </div>
+    </div>
+
+    <div class="remark-card">
+        <div class="remark-label">📌 意向单备注</div>
+        <div class="remark-text">客户现场设备急停故障，急需更换螺栓及储气筒组件，请优先安排发货。借件用途：维修替换，预计7日内归还。</div>
+    </div>
+
+    <!-- 单据全生命周期 - 横向时间线 -->
+    <details class="collapsible-card" open>
+        <summary>
+            <span class="card-title">🔗 单据全生命周期</span>
+            <span class="badge badge-info">履约中</span>
+            <span class="accordion-icon">▶</span>
+        </summary>
+        <div class="card-body">
+            <div class="horizontal-timeline">
+                <!-- 草稿 -->
+                <div class="timeline-node">
+                    <div class="node-dot completed">✓</div>
+                    <div class="node-label">草稿</div>
+                    <div class="arrow-detail">2026-04-11 20:49</div>
+                    <div style="font-size:10px; color:#64748B;">陈志峰(90078426)</div>
+                </div>
+                <div class="timeline-connector">
+                    <div class="arrow-event">提交</div>
+                    <div class="timeline-arrow">→</div>
+                    <div class="arrow-detail">2026-04-11 20:49</div>
+                </div>
+                <!-- 待审核 -->
+                <div class="timeline-node">
+                    <div class="node-dot completed">✓</div>
+                    <div class="node-label">待审核</div>
+                    <div class="arrow-detail">2026-04-11 20:49</div>
+                    <div style="font-size:10px;">李超(90058272)</div>
+                </div>
+                <div class="timeline-connector">
+                    <div class="arrow-event">审核通过</div>
+                    <div class="timeline-arrow">→</div>
+                    <div class="arrow-detail">2026-04-11 20:49</div>
+                </div>
+                <!-- 待发货 -->
+                <div class="timeline-node">
+                    <div class="node-dot completed">✓</div>
+                    <div class="node-label">待发货</div>
+                    <div class="arrow-detail">2026-04-11 20:49</div>
+                    <div style="font-size:10px;">李超(90058272)</div>
+                </div>
+                <div class="timeline-connector">
+                    <div class="arrow-event">通知发货</div>
+                    <div class="timeline-arrow">→</div>
+                    <div class="arrow-detail">2026-04-11 20:49</div>
+                </div>
+                <!-- 履约中 -->
+                <div class="timeline-node">
+                    <div class="node-dot processing">⏳</div>
+                    <div class="node-label">履约中</div>
+                    <div class="arrow-detail">进行中</div>
+                </div>
+                <div class="timeline-connector">
+                    <div class="arrow-event">待完成</div>
+                    <div class="timeline-arrow">→</div>
+                </div>
+                <!-- 全部/部分完成 -->
+                <div class="timeline-node">
+                    <div class="node-dot pending">○</div>
+                    <div class="node-label">全部/部分完成</div>
+                    <div class="arrow-detail">未完成</div>
+                </div>
+            </div>
+        </div>
+    </details>
+	
+    <!-- 配件清单 -->
+    <details class="accordion-item" open>
+        <summary><span class="accordion-title">📦 配件清单（共 5 条记录）</span><span class="accordion-icon">▶</span></summary>
+        <div class="accordion-content">
+            <div style="display:flex;justify-content:flex-end;padding:12px 16px;gap:8px;"><span class="summary-tag" style="font-size:13px;padding:6px 12px;background:#F8FAFC;border-radius:var(--radius-sm);">总金额 <strong>¥511.00</strong></span><input class="search-input" style="padding:7px 12px;border:1px solid var(--color-border);border-radius:var(--radius-sm);font-size:13px;width:180px;" placeholder="搜索配件..."><button class="btn btn-outline btn-sm">搜索</button><button class="btn btn-ghost btn-sm">重置</button><button class="btn btn-outline btn-sm">导出</button></div>
+            <table class="parts-table striped-table responsive-table">
+                <thead><tr><th>序号</th><th>配件编码</th><th>配件名称</th><th>单价(元)</th><th>数量进度</th><th>金额进度</th></tr></thead>
+                <tbody>
+                    <tr><td data-label="序号">1</td><td data-label="配件编码"><a class="link" onclick="openPartDetail('120101050140A')">120101050140A</a></td><td data-label="配件名称">螺栓M10×30GB16674</td><td data-label="单价(元)">1.00</td>
+                    <td data-label="数量进度"><div class="progress-stacked"><div class="progress-row"><span class="progress-label">预留</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-danger" style="width:0%;"></div><div class="progress-text-inner"><span>意向:2  /  预留:0</span><span class="progress-remain">余:2</span></div></div></div><div class="progress-row"><span class="progress-label">发货</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-danger" style="width:0%;"></div><div class="progress-text-inner"><span>已借:2  /  已发:0</span><span class="progress-remain">余:2</span></div></div></div></div></td>
+                    <td data-label="金额进度"><div class="progress-stacked"><div class="progress-row"><span class="progress-label">预留</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-danger" style="width:0%;"></div><div class="progress-text-inner"><span>意向:2  /  预留:0</span><span class="progress-remain">余:2</span></div></div></div><div class="progress-row"><span class="progress-label">发货</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-danger" style="width:0%;"></div><div class="progress-text-inner"><span>已借:2  /  已发:0</span><span class="progress-remain">余:2</span></div></div></div></div></td></tr>
+                    <tr><td data-label="序号">2</td><td data-label="配件编码"><a class="link" onclick="openPartDetail('120102090043A')">120102090043A</a></td><td data-label="配件名称">螺母M10GB6177.18</td><td data-label="单价(元)">1.00</td>
+                    <td data-label="数量进度"><div class="progress-stacked"><div class="progress-row"><span class="progress-label">预留</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-danger" style="width:0%;"></div><div class="progress-text-inner"><span>意向:2  /  预留:1</span><span class="progress-remain">余:1</span></div></div></div><div class="progress-row"><span class="progress-label">发货</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-warning" style="width:50%;"></div><div class="progress-text-inner"><span>已借:2  /  已发:1</span><span class="progress-remain">余:1</span></div></div></div></div></td>
+                    <td data-label="金额进度"><div class="progress-stacked"><div class="progress-row"><span class="progress-label">预留</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-danger" style="width:0%;"></div><div class="progress-text-inner"><span>意向:2  /  预留:1</span><span class="progress-remain">余:1</span></div></div></div><div class="progress-row"><span class="progress-label">发货</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-warning" style="width:50%;"></div><div class="progress-text-inner"><span>已借:2  /  已发:1</span><span class="progress-remain">余:1</span></div></div></div></div></td></tr>
+                    <tr><td data-label="序号">3</td><td data-label="配件编码"><a class="link" onclick="openPartDetail('61009216')">61009216</a></td><td data-label="配件名称">储气筒Φ285-45L</td><td data-label="单价(元)">405.00</td>
+                    <td data-label="数量进度"><div class="progress-stacked"><div class="progress-row"><span class="progress-label">预留</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-danger" style="width:0%;"></div><div class="progress-text-inner"><span>意向:1  /  预留:1</span><span class="progress-remain">余:0</span></div></div></div><div class="progress-row"><span class="progress-label">发货</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-success" style="width:100%;"></div><div class="progress-text-inner"><span>已借:1  /  已发:1</span><span class="progress-remain">余:0</span></div></div></div></div></td>
+                    <td data-label="金额进度"><div class="progress-stacked"><div class="progress-row"><span class="progress-label">预留</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-danger" style="width:0%;"></div><div class="progress-text-inner"><span>意向:1  /  预留:1</span><span class="progress-remain">余:0</span></div></div></div><div class="progress-row"><span class="progress-label">发货</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-success" style="width:100%;"></div><div class="progress-text-inner"><span>已借:405  /  已发:405</span><span class="progress-remain">余:0</span></div></div></div></div></td></tr>
+                    <tr><td data-label="序号">4</td><td data-label="配件编码"><a class="link" onclick="openPartDetail('HQ3513215SQDEX')">HQ3513215SQDEX</a></td><td data-label="配件名称">储气筒带总成SYM4</td><td data-label="单价(元)">28.00</td>
+                    <td data-label="数量进度"><div class="progress-stacked"><div class="progress-row"><span class="progress-label">预留</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-danger" style="width:0%;"></div><div class="progress-text-inner"><span>意向:2  /  预留:2</span><span class="progress-remain">余:0</span></div></div></div><div class="progress-row"><span class="progress-label">发货</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-success" style="width:100%;"></div><div class="progress-text-inner"><span>已借:2  /  已发:2</span><span class="progress-remain">余:0</span></div></div></div></div></td>
+                    <td data-label="金额进度"><div class="progress-stacked"><div class="progress-row"><span class="progress-label">预留</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-danger" style="width:0%;"></div><div class="progress-text-inner"><span>意向:56  /  预留:56</span><span class="progress-remain">余:0</span></div></div></div><div class="progress-row"><span class="progress-label">发货</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-success" style="width:100%;"></div><div class="progress-text-inner"><span>已借:56  /  已发:56</span><span class="progress-remain">余:0</span></div></div></div></div></td></tr>
+                    <tr><td data-label="序号">5</td><td data-label="配件编码"><a class="link" onclick="openPartDetail('KEV011704434')">KEV011704434</a></td><td data-label="配件名称">储气筒支架3512G20-5</td><td data-label="单价(元)">23.00</td>
+                    <td data-label="数量进度"><div class="progress-stacked"><div class="progress-row"><span class="progress-label">预留</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-danger" style="width:0%;"></div><div class="progress-text-inner"><span>意向:2  /  预留:1</span><span class="progress-remain">余:1</span></div></div></div><div class="progress-row"><span class="progress-label">发货</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-warning" style="width:50%;"></div><div class="progress-text-inner"><span>已借 :2  /  已发 :1</span><span class="progress-remain">余:1</span></div></div></div></div></td>
+                    <td data-label="金额进度"><div class="progress-stacked"><div class="progress-row"><span class="progress-label">预留</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-danger" style="width:0%;"></div><div class="progress-text-inner"><span>意向:46  /  预留:23</span><span class="progress-remain">余:23</span></div></div></div><div class="progress-row"><span class="progress-label">发货</span><div class="progress-bar-wrap"><div class="progress-fill progress-fill-warning" style="width:50%;"></div><div class="progress-text-inner"><span>已借:46 / 已发:23</span><span class="progress-remain">余:23</span></div></div></div></div></td></tr>
+                </tbody>
+            </table>
+            <div class="pagination-container"><span>共 5 条</span><button class="page-btn" disabled>‹</button><button class="page-btn active">1</button><button class="page-btn" disabled>›</button><span>每页 10 条</span></div>
+        </div>
+    </details>
+
+    <!-- 关联借件清单、审批记录、操作日志(表格形式，倒序+悬停) -->
+    <div class="accordion-group">
+        <details class="accordion-item" open>
+            <summary><span class="accordion-title">📦 关联借件清单（共5条记录）</span><span class="accordion-icon">▶</span></summary>
+            <div class="accordion-content">
+                <table class="relation-table striped-table responsive-table">
+                    <thead><tr><th>序号</th><th>单据时间</th><th>单据编号</th><th>单据状态</th><th>借件人</th><th>所属服务商</th><th>配件行数</th><th>总金额(元)</th><th>备注</th></tr></thead>
+                    <tbody id="relationTbody">
+                        <tr><td data-label="序号">1</td><td data-label="单据时间">2026-05-17 06:41:20</td><td data-label="单据编号"><a class="link" href="#">JJ20260517000102</a></td><td data-label="单据状态">审批中</td><td data-label="借件人">张浩强(90035353)</td><td data-label="所属服务商">河北石家庄栾城直服站</td><td data-label="配件行数">1</td><td data-label="总金额(元)">107.00</td><td data-label="备注">客户需要</td></tr>
+                        <tr><td data-label="序号">2</td><td data-label="单据时间">2026-05-17 02:34:00</td><td data-label="单据编号"><a class="link" href="#">JJ20260517000201</a></td><td data-label="单据状态">审批中</td><td data-label="借件人">谭永康()</td><td data-label="所属服务商">湖南怀化直服站</td><td data-label="配件行数">2</td><td data-label="总金额(元)">972.00</td><td data-label="备注">快递</td></tr>
+                        <tr><td data-label="序号">3</td><td data-label="单据时间">2026-05-17 01:29:14</td><td data-label="单据编号"><a class="link" href="#">JJ20260517000003</a></td><td data-label="单据状态">审批中</td><td data-label="借件人">易方圆(90076059)</td><td data-label="所属服务商">内蒙古包头直服站</td><td data-label="配件行数">2</td><td data-label="总金额(元)">11,572.00</td><td data-label="备注">需要换件</td></tr>
+                        <tr><td data-label="序号">4</td><td data-label="单据时间">2026-05-17 00:33:08</td><td data-label="单据编号"><a class="link" href="#">JJ20260517000101</a></td><td data-label="单据状态">审批中</td><td data-label="借件人">张威(90049109)</td><td data-label="所属服务商">河南鹤壁直服站</td><td data-label="配件行数">2</td><td data-label="总金额(元)">3,217.00</td><td data-label="备注">汤阴空调</td></tr>
+                        <tr><td data-label="序号">5</td><td data-label="单据时间">2026-05-17 00:26:06</td><td data-label="单据编号"><a class="link" href="#">JJ20260517000002</a></td><td data-label="单据状态">审批中</td><td data-label="借件人">张威(90049109)</td><td data-label="所属服务商">河南鹤壁直服站</td><td data-label="配件行数">3</td><td data-label="总金额(元)">2,111.00</td><td data-label="备注">刹车踏板</td></tr>
+                    </tbody>
+                </table>
+                <div class="pagination-container"><span>共5条</span><button disabled>‹</button><button class="active">1</button><button disabled>›</button><span>每页10条</span></div>
+            </div>
+        </details>
+
+        <details class="accordion-item">
+            <summary><span class="accordion-title">📋 审批记录</span><span class="accordion-icon">▶</span></summary>
+            <div class="accordion-content" style="padding:20px 24px;">
+                <div class="horizontal-approval">
+                    <div class="approval-step done"><div class="step-circle">✓</div><div class="step-label">提交审批</div><div class="step-time">2026-03-16 10:48:52</div><div class="step-extra">王锦鑫(90057664)</div></div>
+                    <div class="approval-arrow">→</div>
+                    <div class="approval-step done"><div class="step-circle">✓</div><div class="step-label">李超审批</div><div class="step-time">2026-03-16 15:59:54</div><div class="step-extra">仓库主管 · 同意</div></div>
+                    <div class="approval-arrow">→</div>
+                    <div class="approval-step done"><div class="step-circle">✓</div><div class="step-label">审批完成</div><div class="step-time">2026-03-16 15:59:54</div><div class="step-extra">状态：通过</div></div>
+                </div>
+            </div>
+        </details>
+
+        <!-- 操作日志：表格形式，包含操作时间、操作人、操作内容、操作描述，按时间倒序排序，鼠标悬停效果 -->
+        <details class="accordion-item" open>
+            <summary><span class="accordion-title">📝 操作日志（共5条记录）</span><span class="accordion-icon">▶</span></summary>
+            <div class="accordion-content">
+                <div style="overflow-x: auto;">
+                    <table class="log-table striped-table responsive-table">
+                        <thead>
+                            <tr>
+                                <th>操作时间</th>
+                                <th>操作人</th>
+                                <th>操作内容</th>
+                                <th>操作描述</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td data-label="操作时间">2026-03-16 17:04:26</td><td data-label="操作人">SYSTEM</td><td data-label="操作内容">借件单收货</td><td data-label="操作描述">系统确认收货完成</td></tr>
+                            <tr><td data-label="操作时间">2026-03-16 16:00:01</td><td data-label="操作人">李超(90058272)</td><td data-label="操作内容">借件单发货</td><td data-label="操作描述">已发出借件货物</td></tr>
+                            <tr><td data-label="操作时间">2026-03-16 15:59:54</td><td data-label="操作人">李超(90058272)</td><td data-label="操作内容">审批通过</td><td data-label="操作描述">审批同意，单据通过</td></tr>
+                            <tr><td data-label="操作时间">2026-03-16 10:48:52</td><td data-label="操作人">王锦鑫(90057664)</td><td data-label="操作内容">提交审批</td><td data-label="操作描述">提交借件审批流程</td></tr>
+                            <tr><td data-label="操作时间">2026-03-16 10:48:49</td><td data-label="操作人">王锦鑫(90057664)</td><td data-label="操作内容">新增借件单</td><td data-label="操作描述">创建借件申请单</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination-container"><span>共5条</span><button disabled>‹</button><button class="active">1</button><button disabled>›</button><span>每页10条</span></div>
+            </div>
+        </details>
+    </div>
+</div>
+
+<!-- 模态框 (发货) -->
+<div class="modal-overlay" id="directShipModal">
+    <div class="modal-content" style="max-width: 1280px;">
+        <div class="modal-header"><h3>🚚 借件发货</h3><button class="modal-close" onclick="closeModal('directShipModal')">✕</button></div>
+        <div class="modal-body" id="shipModalBody" style="padding:20px;"></div>
+        <div style="padding:16px 20px; border-top:1px solid var(--color-border); text-align:right; gap:12px; display:flex; justify-content:flex-end;">
+            <button class="btn btn-outline" onclick="closeModal('directShipModal')">取消</button>
+            <button class="btn btn-primary" id="confirmShipBtn">确认发货</button>
+        </div>
+    </div>
+</div>
+
+<!-- 配件详情模态框 -->
+<div class="modal-overlay" id="partModal">
+    <div class="modal-content"><div class="modal-header"><h3>🔧 配件详情</h3><button class="modal-close" onclick="closeModal('partModal')">✕</button></div>
+    <div class="modal-body" id="partDetailContent" style="padding:20px;"></div>
+    <div style="padding:16px 20px; border-top:1px solid var(--color-border); text-align:right;"><button class="btn btn-outline" onclick="closeModal('partModal')">关闭</button></div></div>
+</div>
+<a class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</a>
+
+<script>
+        const partsData = [
+            { code: '120101050140A', name: '螺栓M10×30GB16674', totalBorrow: 21, reservedQty: 10, shippedQty: 0, price: 1.00, remainTotal:2, availableToShip:0 },
+            { code: '120102090043A', name: '螺母M10GB6177.18', totalBorrow: 12, reservedQty: 6, shippedQty: 1, price: 1.00, remainTotal:1, availableToShip:1 },
+            { code: '61009216', name: '储气筒Φ285-45L', totalBorrow: 11, reservedQty: 5, shippedQty: 5, price: 405.00, remainTotal:0, availableToShip:0 },
+            { code: 'HQ3513215SQDEX', name: '储气筒带总成SYM4', totalBorrow: 32, reservedQty: 18, shippedQty: 3, price: 28.00, remainTotal:0, availableToShip:0 },
+            { code: 'KEV011704434', name: '储气筒支架3512G20-5', totalBorrow: 22, reservedQty: 15, shippedQty: 4, price: 23.00, remainTotal:1, availableToShip:1 }
+        ];
+        partsData.forEach(p => { p.availableToShip = Math.max(0, p.reservedQty - p.shippedQty); p.remainTotal = p.totalBorrow - p.shippedQty; });
+
+        function openPartDetail(code) {
+            const part = partsData.find(p => p.code === code);
+            let html = '';
+            if(part) {
+                html = `<div class="part-card"><div class="part-image"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="44" fill="#EFF6FF" stroke="#1A6FF5" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M50 30 L58 45 L70 48 L58 55 L62 68 L50 60 L38 68 L42 55 L30 48 L42 45 L50 30Z" fill="#FFB347" stroke="#D97706" stroke-width="1.2"/><circle cx="50" cy="48" r="6" fill="#fff" stroke="#64748B" stroke-width="1"/><path d="M50 44 L52 48 L50 52 L48 48 Z" fill="#1A6FF5"/></svg></div><div class="part-info"><div class="part-info-row"><span class="part-info-label">配件编码</span><span class="part-info-value">${part.code}</span></div><div class="part-info-row"><span class="part-info-label">配件名称</span><span class="part-info-value">${part.name}</span></div><div class="part-info-row"><span class="part-info-label">单价(元)</span><span class="part-info-value">¥${part.price.toFixed(2)}</span><span class="part-badge">参考价</span></div><div class="part-info-row"><span class="part-info-label">配件类别</span><span class="part-info-value">标准紧固件/气动元件</span></div></div></div>`;
+            } else { html = `<p style="padding:20px; text-align:center;">未找到配件 ${code} 详情，请联系管理员。</p>`; }
+            document.getElementById('partDetailContent').innerHTML = html;
+            document.getElementById('partModal').classList.add('active');
+        }
+        function createStepper(currentVal, maxVal, onValueChange) { 
+            const container = document.createElement('div'); container.className = 'stepper';
+            const minusBtn = document.createElement('button'); minusBtn.textContent = '-'; minusBtn.className = 'stepper-btn';
+            const input = document.createElement('input'); input.type = 'text'; input.value = currentVal; input.className = 'stepper-input';
+            const plusBtn = document.createElement('button'); plusBtn.textContent = '+'; plusBtn.className = 'stepper-btn';
+            const updateValue = (newVal) => { let val = Math.min(maxVal, Math.max(0, parseInt(newVal) || 0)); input.value = val; if(onValueChange) onValueChange(val); minusBtn.disabled = (val <= 0); plusBtn.disabled = (val >= maxVal); };
+            minusBtn.addEventListener('click', () => updateValue(parseInt(input.value) - 1));
+            plusBtn.addEventListener('click', () => updateValue(parseInt(input.value) + 1));
+            input.addEventListener('change', () => updateValue(parseInt(input.value)));
+            updateValue(currentVal);
+            container.appendChild(minusBtn); container.appendChild(input); container.appendChild(plusBtn);
+            return { container, updateValue };
+        }
+        function openDirectShipModal() { 
+            const modalBody = document.getElementById('shipModalBody'); if(!modalBody) return;
+            let html = `<style>
+                .ship-table tbody tr { transition: background 0.2s; }
+                .ship-table tbody tr:hover { background: #F1F5F9 !important; }
+                .ship-table tbody tr.ship-row-zero { background: #F9FAFB; color: #94A3B8; }
+                .ship-table tbody tr.ship-row-zero:hover { background: #F1F5F9; }
+            </style>
+            <div style="background:#F9FAFB; padding:14px 16px; border-radius:12px; margin-bottom:24px; display:flex; flex-wrap:wrap; gap:24px;">
+                <div><strong>📄 借件意向单号：</strong>1067445427</div>
+                <div><strong>👤 借件人：</strong>王锦鑫(90057664) · 🛠️ 服务工程师 · 📞 18890018037</div>
+            </div>
+            <div class="remark-input-area"><label>📝 发货备注</label><textarea id="shipRemark" rows="2" placeholder="选填，对本次发货补充说明..."></textarea></div>
+            <div style="overflow-x: auto;"><table class="ship-table" style="width:100%;"><thead><tr><th style="width:40px;"><input type="checkbox" id="checkAllShip"></th><th>序号</th><th>配件编码</th><th>配件名称</th><th>借件总数</th><th>剩余可借</th><th>已预留数</th><th>已发数</th><th>本次可发(≤预留)</th><th>本次发货数</th></tr></thead><tbody id="shipPartsList"></tbody></table></div>
+            <div style="margin-top:12px; font-size:12px; color:#475569;"><span>💡 步进器可调节数量，本次发货数不能超过可发数量；仅勾选并数量>0的配件将提交发货。</span></div>`;
+            modalBody.innerHTML = html;
+            const tbody = document.getElementById('shipPartsList'); if(!tbody) return;
+            const rowsData = [];
+            partsData.forEach((part, idx) => {
+                const maxShip = part.availableToShip; 
+                const defaultVal = maxShip;
+                const tr = document.createElement('tr');
+                const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.className = 'ship-item-checkbox'; checkbox.disabled = (maxShip <= 0); if(maxShip > 0) checkbox.checked = true;
+                let currentShipVal = defaultVal;
+                const updateRowBg = (val) => {
+                    if(val === 0) tr.classList.add('ship-row-zero');
+                    else tr.classList.remove('ship-row-zero');
+                };
+                const { container, updateValue } = createStepper(defaultVal, maxShip, (newVal) => { 
+                    currentShipVal = newVal; 
+                    if(newVal === 0) { checkbox.checked = false; checkbox.disabled = true; } 
+                    else { if(maxShip > 0) { checkbox.disabled = false; if(!checkbox.checked) checkbox.checked = true; } }
+                    updateRowBg(newVal);
+                });
+                const tdCheck = document.createElement('td'); tdCheck.appendChild(checkbox);
+                const tdIdx = document.createElement('td'); tdIdx.innerText = (idx+1).toString();
+                const tdCode = document.createElement('td'); tdCode.innerText = part.code;
+                const tdName = document.createElement('td'); tdName.innerText = part.name;
+                const tdTotal = document.createElement('td'); tdTotal.innerText = part.totalBorrow;
+                const tdRemain = document.createElement('td'); tdRemain.innerText = part.remainTotal;
+                const tdReserved = document.createElement('td'); tdReserved.innerText = part.reservedQty;
+                const tdShipped = document.createElement('td'); tdShipped.innerText = part.shippedQty;
+                const tdMax = document.createElement('td'); tdMax.innerText = maxShip;
+                const tdStepper = document.createElement('td'); tdStepper.appendChild(container);
+                tr.appendChild(tdCheck); tr.appendChild(tdIdx); tr.appendChild(tdCode); tr.appendChild(tdName); tr.appendChild(tdTotal); tr.appendChild(tdRemain); tr.appendChild(tdReserved); tr.appendChild(tdShipped); tr.appendChild(tdMax); tr.appendChild(tdStepper);
+                tbody.appendChild(tr);
+                if(currentShipVal === 0 || maxShip === 0) tr.classList.add('ship-row-zero');
+                rowsData.push({ checkbox, partCode: part.code, getVal: () => currentShipVal, maxShip, price: part.price });
+            });
+            const checkAll = document.getElementById('checkAllShip'); if(checkAll) checkAll.addEventListener('change', (e) => { document.querySelectorAll('#shipPartsList .ship-item-checkbox').forEach(cb => { if(!cb.disabled) cb.checked = e.target.checked; }); });
+            document.getElementById('directShipModal').classList.add('active');
+            const confirmBtn = document.getElementById('confirmShipBtn'); const newConfirm = confirmBtn.cloneNode(true); confirmBtn.parentNode.replaceChild(newConfirm, confirmBtn);
+            newConfirm.addEventListener('click', () => confirmShipment(rowsData));
+        }
+        function addRelationRecord(selected,remark,totalAmount,lineCount){
+            const tbody=document.getElementById('relationTbody'); const now=new Date(); const timeStr=`${now.getFullYear()}-${(now.getMonth()+1).toString().padStart(2,'0')}-${now.getDate().toString().padStart(2,'0')} ${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}`;
+            let maxNum=0; document.querySelectorAll('#relationTbody td:nth-child(3) .link').forEach(link=>{ let m=link.innerText.match(/\d{8}(\d{5})$/); if(m) maxNum=Math.max(maxNum,parseInt(m[1])); });
+            const newSeq=`JJ20260517${(maxNum+1).toString().padStart(5,'0')}`;
+            const tr=document.createElement('tr');
+            const idx=tbody.children.length+1;
+            tr.innerHTML=`<td data-label="序号">${idx}</td><td data-label="单据时间">${timeStr}</td><td data-label="单据编号"><a class="link" href="#">${newSeq}</a></td><td data-label="单据状态">待发货</td><td data-label="借件人">王锦鑫(90057664)</td><td data-label="所属服务商">山西交文直服站</td><td data-label="配件行数">${lineCount}</td><td data-label="总金额(元)">${totalAmount.toFixed(2)}</td><td data-label="备注">${remark||'发货生成'}</td>`;
+            tbody.appendChild(tr);
+            const summarySpan=document.querySelector('.accordion-item summary .accordion-title'); if(summarySpan&&summarySpan.innerText.includes('关联借件清单')) summarySpan.innerText=`📦 关联借件清单（共${tbody.children.length}条记录）`;
+        }
+        function confirmShipment(rowsData){
+            const remark=document.getElementById('shipRemark')?.value||'';
+            const selected=[]; let total=0, lines=0;
+            rowsData.forEach((item,idx)=>{ const row=document.querySelectorAll('#shipPartsList tr')[idx]; if(!row) return;
+                const cb=row.querySelector('.ship-item-checkbox'); if(cb&&cb.checked){ let qty=item.getVal(); if(qty>0){ selected.push({code:item.partCode,qty,price:item.price}); total+=item.price*qty; lines++; } } });
+            if(selected.length===0) return alert('请选择要发货的配件');
+            if(confirm(`确认通知发货 ${selected.length} 种配件？`)){ addRelationRecord(selected,remark,total,lines); alert('通知发货成功，已生成关联借件单'); closeModal('directShipModal'); }
+        }
+        function closeModal(id){ document.getElementById(id)?.classList.remove('active'); }
+        document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m) m.classList.remove('active');}));
+        document.getElementById('directShipBtn')?.addEventListener('click',openDirectShipModal);
+</script>
+</body>
+</html>

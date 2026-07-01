@@ -1,0 +1,3077 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>业务导航</title>
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ========== CSS 变量 & 重置 ========== */
+        :root {
+            --primary: #1a5c8a;
+            --primary-light: #2a7bb5;
+            --primary-dark: #0e3b5a;
+            --success: #2e7d32;
+            --warning: #b76e0a;
+            --danger: #b71c1c;
+            --info: #0d6efd;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --radius-sm: 6px;
+            --transition: 0.25s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f4f8;
+            color: var(--gray-800);
+            padding: 24px 32px 40px;
+            line-height: 1.5;
+        }
+
+        /* ========== 顶部 ========== */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .header-left h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-left h1 i {
+            color: var(--primary-light);
+        }
+
+        .header-left .sub {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-left .sub .badge-employee {
+            background: var(--primary);
+            color: #fff;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .header-left .sub .select-employee {
+            background: var(--primary);
+            color: #fff;
+            padding: 3px 30px 3px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M7 10l5 5 5-5z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 6px center;
+            background-size: 18px;
+            outline: none;
+        }
+        .header-left .sub .select-employee option {
+            color: var(--gray-800);
+            background: #fff;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .header-right .date-box {
+            background: #fff;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: var(--gray-700);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+        }
+
+        .header-right .role-tag {
+            background: var(--gray-200);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        /* ========== 统计卡片 ========== */
+        .approval-center {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            border-top: 4px solid var(--warning);
+        }
+        .approval-center .ac-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .approval-center .ac-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-800);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .approval-center .ac-header h2 i { color: var(--warning); }
+        .approval-center .ac-summary {
+            margin-left: auto;
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+        .approval-center .ac-summary .sum-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .approval-center .ac-summary .sum-num {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .approval-center .ac-summary .sum-num.pending { color: var(--warning); }
+        .approval-center .ac-summary .sum-num.done { color: var(--success); }
+        .approval-center table { width: 100%; border-collapse: collapse; }
+        .approval-center th {
+            text-align: left;
+            padding: 10px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-bottom: 2px solid var(--gray-200);
+            background: var(--gray-100);
+        }
+        .approval-center td {
+            padding: 12px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--gray-200);
+            vertical-align: middle;
+        }
+        .approval-center tr:hover td { background: #fafbfc; }
+        .approval-center .emp-tag {
+            background: var(--primary);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .approval-center .node-tag {
+            background: var(--gray-100);
+            border: 1px solid var(--gray-300);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--gray-700);
+            white-space: nowrap;
+        }
+        .approval-center .approver-tag {
+            color: var(--primary-dark);
+            font-weight: 500;
+            font-size: 13px;
+        }
+        .approval-center .btn-approve {
+            background: var(--success);
+            color: #fff;
+            border: none;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background var(--transition);
+        }
+        .approval-center .btn-approve:hover { background: #256628; }
+        .approval-center .btn-approve:disabled {
+            background: var(--gray-300);
+            cursor: not-allowed;
+        }
+        .approval-center .status-passed {
+            color: var(--success);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .approval-center .status-pending {
+            color: var(--warning);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .approval-center .emp-link {
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 18px 20px 16px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        .stat-card .stat-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stat-card .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-top: 4px;
+        }
+
+        .stat-card .stat-detail {
+            font-size: 13px;
+            color: var(--gray-600);
+            margin-top: 6px;
+        }
+
+        .stat-card .stat-detail span {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .stat-card.border-success {
+            border-left-color: var(--success);
+        }
+        .stat-card.border-warning {
+            border-left-color: var(--warning);
+        }
+        .stat-card.border-danger {
+            border-left-color: var(--danger);
+        }
+        .stat-card.border-info {
+            border-left-color: var(--info);
+        }
+        .stat-card.border-purple {
+            border-left-color: #7b1fa2;
+        }
+
+        /* ========== 主面板 ========== */
+        .panel-wrapper {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        /* Tabs */
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            background: var(--gray-100);
+            border-bottom: 1px solid var(--gray-300);
+            padding: 0 8px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 16px 22px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--gray-600);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .tab-btn i {
+            font-size: 16px;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background: rgba(26, 92, 138, 0.04);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: rgba(26, 92, 138, 0.06);
+        }
+
+        .tab-btn .tab-badge {
+            background: var(--gray-400);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            padding: 0 10px;
+            line-height: 20px;
+            margin-left: 4px;
+        }
+
+        .tab-btn .tab-badge.danger {
+            background: var(--danger);
+        }
+        .tab-btn .tab-badge.warning {
+            background: var(--warning);
+        }
+        .tab-btn .tab-badge.success {
+            background: var(--success);
+        }
+
+        /* Tab 内容 */
+        .tab-content {
+            display: none;
+            padding: 20px 24px 28px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content .section-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .tab-content .section-toolbar .left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tab-content .section-toolbar .left .progress-text {
+            font-size: 14px;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        .tab-content .section-toolbar .left .progress-bar-bg {
+            width: 180px;
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .tab-content .section-toolbar .left .progress-bar-bg .fill {
+            height: 100%;
+            background: var(--success);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .tab-content .section-toolbar .right {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-content .section-toolbar .right select,
+        .tab-content .section-toolbar .right input {
+            padding: 6px 12px;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            background: #fff;
+            color: var(--gray-800);
+            outline: none;
+            transition: border var(--transition);
+        }
+
+        .tab-content .section-toolbar .right select:focus,
+        .tab-content .section-toolbar .right input:focus {
+            border-color: var(--primary);
+        }
+
+        .tab-content .section-toolbar .right .btn-outline {
+            padding: 6px 16px;
+            border: 1px solid var(--gray-300);
+            background: #fff;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-content .section-toolbar .right .btn-outline:hover {
+            background: var(--gray-100);
+            border-color: var(--gray-400);
+        }
+
+        /* ========== 表格 ========== */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-200);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            min-width: 700px;
+        }
+
+        thead {
+            background: var(--gray-100);
+            border-bottom: 2px solid var(--gray-300);
+        }
+
+        th {
+            text-align: left;
+            padding: 12px 14px;
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 13px;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--gray-200);
+            vertical-align: middle;
+            color: var(--gray-800);
+        }
+
+        tbody tr:hover {
+            background: #f7faff;
+        }
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-tag {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-tag.blue {
+            background: #dbeafe;
+            color: #1a56db;
+        }
+        .status-tag.green {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status-tag.yellow {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .status-tag.red {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .status-tag.purple {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+        .status-tag.gray {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .next-step {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+        .next-step strong {
+            color: var(--gray-800);
+        }
+
+        .link-action {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13px;
+            cursor: pointer;
+            margin-right: 8px;
+            transition: color var(--transition);
+        }
+
+        .link-action:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+
+        .link-action i {
+            margin-right: 4px;
+        }
+
+        .text-muted {
+            color: var(--gray-500);
+            font-size: 13px;
+        }
+
+        .text-danger {
+            color: var(--danger);
+        }
+        .text-success {
+            color: var(--success);
+        }
+        .text-warning {
+            color: var(--warning);
+        }
+
+        .amount {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        /* ========== 校验区域 ========== */
+        .validation-section {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px 24px 24px;
+            margin-top: 12px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .validation-section .v-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .validation-section .v-title i {
+            color: var(--primary);
+        }
+
+        .validation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px 20px;
+        }
+
+        .v-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--gray-100);
+            font-size: 14px;
+        }
+
+        .v-item i {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .v-item .v-label {
+            flex: 1;
+            color: var(--gray-700);
+        }
+
+        .v-item .v-status {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .v-item.pass {
+            background: #e6f7ed;
+        }
+        .v-item.pass .v-status {
+            color: var(--success);
+        }
+        .v-item.fail {
+            background: #fde8e8;
+        }
+        .v-item.fail .v-status {
+            color: var(--danger);
+        }
+
+        .validation-section .v-footer {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .validation-section .v-footer .v-result {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .validation-section .v-footer .v-result .pass {
+            color: var(--success);
+        }
+        .validation-section .v-footer .v-result .fail {
+            color: var(--danger);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+            .header-left h1 {
+                font-size: 20px;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stat-card .stat-number {
+                font-size: 26px;
+            }
+            .tab-btn {
+                padding: 12px 14px;
+                font-size: 13px;
+            }
+            .tab-btn i {
+                display: none;
+            }
+            .tab-content {
+                padding: 16px;
+            }
+            .validation-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .stat-card {
+                padding: 14px 14px 12px;
+            }
+            .stat-card .stat-number {
+                font-size: 22px;
+            }
+            .tab-btn {
+                padding: 10px 10px;
+                font-size: 12px;
+            }
+            .validation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ========== 模拟小标签 ========== */
+        .chip {
+            display: inline-block;
+            background: var(--gray-200);
+            border-radius: 30px;
+            padding: 0 10px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--gray-700);
+            line-height: 22px;
+        }
+
+        .chip.primary {
+            background: #dbeafe;
+            color: #1a56db;
+        }
+        .chip.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .chip.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .chip.danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .chip.active {
+            border: 2px solid var(--primary);
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(26, 92, 138, 0.2);
+        }
+
+        /* scroll */
+        ::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-400);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-500);
+        }
+
+        /* ========== 分页组件 ========== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .pagination button {
+            min-width: 36px;
+            height: 36px;
+            border: 1px solid var(--gray-300);
+            background: #fff;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(26, 92, 138, 0.05);
+        }
+
+        .pagination button.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .pagination .page-info {
+            font-size: 13px;
+            color: var(--gray-600);
+            padding: 0 12px;
+        }
+
+        .pagination .page-size-select {
+            padding: 6px 10px;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            background: #fff;
+            color: var(--gray-700);
+            outline: none;
+            margin-left: 8px;
+        }
+
+        .doc-link {
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .doc-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ========== 申请业务结算按钮 ========== */
+        .btn-resign {
+            background: var(--danger);
+            border: none;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-resign:hover {
+            background: #c41e1e;
+        }
+
+        .btn-cancel-resign {
+            background: var(--gray-600);
+            border: none;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-cancel-resign:hover {
+            background: var(--gray-700);
+        }
+
+        .btn-certificate {
+            background: var(--success);
+            border: none;
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-certificate:hover {
+            background: #059669;
+        }
+
+        /* ========== 业务结算进度条 ========== */
+        .flow-progress {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 28px;
+        }
+
+        .flow-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .flow-title i {
+            color: var(--primary);
+        }
+
+        .flow-date {
+            margin-left: auto;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--danger);
+            background: #fee2e2;
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .flow-detail {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .flow-detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .flow-detail-item .detail-time {
+            font-size: 13px;
+            color: var(--gray-500);
+            white-space: nowrap;
+            min-width: 150px;
+        }
+
+        .flow-detail-item .detail-content {
+            flex: 1;
+            font-size: 14px;
+            color: var(--gray-700);
+        }
+
+        .flow-detail-item .detail-content strong {
+            color: var(--gray-900);
+        }
+
+        .flow-detail-item .detail-status {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .flow-detail-item .detail-status.completed {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        .flow-detail-item .detail-status.active {
+            background: #dbeafe;
+            color: var(--primary);
+        }
+
+        .flow-detail-item .detail-status.pending {
+            background: var(--gray-200);
+            color: var(--gray-500);
+        }
+
+        .flow-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            align-items: flex-start;
+            position: relative;
+            gap: 20px 0;
+        }
+
+        .flow-steps::before {
+            content: none;
+        }
+
+        .flow-parallel-group {
+            flex: 0 0 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 8px 0;
+        }
+
+        .flow-parallel-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-600);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .flow-parallel-group.active .flow-parallel-label {
+            color: var(--info);
+        }
+
+        .flow-parallel-group.completed .flow-parallel-label {
+            color: var(--success);
+        }
+
+        .flow-parallel-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            border: 2px dashed var(--gray-300);
+            border-radius: 12px;
+            padding: 16px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .flow-parallel-group.active .flow-parallel-steps {
+            border-color: var(--info);
+            background: rgba(59, 130, 246, 0.03);
+        }
+
+        .flow-parallel-group.completed .flow-parallel-steps {
+            border-color: var(--success);
+            background: rgba(34, 197, 94, 0.03);
+        }
+
+        .flow-parallel-steps .flow-step {
+            flex: 0 0 calc(100% / 6);
+            min-width: 0;
+        }
+
+        .flow-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            flex: 0 0 calc(100% / 6);
+            min-width: 0;
+        }
+
+        .flow-step .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all var(--transition);
+            background: var(--gray-200);
+            color: var(--gray-600);
+            border: 3px solid #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .flow-step.completed .step-icon {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .flow-step.active .step-icon {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .flow-step.pending .step-icon {
+            background: var(--gray-200);
+            color: var(--gray-500);
+        }
+
+        .flow-step .step-label {
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-700);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .flow-step .step-time {
+            margin-top: 4px;
+            font-size: 12px;
+            color: var(--gray-500);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .flow-step .step-person {
+            margin-top: 4px;
+            font-size: 12px;
+            color: var(--gray-600);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .flow-step.completed .step-label {
+            color: var(--success);
+        }
+
+        .flow-step.active .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .flow-step.pending .step-label {
+            color: var(--gray-500);
+        }
+
+        .flow-step.pending .step-time,
+        .flow-step.pending .step-person {
+            opacity: 0;
+        }
+
+        /* ========== 模态页面 ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-dialog {
+            background: #fff;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--gray-100);
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-header h3 i {
+            color: var(--danger);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--gray-600);
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--gray-200);
+            color: var(--gray-900);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+
+        .form-label .required {
+            color: var(--danger);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            color: var(--gray-800);
+            outline: none;
+            transition: border var(--transition);
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+        }
+
+        .form-input:disabled {
+            background: var(--gray-100);
+            color: var(--gray-600);
+            cursor: not-allowed;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            color: var(--gray-800);
+            outline: none;
+            transition: border var(--transition);
+            resize: vertical;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .form-textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: var(--gray-100);
+        }
+
+        .btn-cancel {
+            padding: 8px 24px;
+            border: 1px solid var(--gray-300);
+            background: #fff;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .btn-cancel:hover {
+            background: var(--gray-100);
+            border-color: var(--gray-400);
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            border: none;
+            color: #fff;
+            padding: 8px 24px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- 顶部 -->
+    <!-- ============================================================ -->
+    <header class="app-header">
+        <div class="header-left">
+            <h1>
+                <i class="fas fa-tasks"></i> 业务办理导航
+            </h1>
+            <div class="sub">
+                <select class="select-employee" id="selectEmployee">
+                    <option value="90018373">张伟 · 服务工程师</option>
+                    <option value="90018456">李强 · 服务工程师</option>
+                    <option value="90018521">王芳 · 服务工程师</option>
+                </select>
+                <span><i class="far fa-id-badge"></i> 工号：<span id="empId">90018373</span> · 手机：<span id="empPhone">13800138000</span></span>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="date-box"><i class="far fa-calendar-check"></i> 今日 2026-06-23</span>
+            <button class="btn-resign" id="btnResign">
+                <i class="fas fa-user-times"></i> 申请业务结算
+            </button>
+        </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- 业务结算审批中心（总部视角） -->
+    <!-- ============================================================ -->
+    <section class="approval-center">
+        <div class="ac-header" id="acToggle" style="cursor:pointer;user-select:none;">
+            <h2><i class="fas fa-gavel"></i> 业务结算审批中心 <i class="fas fa-chevron-up" id="acChevron" style="font-size:14px;color:var(--gray-500);margin-left:4px;"></i></h2>
+            <div class="ac-summary">
+                <div class="sum-item">待审批 <span class="sum-num pending" id="acPendingCount">0</span></div>
+            </div>
+        </div>
+        <div id="acBody">
+            <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:12px;">
+                <span style="font-size:13px;color:var(--gray-600);">排序：</span>
+                <select id="acSortBy" style="padding:4px 12px;border-radius:6px;border:1px solid var(--gray-300);font-size:13px;">
+                    <option value="submitTime">按提交时间</option>
+                    <option value="plannedDate">按计划结清日期</option>
+                    <option value="empName">按申请人</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>申请人</th>
+                            <th>所属服务站</th>
+                            <th>计划结清日期</th>
+                            <th>提交时间</th>
+                            <th>当前审批节点</th>
+                            <th>审批人</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="approvalTableBody">
+                        <!-- 由 JS 动态渲染 -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="approvalPagination"></div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 业务结算进度条 -->
+    <!-- ============================================================ -->
+    <section class="flow-progress" id="flowProgress" style="display:none;">
+        <div class="flow-title">
+            <i class="fas fa-route"></i> 业务结算进度
+            <span class="flow-date" id="flowPlannedDate"></span>
+            <button class="btn-certificate" id="btnCertificate" style="display:none;">
+                <i class="fas fa-file-signature"></i> 生成业务结清凭证
+            </button>
+        </div>
+        <div class="flow-steps" id="flowSteps">
+            <!-- 由 JS 动态渲染 -->
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 业务结清凭证 -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="certificateModal">
+        <div class="modal-dialog" style="max-width:760px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-signature"></i> 业务结清凭证 - <span id="certEmpName">张伟</span>（<span id="certEmpId">90018373</span>）</h3>
+                <button class="modal-close" id="btnCloseCertificateModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="certificate-content" style="padding:8px 0;">
+                    <div style="display:flex;gap:14px;align-items:stretch;">
+                        <div style="width:fit-content;background:var(--gray-100);border-radius:8px;padding:14px 16px;text-align:left;font-size:13px;">
+                            <div style="display:flex;gap:12px;margin-bottom:8px;align-items:baseline;">
+                                <span style="color:var(--gray-500);white-space:nowrap;min-width:90px;text-align:right;">申请人</span>
+                                <span style="font-weight:600;white-space:nowrap;text-align:left;" id="certApplicant">张伟 - 90018373</span>
+                            </div>
+                            <div style="display:flex;gap:12px;margin-bottom:8px;align-items:baseline;">
+                                <span style="color:var(--gray-500);white-space:nowrap;min-width:90px;text-align:right;">计划结清日期</span>
+                                <span style="font-weight:600;white-space:nowrap;text-align:left;" id="certDate"></span>
+                            </div>
+                            <div style="display:flex;gap:12px;margin-bottom:8px;align-items:baseline;">
+                                <span style="color:var(--gray-500);white-space:nowrap;min-width:90px;text-align:right;">实际结清日期</span>
+                                <span style="font-weight:600;white-space:nowrap;text-align:left;" id="certActualDate"></span>
+                            </div>
+                            <div style="display:flex;gap:12px;margin-bottom:8px;align-items:baseline;">
+                                <span style="color:var(--gray-500);white-space:nowrap;min-width:90px;text-align:right;">凭证生成时间</span>
+                                <span style="font-weight:600;white-space:nowrap;text-align:left;" id="certTime"></span>
+                            </div>
+                            <div style="display:flex;gap:12px;margin-bottom:8px;align-items:baseline;">
+                                <span style="color:var(--gray-500);white-space:nowrap;min-width:90px;text-align:right;">凭证编号</span>
+                                <span style="font-weight:600;white-space:nowrap;text-align:left;" id="certNo"></span>
+                            </div>
+                            <div style="display:flex;gap:12px;align-items:baseline;">
+                                <span style="color:var(--gray-500);white-space:nowrap;min-width:90px;text-align:right;">状态</span>
+                                <span style="font-weight:600;color:var(--success);white-space:nowrap;text-align:left;">已结清</span>
+                            </div>
+                            <div style="margin-top:12px;text-align:center;">
+                                <span style="display:inline-block;padding:6px 20px;border:2px solid var(--danger);border-radius:50%;color:var(--danger);font-weight:700;font-size:12px;letter-spacing:2px;transform:rotate(-15deg);">业务结清凭证</span>
+                            </div>
+                        </div>
+                        <div style="flex:1;background:var(--gray-100);border-radius:8px;padding:14px 16px;text-align:left;">
+                            <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px;border-bottom:1px solid var(--gray-300);padding-bottom:6px;">
+                                <i class="fas fa-list-check"></i> 审批记录
+                            </div>
+                            <table style="width:100%;font-size:12px;border-collapse:collapse;" id="certApprovals">
+                                <thead>
+                                    <tr style="color:var(--gray-500);">
+                                        <th style="text-align:left;padding:4px 0;font-weight:500;">节点</th>
+                                        <th style="text-align:left;padding:4px 0;font-weight:500;">审批人</th>
+                                        <th style="text-align:left;padding:4px 0;font-weight:500;">审批时间</th>
+                                        <th style="text-align:right;padding:4px 0;font-weight:500;">通过时间</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="btnDownloadCert"><i class="fas fa-download"></i> 下载凭证</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 统计卡片 -->
+    <!-- ============================================================ -->
+    <section class="stats-grid" id="statsGrid">
+        <div class="stat-card border-warning">
+            <div class="stat-label"><i class="fas fa-file-alt"></i> 单据</div>
+            <div class="stat-number" id="orderCount">0</div>
+            <div class="stat-detail">未完结 <span id="orderOpen">0</span></div>
+        </div>
+        <div class="stat-card border-danger">
+            <div class="stat-label"><i class="fas fa-boxes"></i> 借件库存</div>
+            <div class="stat-number" id="partsCount">0</div>
+            <div class="stat-detail">未核销数量 <span id="partsOpen">0</span> · 未核销金额 <span id="partsAmount">¥0</span></div>
+        </div>
+        <div class="stat-card border-success">
+            <div class="stat-label"><i class="fas fa-coins"></i> 未结算金额</div>
+            <div class="stat-number" id="amountTotal">¥0</div>
+            <div class="stat-detail">销售 <span id="saleAmt">¥0</span> · 工时 <span id="laborAmt">¥0</span></div>
+        </div>
+        <div class="stat-card border-info">
+            <div class="stat-label"><i class="fas fa-file-invoice"></i> 发票</div>
+            <div class="stat-number" id="invoiceCount">0</div>
+            <div class="stat-detail">未开票 <span id="noInvoice">0</span> · 未签收 <span id="noSign">0</span></div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 主面板 Tabs -->
+    <!-- ============================================================ -->
+    <div class="panel-wrapper">
+        <!-- 导航 -->
+        <nav class="tabs-nav" id="tabsNav">
+            <button class="tab-btn active" data-tab="tab1">
+                <i class="fas fa-file-alt"></i> 单据
+                <span class="tab-badge danger" id="badgeOrders">10</span>
+            </button>
+            <button class="tab-btn" data-tab="tab2">
+                <i class="fas fa-boxes"></i> 借件库存
+                <span class="tab-badge warning" id="badgeParts">10</span>
+            </button>
+            <button class="tab-btn" data-tab="tab3">
+                <i class="fas fa-coins"></i> 款项
+                <span class="tab-badge danger" id="badgeSettle">5</span>
+            </button>
+            <button class="tab-btn" data-tab="tab4">
+                <i class="fas fa-file-invoice"></i> 发票
+                <span class="tab-badge warning" id="badgeInvoice">5</span>
+            </button>
+        </nav>
+
+        <!-- ======== TAB 1: 单据 ======== -->
+        <div class="tab-content active" id="tab1">
+            <div class="section-toolbar">
+                <div class="left" id="orderTypeCounts">
+                    <!-- 由 JS 动态渲染单据类型统计 -->
+                </div>
+                <div class="right">
+                    <select id="filterOrderStatus">
+                        <option value="all">全部状态</option>
+                        <option value="待受理">待受理</option>
+                        <option value="处理中">处理中</option>
+                        <option value="待客户确认">待客户确认</option>
+                        <option value="待核销">待核销</option>
+                    </select>
+                    <button class="btn-outline"><i class="fas fa-file-export"></i> 导出</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>单据编号</th>
+                            <th>单据类型</th>
+                            <th>当前状态</th>
+                            <th>下一步审批人</th>
+                            <th>创建日期</th>
+                            <th>备注</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderTableBody">
+                        <!-- 由 JS 动态渲染 -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="orderPagination">
+                <!-- 由 JS 动态渲染 -->
+            </div>
+        </div>
+
+        <!-- ======== TAB 2: 借件库存 ======== -->
+        <div class="tab-content" id="tab2">
+            <div class="section-toolbar">
+                <div class="left">
+                </div>
+                <div class="right">
+                    <select id="filterPartsStatus">
+                        <option value="all">全部状态</option>
+                        <option value="已领用未核销">已领用未核销</option>
+                        <option value="借用未归还">借用未归还</option>
+                        <option value="已归还待确认">已归还待确认</option>
+                    </select>
+                    <button class="btn-outline"><i class="fas fa-file-export"></i> 导出</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>配件名称</th>
+                            <th>配件编码</th>
+                            <th>未清数量</th>
+                            <th>占用数量</th>
+                            <th>来源单据</th>
+                        </tr>
+                    </thead>
+                    <tbody id="partsTableBody">
+                        <!-- 由 JS 动态渲染 -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="partsPagination">
+                <!-- 由 JS 动态渲染 -->
+            </div>
+        </div>
+
+        <!-- ======== TAB 3: 结算与款项 ======== -->
+        <div class="tab-content" id="tab3">
+            <!-- 子区块：对外销售未结算 -->
+            <div style="margin-bottom:24px;">
+                <div class="section-toolbar">
+                    <div class="left">
+                        <h4 style="font-size:15px; font-weight:600; color:var(--gray-700); margin:0; display:flex; align-items:center; gap:8px;">
+                            <i class="fas fa-hand-holding-usd" style="color:var(--warning);"></i> 对外销售未结算金额
+                            <span class="chip">3 笔</span>
+                        </h4>
+                    </div>
+                    <div class="right">
+                        <select id="filterSaleStatus">
+                            <option value="all">全部状态</option>
+                            <option value="已发货">已发货</option>
+                            <option value="待签收">待签收</option>
+                            <option value="待支付">待支付</option>
+                        </select>
+                        <button class="btn-outline"><i class="fas fa-file-export"></i> 导出</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>序号</th>
+                                <th>销售单号</th>
+                                <th>客户名称</th>
+                                <th>销售金额</th>
+                                <th>已付金额</th>
+                                <th>待付金额</th>
+                                <th>要求付款日期</th>
+                                <th>账期/逾期</th>
+                                <th>当前状态</th>
+                            </tr>
+                        </thead>
+                        <tbody id="saleTableBody">
+                            <!-- 由 JS 动态渲染 -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="salePagination"></div>
+            </div>
+
+            <!-- 子区块：服务工时费未结清 -->
+            <div>
+                <div class="section-toolbar">
+                    <div class="left">
+                        <h4 style="font-size:15px; font-weight:600; color:var(--gray-700); margin:0; display:flex; align-items:center; gap:8px;">
+                            <i class="fas fa-user-clock" style="color:var(--primary);"></i> 服务工时费未结清
+                            <span class="chip">2 单</span>
+                        </h4>
+                    </div>
+                    <div class="right">
+                        <select id="filterLaborStatus">
+                            <option value="all">全部状态</option>
+                            <option value="待客户确认">待客户确认</option>
+                            <option value="待服务经理审核">待服务经理审核</option>
+                        </select>
+                        <button class="btn-outline"><i class="fas fa-file-export"></i> 导出</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>序号</th>
+                                <th>工单编号</th>
+                                <th>客户 / 车牌</th>
+                                <th>工时数 × 单价</th>
+                                <th>待结算工时费</th>
+                                <th>当前状态</th>
+                            </tr>
+                        </thead>
+                        <tbody id="laborTableBody">
+                            <!-- 由 JS 动态渲染 -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="laborPagination"></div>
+            </div>
+        </div>
+
+        <!-- ======== TAB 4: 发票管理 ======== -->
+        <div class="tab-content" id="tab4">
+            <div class="section-toolbar">
+                <div class="left">
+                </div>
+                <div class="right">
+                    <select id="filterInvoiceStatus">
+                        <option value="all">全部状态</option>
+                        <option value="未开票">未开票</option>
+                        <option value="已开票待签收">已开票待签收</option>
+                        <option value="已签收">已签收</option>
+                    </select>
+                    <button class="btn-outline"><i class="fas fa-file-export"></i> 导出</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>业务单号</th>
+                            <th>客户名称</th>
+                            <th>开票金额</th>
+                            <th>发票状态</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoiceTableBody">
+                        <!-- 由 JS 动态渲染 -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="invoicePagination">
+                <!-- 由 JS 动态渲染 -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 配件占用详情模态框 -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="occupyModal">
+        <div class="modal-dialog" style="max-width:720px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-cube"></i> 配件占用详情</h3>
+                <button class="modal-close" id="btnCloseOccupyModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="display:flex;gap:24px;margin-bottom:16px;padding:12px 16px;background:var(--gray-100);border-radius:8px;">
+                    <div>
+                        <span style="color:var(--gray-500);font-size:13px;">配件编码：</span>
+                        <strong id="occupyPartCode"></strong>
+                    </div>
+                    <div>
+                        <span style="color:var(--gray-500);font-size:13px;">配件名称：</span>
+                        <strong id="occupyPartName"></strong>
+                    </div>
+                    <div>
+                        <span style="color:var(--gray-500);font-size:13px;">占用数量：</span>
+                        <strong id="occupyTotal"></strong>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>序号</th>
+                                <th>单据类型</th>
+                                <th>单据编号</th>
+                                <th>创建人</th>
+                                <th>单据状态</th>
+                                <th>占用数量</th>
+                                <th>占用时间</th>
+                            </tr>
+                        </thead>
+                        <tbody id="occupyTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 业务结算申请模态页面 -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="resignModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-times"></i> 业务结算申请</h3>
+                <button class="modal-close" id="btnCloseModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="resignForm">
+                    <div class="form-group">
+                        <label class="form-label">
+                            业务结算申请人 <span class="required">*</span>
+                        </label>
+                        <input type="text" class="form-input" id="applicantName" value="张伟 - 90018373" readonly disabled />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            计划结清日期 <span class="required">*</span>
+                        </label>
+                        <input type="date" class="form-input" id="resignDate" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            业务结算原因 <span class="required">*</span>
+                        </label>
+                        <textarea class="form-textarea" id="resignReason" rows="4" placeholder="请填写业务结算原因..." required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="btnCancelResign">取消</button>
+                <button class="btn-submit" id="btnSubmitResign">
+                    <i class="fas fa-paper-plane"></i> 提交申请
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- JavaScript -->
+    <!-- ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---------- 模拟数据 ----------
+            // 单据数据：编号按用户提供的格式
+            // ---------- 工程师数据集 ----------
+            const engineers = {
+                '90018373': {
+                    name: '张伟', id: '90018373', phone: '13800138000', role: '服务工程师',
+                    orders: [
+                        { id: 'W0001120275', customer: '鑫运物流 · 湘A12345', type: '服务单', status: '待质检', next: '质检部 李经理',
+                            date: '2026-04-21', remark: '客户反馈车辆动力不足' },
+                        { id: 'TD798948148033753088', customer: '恒通运输 · 湘B67890', type: '三包索赔单', status: '待结算',
+                            next: '财务部 王会计', date: '2026-05-03', remark: '已完成索赔审核，等待财务结算' },
+                        { id: 'CK00175688', customer: '长丰车队 · 湘C34567', type: '检查单', status: '服务中', next: '服务部 赵主管',
+                            date: '2026-05-12', remark: '定期保养检查中' },
+                        { id: 'SD790945746303193088', customer: '安达物流 · 湘D78901', type: '服务索赔单', status: '待受理',
+                            next: '调度中心 刘调度', date: '2026-05-20', remark: '新提交的索赔申请' },
+                        { id: 'SA799222756054011904', customer: '迅捷供应链 · 湘E23456', type: '服务申请单(让渡)', status: '待派工',
+                            next: '', date: '2026-06-01', remark: '客户要求更换服务工程师' },
+                        { id: 'Z785081484166959104', customer: '金诚车队 · 湘F89012', type: '终端销售单', status: '待受理',
+                            next: '服务部 赵主管', date: '2026-06-08', remark: '已完成交付，等待客户确认' },
+                        { id: 'HX20260514000706', customer: '宏达运输 · 湘G34567', type: '核销单', status: '待质检', next: '质检部 李经理',
+                            date: '2026-06-15', remark: '配件核销待质检确认' },
+                        { id: 'JJ20260524000026', customer: '顺丰物流 · 湘H67890', type: '借件单', status: '待结算', next: '财务部 王会计',
+                            date: '2026-06-20', remark: '借用配件已归还，待结算费用' },
+                        { id: 'Z799227985843589120', customer: '中通快运 · 湘J11111', type: '终端销售单', status: '服务中',
+                            next: '服务部 赵主管', date: '2026-06-22', remark: '紧急维修任务' },
+                        { id: 'Z798973196509515776', customer: '圆通物流 · 湘K22222', type: '终端销售单', status: '待受理',
+                            next: '调度中心 刘调度', date: '2026-06-23', remark: '客户追加检查项目' },
+                    ],
+                    parts: [
+                        { name: '驱动电机总成', code: 'M-2201', qty: 1, amount: 12000, sourceDoc: '借件单-JJ20260524000026', date: '2026-05-10',
+                            returnDate: '2026-06-27', warehouse: '浙江杭州中心库', keeper: '张仓库',
+                            status: '已领用未核销', nextAct: '本人归还至仓库', occupied: 1,
+                            occupyList: [
+                                { docType: '服务单', docId: 'F202605200001', qty: 1, time: '2026-05-20 09:15:22', creator: '张伟 - 90018373', docStatus: '待受理' }
+                            ] },
+                        { name: '高压电池组', code: 'B-3302', qty: 2, amount: 36000, sourceDoc: '借件单-JJ202605180003', date: '2026-05-18',
+                            returnDate: '2026-06-24', warehouse: '浙江宁波中心库', keeper: '李主管',
+                            status: '借用未归还', nextAct: '归还并办理核销', occupied: 1,
+                            occupyList: [
+                                { docType: '三包索赔单', docId: 'W202605200002', qty: 1, time: '2026-05-20 10:30:11', creator: '张伟 - 90018373', docStatus: '处理中' }
+                            ] },
+                        { name: '控制器模块', code: 'C-4403', qty: 1, amount: 8500, sourceDoc: '借件单-JJ202605250007', date: '2026-05-25',
+                            returnDate: '2026-06-28', warehouse: '浙江杭州中心库', keeper: '张仓库',
+                            status: '已领用未核销', nextAct: '等待财务核销', occupied: 1,
+                            occupyList: [
+                                { docType: '检查单', docId: 'J202605260003', qty: 1, time: '2026-05-26 14:22:08', creator: '张伟 - 90018373', docStatus: '待客户确认' }
+                            ] },
+                        { name: '充电插座', code: 'P-5504', qty: 3, amount: 4500, sourceDoc: '借件单-JJ20260602000089,\n借件单-JJ20260602000100', date: '2026-06-02',
+                            returnDate: '2026-06-22', warehouse: '浙江温州分库', keeper: '王保管',
+                            status: '已归还待确认', nextAct: '仓库主管确认', occupied: 2,
+                            occupyList: [
+                                { docType: '终端销售单', docId: 'Z785081484166959105', qty: 1, time: '2026-06-03 09:45:30', creator: '张伟 - 90018373', docStatus: '待签收' },
+                                { docType: '服务单', docId: 'F202606040005', qty: 1, time: '2026-06-04 11:20:15', creator: '张伟 - 90018373', docStatus: '处理中' }
+                            ] },
+                        { name: '线束总成', code: 'W-6605', qty: 1, amount: 3200, sourceDoc: '借件单-JJ202606100012', date: '2026-06-10',
+                            returnDate: '2026-06-25', warehouse: '浙江宁波中心库', keeper: '李主管',
+                            status: '借用未归还', nextAct: '立即归还', occupied: 0,
+                            occupyList: [] },
+                        { name: '冷却液泵', code: 'L-7706', qty: 2, amount: 5600, sourceDoc: '借件单-JJ202606180021,\n借件单-JJ202606180035', date: '2026-06-18',
+                            returnDate: '2026-06-29', warehouse: '浙江杭州中心库', keeper: '张仓库',
+                            status: '已领用未核销', nextAct: '提交核销申请', occupied: 2,
+                            occupyList: [
+                                { docType: '服务单', docId: 'F202606190008', qty: 1, time: '2026-06-19 08:55:42', creator: '张伟 - 90018373', docStatus: '处理中' },
+                                { docType: '核销单', docId: 'HX202606200009', qty: 1, time: '2026-06-20 16:10:33', creator: '张伟 - 90018373', docStatus: '待核销' }
+                            ] },
+                    ],
+                    sales: [
+                        { id: 'Z785081484166959104', customer: '鑫运物流', amount: 26800, paid: 0, unpaid: 26800,
+                            status: '待支付', aging: '逾期15天', dueDate: '2026-06-15' },
+                        { id: 'Z785081484166959105', customer: '恒通运输', amount: 14500, paid: 5000, unpaid: 9500,
+                            status: '待签收', aging: '账期30天', dueDate: '2026-07-20' },
+                        { id: 'Z785081484166959106', customer: '长丰车队', amount: 3200, paid: 3200, unpaid: 0,
+                            status: '已发货', aging: '账期15天', dueDate: '2026-07-10' },
+                    ],
+                    labors: [
+                        { id: 'W0001120275', customer: '恒通运输 · 湘B67890', hours: '4.5 × ¥180', total: 810, status: '待客户确认',
+                            next: '客户签章确认' },
+                        { id: 'W0001120276', customer: '宏达运输 · 湘G34567', hours: '6.0 × ¥200', total: 1200, status: '待服务经理审核',
+                            next: '服务部 赵主管' },
+                    ],
+                    invoices: [
+                        { bizId: 'Z785081484166959104', customer: '鑫运物流', amount: 26800, status: '未开票', reason: '待客户提供开票信息',
+                            next: '本人提交开票申请' },
+                        { bizId: 'Z785081484166959105', customer: '恒通运输', amount: 14500, status: '已开票待签收', reason: '发票已寄出，待客户签收',
+                            next: '跟进客户签收' },
+                        { bizId: 'W0001120275', customer: '恒通运输', amount: 810, status: '未开票', reason: '工时费未结算，暂未开票',
+                            next: '待结算完成后开票' },
+                        { bizId: 'Z785081484166959106', customer: '长丰车队', amount: 3200, status: '未开票', reason: '待确认收款信息',
+                            next: '财务部确认后开票' },
+                        { bizId: 'W0001120276', customer: '宏达运输', amount: 1200, status: '已开票待签收', reason: '电子发票已发送，待客户确认',
+                            next: '提醒客户签收' },
+                    ]
+                },
+                '90018456': {
+                    name: '李强', id: '90018456', phone: '13900139000', role: '服务工程师',
+                    orders: [
+                        { id: 'W0001120301', customer: '顺达物流 · 湘L33333', type: '服务单', status: '服务中', next: '服务部 赵主管',
+                            date: '2026-05-15', remark: '电池包更换作业中' },
+                        { id: 'TD798948148033754001', customer: '昌盛运输 · 湘M44444', type: '三包索赔单', status: '待受理',
+                            next: '调度中心 刘调度', date: '2026-05-22', remark: '电机异响索赔申请' },
+                        { id: 'CK00175701', customer: '远征车队 · 湘N55555', type: '检查单', status: '待质检', next: '质检部 李经理',
+                            date: '2026-06-05', remark: '全车检查已完成，待质检' },
+                        { id: 'Z785081484166960001', customer: '捷丰物流 · 湘P66666', type: '终端销售单', status: '待受理',
+                            next: '服务部 赵主管', date: '2026-06-12', remark: '充电桩销售待确认' },
+                        { id: 'HX20260514000801', customer: '华通运输 · 湘Q77777', type: '核销单', status: '待结算', next: '财务部 王会计',
+                            date: '2026-06-18', remark: '配件核销待结算' },
+                        { id: 'JJ20260524000030', customer: '泰和物流 · 湘R88888', type: '借件单', status: '待质检', next: '质检部 李经理',
+                            date: '2026-06-21', remark: '借用配件待质检' },
+                    ],
+                    parts: [
+                        { name: '动力电池包', code: 'B-4401', qty: 1, amount: 28000, sourceDoc: '借件单-JJ20260524000030', date: '2026-05-12',
+                            returnDate: '2026-06-26', warehouse: '浙江杭州中心库', keeper: '张仓库',
+                            status: '已领用未核销', nextAct: '本人归还至仓库', occupied: 1,
+                            occupyList: [
+                                { docType: '服务单', docId: 'F202605150010', qty: 1, time: '2026-05-15 10:20:33', creator: '李强 - 90018456', docStatus: '服务中' }
+                            ] },
+                        { name: '电机控制器', code: 'C-5502', qty: 1, amount: 9800, sourceDoc: '借件单-JJ20260601000020', date: '2026-06-01',
+                            returnDate: '2026-06-28', warehouse: '浙江宁波中心库', keeper: '李主管',
+                            status: '借用未归还', nextAct: '归还并办理核销', occupied: 0,
+                            occupyList: [] },
+                    ],
+                    sales: [
+                        { id: 'Z785081484166960001', customer: '捷丰物流', amount: 18500, paid: 5000, unpaid: 13500,
+                            status: '待签收', aging: '账期20天', dueDate: '2026-07-15' },
+                        { id: 'Z785081484166960002', customer: '昌盛运输', amount: 9200, paid: 0, unpaid: 9200,
+                            status: '待支付', aging: '逾期5天', dueDate: '2026-06-25' },
+                    ],
+                    labors: [
+                        { id: 'W0001120301', customer: '顺达物流 · 湘L33333', hours: '3.0 × ¥200', total: 600, status: '待客户确认',
+                            next: '客户签章确认' },
+                    ],
+                    invoices: [
+                        { bizId: 'Z785081484166960001', customer: '捷丰物流', amount: 18500, status: '未开票', reason: '待客户提供开票信息',
+                            next: '本人提交开票申请' },
+                        { bizId: 'W0001120301', customer: '顺达物流', amount: 600, status: '未开票', reason: '工时费未结算，暂未开票',
+                            next: '待结算完成后开票' },
+                    ]
+                },
+                '90018521': {
+                    name: '王芳', id: '90018521', phone: '13700137000', role: '服务工程师',
+                    orders: [
+                        { id: 'W0001120401', customer: '安能物流 · 湘S99999', type: '服务单', status: '待受理',
+                            next: '调度中心 刘调度', date: '2026-06-10', remark: '车辆无法启动报修' },
+                        { id: 'TD798948148033755001', customer: '德邦物流 · 湘T10101', type: '三包索赔单', status: '处理中',
+                            next: '服务部 赵主管', date: '2026-06-15', remark: '三包期内电机故障' },
+                        { id: 'Z785081484166961001', customer: '中通快运 · 湘U20202', type: '终端销售单', status: '待结算',
+                            next: '财务部 王会计', date: '2026-06-20', remark: '配件销售待结算' },
+                        { id: 'JJ20260524000040', customer: '圆通物流 · 湘V30303', type: '借件单', status: '待质检', next: '质检部 李经理',
+                            date: '2026-06-22', remark: '借用配件待质检' },
+                    ],
+                    parts: [
+                        { name: '车载充电机', code: 'O-6603', qty: 2, amount: 7200, sourceDoc: '借件单-JJ20260524000040', date: '2026-05-20',
+                            returnDate: '2026-06-30', warehouse: '浙江温州分库', keeper: '王保管',
+                            status: '已领用未核销', nextAct: '本人归还至仓库', occupied: 1,
+                            occupyList: [
+                                { docType: '服务单', docId: 'F202606100020', qty: 1, time: '2026-06-10 14:30:00', creator: '王芳 - 90018521', docStatus: '待受理' }
+                            ] },
+                        { name: 'DC-DC转换器', code: 'D-7704', qty: 1, amount: 4500, sourceDoc: '借件单-JJ20260615000050', date: '2026-06-15',
+                            returnDate: '2026-07-05', warehouse: '浙江杭州中心库', keeper: '张仓库',
+                            status: '借用未归还', nextAct: '归还并办理核销', occupied: 0,
+                            occupyList: [] },
+                        { name: '高压线束', code: 'H-8805', qty: 3, amount: 6300, sourceDoc: '借件单-JJ20260620000060', date: '2026-06-20',
+                            returnDate: '2026-07-10', warehouse: '浙江宁波中心库', keeper: '李主管',
+                            status: '已领用未核销', nextAct: '提交核销申请', occupied: 2,
+                            occupyList: [
+                                { docType: '服务单', docId: 'F202606200030', qty: 1, time: '2026-06-20 09:15:00', creator: '王芳 - 90018521', docStatus: '处理中' },
+                                { docType: '核销单', docId: 'HX202606200040', qty: 1, time: '2026-06-21 11:00:00', creator: '王芳 - 90018521', docStatus: '待核销' }
+                            ] },
+                    ],
+                    sales: [
+                        { id: 'Z785081484166961001', customer: '中通快运', amount: 9800, paid: 3000, unpaid: 6800,
+                            status: '待签收', aging: '账期25天', dueDate: '2026-07-18' },
+                    ],
+                    labors: [
+                        { id: 'W0001120401', customer: '安能物流 · 湘S99999', hours: '2.5 × ¥180', total: 450, status: '待服务经理审核',
+                            next: '服务部 赵主管' },
+                        { id: 'W0001120402', customer: '德邦物流 · 湘T10101', hours: '5.0 × ¥200', total: 1000, status: '待客户确认',
+                            next: '客户签章确认' },
+                    ],
+                    invoices: [
+                        { bizId: 'Z785081484166961001', customer: '中通快运', amount: 9800, status: '已开票待签收', reason: '发票已寄出，待客户签收',
+                            next: '跟进客户签收' },
+                        { bizId: 'W0001120401', customer: '安能物流', amount: 450, status: '未开票', reason: '工时费未结算，暂未开票',
+                            next: '待结算完成后开票' },
+                    ]
+                }
+            };
+
+            // 当前激活工程师
+            let activeEngineerId = '90018373';
+            let orders = engineers[activeEngineerId].orders;
+            let parts = engineers[activeEngineerId].parts;
+            let sales = engineers[activeEngineerId].sales;
+            let labors = engineers[activeEngineerId].labors;
+            let invoices = engineers[activeEngineerId].invoices;
+
+            // ---------- 总部审批任务数据 ----------
+            // 模拟各工程师已提交业务结算申请后的待审批节点
+            let approvalTasks = [
+                { id: 1, empId: '90018373', empName: '张伟', station: '杭州西湖服务站', plannedDate: '2026-07-15', submitTime: '2026-06-28 09:30:15',
+                  node: '服务单完结', approver: '赵主管', approverId: '90018200', status: 'pending', passTime: '' },
+                { id: 2, empId: '90018373', empName: '张伟', station: '杭州西湖服务站', plannedDate: '2026-07-15', submitTime: '2026-06-28 09:30:15',
+                  node: '三包索赔单完结', approver: '赵主管', approverId: '90018200', status: 'pending', passTime: '' },
+                { id: 3, empId: '90018373', empName: '张伟', station: '杭州西湖服务站', plannedDate: '2026-07-15', submitTime: '2026-06-28 09:30:15',
+                  node: '检查单完结', approver: '李经理', approverId: '90018100', status: 'pending', passTime: '' },
+                { id: 4, empId: '90018373', empName: '张伟', station: '杭州西湖服务站', plannedDate: '2026-07-15', submitTime: '2026-06-28 09:30:15',
+                  node: '终端销售单完结', approver: '赵主管', approverId: '90018200', status: 'passed', passTime: '2026-06-28 14:20:33' },
+                { id: 5, empId: '90018373', empName: '张伟', station: '杭州西湖服务站', plannedDate: '2026-07-15', submitTime: '2026-06-28 09:30:15',
+                  node: '借件单完结', approver: '张仓库', approverId: '90018388', status: 'pending', passTime: '' },
+                { id: 6, empId: '90018373', empName: '张伟', station: '杭州西湖服务站', plannedDate: '2026-07-15', submitTime: '2026-06-28 09:30:15',
+                  node: '核销单完结', approver: '李经理', approverId: '90018100', status: 'pending', passTime: '' },
+                { id: 7, empId: '90018373', empName: '张伟', station: '杭州西湖服务站', plannedDate: '2026-07-15', submitTime: '2026-06-28 09:30:15',
+                  node: '借件库存核销', approver: '张仓库', approverId: '90018388', status: 'pending', passTime: '' },
+                { id: 8, empId: '90018373', empName: '张伟', station: '杭州西湖服务站', plannedDate: '2026-07-15', submitTime: '2026-06-28 09:30:15',
+                  node: '款项结清', approver: '王会计', approverId: '90018400', status: 'pending', passTime: '' },
+                { id: 9, empId: '90018373', empName: '张伟', station: '杭州西湖服务站', plannedDate: '2026-07-15', submitTime: '2026-06-28 09:30:15',
+                  node: '发票完结', approver: '王芳', approverId: '90018521', status: 'pending', passTime: '' },
+                { id: 10, empId: '90018373', empName: '张伟', station: '杭州西湖服务站', plannedDate: '2026-07-15', submitTime: '2026-06-28 09:30:15',
+                  node: '审批完结', approver: '李敏', approverId: '90018600', status: 'pending', passTime: '' },
+                { id: 11, empId: '90018456', empName: '李强', station: '宁波鄞州服务站', plannedDate: '2026-07-20', submitTime: '2026-06-29 10:15:08',
+                  node: '服务单完结', approver: '赵主管', approverId: '90018200', status: 'pending', passTime: '' },
+                { id: 12, empId: '90018456', empName: '李强', station: '宁波鄞州服务站', plannedDate: '2026-07-20', submitTime: '2026-06-29 10:15:08',
+                  node: '三包索赔单完结', approver: '赵主管', approverId: '90018200', status: 'pending', passTime: '' },
+                { id: 13, empId: '90018456', empName: '李强', station: '宁波鄞州服务站', plannedDate: '2026-07-20', submitTime: '2026-06-29 10:15:08',
+                  node: '借件库存核销', approver: '张仓库', approverId: '90018388', status: 'pending', passTime: '' },
+                { id: 14, empId: '90018456', empName: '李强', station: '宁波鄞州服务站', plannedDate: '2026-07-20', submitTime: '2026-06-29 10:15:08',
+                  node: '款项结清', approver: '王会计', approverId: '90018400', status: 'passed', passTime: '2026-06-29 16:00:22' },
+                { id: 15, empId: '90018456', empName: '李强', station: '宁波鄞州服务站', plannedDate: '2026-07-20', submitTime: '2026-06-29 10:15:08',
+                  node: '审批完结', approver: '李敏', approverId: '90018600', status: 'pending', passTime: '' },
+                { id: 16, empId: '90018521', empName: '王芳', station: '温州鹿城服务站', plannedDate: '2026-07-10', submitTime: '2026-06-29 14:22:40',
+                  node: '服务单完结', approver: '赵主管', approverId: '90018200', status: 'passed', passTime: '2026-06-29 15:30:11' },
+                { id: 17, empId: '90018521', empName: '王芳', station: '温州鹿城服务站', plannedDate: '2026-07-10', submitTime: '2026-06-29 14:22:40',
+                  node: '发票完结', approver: '王芳', approverId: '90018521', status: 'pending', passTime: '' },
+                { id: 18, empId: '90018521', empName: '王芳', station: '温州鹿城服务站', plannedDate: '2026-07-10', submitTime: '2026-06-29 14:22:40',
+                  node: '审批完结', approver: '李敏', approverId: '90018600', status: 'pending', passTime: '' },
+            ];
+
+
+            // ---------- 分页状态 ----------
+            const paginationState = {
+                orders: { page: 1, pageSize: 5 },
+                parts: { page: 1, pageSize: 5 },
+                invoices: { page: 1, pageSize: 5 },
+                sales: { page: 1, pageSize: 5 },
+                labors: { page: 1, pageSize: 5 }
+            };
+
+            // ---------- 辅助函数 ----------
+            function statusClass(status) {
+                const map = {
+                    '待受理': 'blue',
+                    '待派工': 'blue',
+                    '服务中': 'yellow',
+                    '待质检': 'purple',
+                    '待结算': 'warning',
+                    '待关闭': 'gray',
+                    '已领用未核销': 'yellow',
+                    '借用未归还': 'red',
+                    '已归还待确认': 'blue',
+                    '待客户确认': 'yellow',
+                    '待财务对账': 'blue',
+                    '待收款': 'green',
+                    '待服务经理审核': 'purple',
+                    '未开票': 'red',
+                    '已开票待签收': 'warning',
+                    '已签收': 'green',
+                    '待交接': 'red',
+                    '已交接待确认': 'yellow',
+                    '待注销': 'gray',
+                };
+                return map[status] || 'gray';
+            }
+
+            function renderStatus(status) {
+                const cls = statusClass(status);
+                return `<span class="status-tag ${cls}">${status}</span>`;
+            }
+
+            // ---------- 通用分页函数 ----------
+            function renderPagination(paginationId, total, page, pageSize, dataKey) {
+                const pagination = document.getElementById(paginationId);
+                const totalPages = Math.ceil(total / pageSize);
+                
+                if (total <= pageSize) {
+                    pagination.innerHTML = '';
+                    return;
+                }
+
+                let html = `
+                    <button class="page-btn" data-key="${dataKey}" data-page="1" disabled="${page === 1}">
+                        <i class="fas fa-angle-double-left"></i>
+                    </button>
+                    <button class="page-btn" data-key="${dataKey}" data-page="${page - 1}" disabled="${page === 1}">
+                        <i class="fas fa-angle-left"></i>
+                    </button>
+                `;
+
+                for (let i = 1; i <= totalPages; i++) {
+                    html += `
+                        <button class="page-btn" data-key="${dataKey}" data-page="${i}" ${page === i ? 'class="active"' : ''}>
+                            ${i}
+                        </button>
+                    `;
+                }
+
+                html += `
+                    <button class="page-btn" data-key="${dataKey}" data-page="${page + 1}" disabled="${page === totalPages}">
+                        <i class="fas fa-angle-right"></i>
+                    </button>
+                    <button class="page-btn" data-key="${dataKey}" data-page="${totalPages}" disabled="${page === totalPages}">
+                        <i class="fas fa-angle-double-right"></i>
+                    </button>
+                    <span class="page-info">共 ${total} 条</span>
+                    <select class="page-size-select" data-key="${dataKey}">
+                        <option value="5" ${pageSize === 5 ? 'selected' : ''}>5条/页</option>
+                        <option value="10" ${pageSize === 10 ? 'selected' : ''}>10条/页</option>
+                        <option value="20" ${pageSize === 20 ? 'selected' : ''}>20条/页</option>
+                        <option value="50" ${pageSize === 50 ? 'selected' : ''}>50条/页</option>
+                    </select>
+                `;
+
+                pagination.innerHTML = html;
+            }
+
+            // ---------- 分页点击事件处理 ----------
+            function bindPaginationEvents() {
+                document.addEventListener('click', function(e) {
+                    const target = e.target.closest('.page-btn');
+                    if (target && !target.disabled) {
+                        e.stopPropagation();
+                        const key = target.dataset.key;
+                        const page = parseInt(target.dataset.page);
+                        if (key === 'orders') renderOrders(page);
+                        else if (key === 'parts') renderParts(page);
+                        else if (key === 'invoices') renderInvoices(page);
+                        else if (key === 'sales') renderSales(page);
+                        else if (key === 'labors') renderLabors(page);
+                    }
+                }, true);
+
+                document.addEventListener('change', function(e) {
+                    const target = e.target.closest('.page-size-select');
+                    if (target) {
+                        const key = target.dataset.key;
+                        const pageSize = parseInt(target.value);
+                        if (key === 'orders') {
+                            paginationState.orders.pageSize = pageSize;
+                            paginationState.orders.page = 1;
+                            renderOrders();
+                        } else if (key === 'parts') {
+                            paginationState.parts.pageSize = pageSize;
+                            paginationState.parts.page = 1;
+                            renderParts();
+                        } else if (key === 'invoices') {
+                            paginationState.invoices.pageSize = pageSize;
+                            paginationState.invoices.page = 1;
+                            renderInvoices();
+                        } else if (key === 'sales') {
+                            paginationState.sales.pageSize = pageSize;
+                            paginationState.sales.page = 1;
+                            renderSales();
+                        } else if (key === 'labors') {
+                            paginationState.labors.pageSize = pageSize;
+                            paginationState.labors.page = 1;
+                            renderLabors();
+                        }
+                    }
+                });
+            }
+
+            // ---------- 选中的单据类型状态 ----------
+            let selectedOrderTypes = [];
+
+            // ---------- 渲染函数 ----------
+            function renderOrders(page) {
+                if (page !== undefined) paginationState.orders.page = page;
+                const currentPage = paginationState.orders.page;
+                const pageSize = paginationState.orders.pageSize;
+                
+                const typeCounts = {};
+                orders.forEach(o => {
+                    if (o.status !== '待关闭') {
+                        typeCounts[o.type] = (typeCounts[o.type] || 0) + 1;
+                    }
+                });
+                const typeLabels = ['服务单', '三包索赔单', '检查单', '服务索赔单', '服务申请单(让渡)', '终端销售单', '核销单', '借件单'];
+                const typeHtml = typeLabels.map(type => {
+                    const count = typeCounts[type] || 0;
+                    const isSelected = selectedOrderTypes.includes(type);
+                    return `<span class="chip ${isSelected ? 'primary active' : (count > 0 ? 'danger' : 'secondary')}" 
+                        style="margin-right:8px; cursor:pointer;" 
+                        data-type="${type}">
+                        ${type} ${count}
+                    </span>`;
+                }).join('');
+                document.getElementById('orderTypeCounts').innerHTML = typeHtml;
+                
+                const tbody = document.getElementById('orderTableBody');
+                let filtered = orders;
+                if (selectedOrderTypes.length > 0) {
+                    filtered = filtered.filter(o => selectedOrderTypes.includes(o.type));
+                }
+                const orderStatusFilter = document.getElementById('filterOrderStatus').value;
+                if (orderStatusFilter !== 'all') {
+                    filtered = filtered.filter(o => o.status === orderStatusFilter);
+                }
+                
+                const start = (currentPage - 1) * pageSize;
+                const end = start + pageSize;
+                const paginatedData = filtered.slice(start, end);
+                
+                tbody.innerHTML = paginatedData.map((o, index) => `
+                    <tr>
+                        <td>${start + index + 1}</td>
+                        <td><strong class="doc-link">${o.id}</strong></td>
+                        <td>${o.type}</td>
+                        <td>${renderStatus(o.status)}</td>
+                        <td>${o.next ? `<span class="next-step"><strong>${o.next}</strong></span>` : '-'}</td>
+                        <td>${o.date}</td>
+                        <td>${o.remark || '-'}</td>
+                        <td>
+                            <a class="link-action"><i class="fas fa-exchange-alt"></i> 转交</a>
+                        </td>
+                    </tr>
+                `).join('');
+                
+                renderPagination('orderPagination', filtered.length, currentPage, pageSize, 'orders');
+                
+                const uniqueTypes = new Set(orders.map(o => o.type));
+                document.getElementById('badgeOrders').textContent = orders.length;
+                document.getElementById('orderCount').textContent = uniqueTypes.size + '类';
+                document.getElementById('orderOpen').textContent = orders.length;
+            }
+
+            function toggleOrderType(type) {
+                const index = selectedOrderTypes.indexOf(type);
+                if (index > -1) {
+                    selectedOrderTypes.splice(index, 1);
+                } else {
+                    selectedOrderTypes.push(type);
+                }
+                paginationState.orders.page = 1;
+                renderOrders();
+            }
+
+            // 将函数暴露到全局作用域
+            window.toggleOrderType = toggleOrderType;
+
+            function renderParts(page) {
+                if (page !== undefined) paginationState.parts.page = page;
+                const currentPage = paginationState.parts.page;
+                const pageSize = paginationState.parts.pageSize;
+                
+                const tbody = document.getElementById('partsTableBody');
+                const filter = document.getElementById('filterPartsStatus').value;
+                let filtered = parts;
+                if (filter !== 'all') filtered = parts.filter(p => p.status === filter);
+                
+                const start = (currentPage - 1) * pageSize;
+                const end = start + pageSize;
+                const paginatedData = filtered.slice(start, end);
+                
+                tbody.innerHTML = paginatedData.map((p, index) => `
+                    <tr>
+                        <td>${start + index + 1}</td>
+                        <td><strong>${p.name}</strong></td>
+                        <td>${p.code}</td>
+                        <td>${p.qty}</td>
+                        <td>${p.occupied > 0 ? `<a class="doc-link" data-occupy-idx="${parts.indexOf(p)}" style="cursor:pointer;">${p.occupied}</a>` : '0'}</td>
+                        <td>${p.sourceDoc.split(',\n').map(doc => `<span class="chip primary"><span class="doc-link">${doc.replace(/借件单-/g, '')}</span></span>`).join('<br>')}</td>
+                    </tr>
+                `).join('');
+                
+                renderPagination('partsPagination', filtered.length, currentPage, pageSize, 'parts');
+                
+                document.getElementById('badgeParts').textContent = parts.reduce((sum, p) => sum + (p.qty || 0), 0);
+                document.getElementById('partsCount').textContent = parts.length + '种';
+                document.getElementById('partsOpen').textContent = parts.reduce((sum, p) => sum + (p.qty || 0), 0);
+                const totalAmount = parts.reduce((sum, p) => sum + (p.amount || 0), 0);
+                document.getElementById('partsAmount').textContent = '¥' + totalAmount.toLocaleString();
+            }
+
+            function renderSales(page) {
+                if (page !== undefined) paginationState.sales.page = page;
+                const currentPage = paginationState.sales.page;
+                const pageSize = paginationState.sales.pageSize;
+
+                const tbody = document.getElementById('saleTableBody');
+                const filter = document.getElementById('filterSaleStatus').value;
+                let filtered = sales;
+                if (filter !== 'all') filtered = sales.filter(s => s.status === filter);
+
+                const start = (currentPage - 1) * pageSize;
+                const end = start + pageSize;
+                const paginatedData = filtered.slice(start, end);
+
+                tbody.innerHTML = paginatedData.map((s, index) => {
+                    const agingClass = s.aging.includes('逾期') ? 'chip danger' : 'chip';
+                    return `
+                    <tr>
+                        <td>${start + index + 1}</td>
+                        <td><strong class="doc-link">${s.id}</strong></td>
+                        <td>${s.customer}</td>
+                        <td class="amount">¥${s.amount.toLocaleString()}</td>
+                        <td class="amount text-success">¥${s.paid.toLocaleString()}</td>
+                        <td class="amount text-danger">¥${s.unpaid.toLocaleString()}</td>
+                        <td>${s.dueDate}</td>
+                        <td><span class="${agingClass}">${s.aging}</span></td>
+                        <td>${renderStatus(s.status)}</td>
+                    </tr>
+                `;}).join('');
+
+                renderPagination('salePagination', filtered.length, currentPage, pageSize, 'sales');
+
+                const totalSale = sales.reduce((sum, s) => sum + s.unpaid, 0);
+                document.getElementById('saleAmt').textContent = '¥' + totalSale.toLocaleString();
+                document.getElementById('badgeSettle').textContent = sales.length + labors.length;
+            }
+
+            function renderLabors(page) {
+                if (page !== undefined) paginationState.labors.page = page;
+                const currentPage = paginationState.labors.page;
+                const pageSize = paginationState.labors.pageSize;
+
+                const tbody = document.getElementById('laborTableBody');
+                const filter = document.getElementById('filterLaborStatus').value;
+                let filtered = labors;
+                if (filter !== 'all') filtered = labors.filter(l => l.status === filter);
+
+                const start = (currentPage - 1) * pageSize;
+                const end = start + pageSize;
+                const paginatedData = filtered.slice(start, end);
+
+                tbody.innerHTML = paginatedData.map((l, index) => `
+                    <tr>
+                        <td>${start + index + 1}</td>
+                        <td><strong class="doc-link">${l.id}</strong></td>
+                        <td>${l.customer}</td>
+                        <td>${l.hours}</td>
+                        <td class="amount text-success">¥${l.total.toLocaleString()}</td>
+                        <td>${renderStatus(l.status)}</td>
+                    </tr>
+                `).join('');
+
+                renderPagination('laborPagination', filtered.length, currentPage, pageSize, 'labors');
+
+                const totalLabor = labors.reduce((sum, l) => sum + l.total, 0);
+                document.getElementById('laborAmt').textContent = '¥' + totalLabor.toLocaleString();
+                document.getElementById('amountTotal').textContent = '¥' + (sales.reduce((s, x) => s + x.unpaid, 0) +
+                    totalLabor).toLocaleString();
+            }
+
+            function renderInvoices(page) {
+                if (page !== undefined) paginationState.invoices.page = page;
+                const currentPage = paginationState.invoices.page;
+                const pageSize = paginationState.invoices.pageSize;
+                
+                const tbody = document.getElementById('invoiceTableBody');
+                const filter = document.getElementById('filterInvoiceStatus').value;
+                let filtered = invoices;
+                if (filter !== 'all') filtered = invoices.filter(i => i.status === filter);
+                
+                const start = (currentPage - 1) * pageSize;
+                const end = start + pageSize;
+                const paginatedData = filtered.slice(start, end);
+                
+                tbody.innerHTML = paginatedData.map((i, index) => `
+                    <tr>
+                        <td>${start + index + 1}</td>
+                        <td><strong class="doc-link">${i.bizId}</strong></td>
+                        <td>${i.customer}</td>
+                        <td class="amount">¥${i.amount.toLocaleString()}</td>
+                        <td>${renderStatus(i.status)}</td>
+                    </tr>
+                `).join('');
+                
+                renderPagination('invoicePagination', filtered.length, currentPage, pageSize, 'invoices');
+                
+                document.getElementById('badgeInvoice').textContent = invoices.length;
+                document.getElementById('invoiceCount').textContent = invoices.length;
+                document.getElementById('noInvoice').textContent = invoices.filter(i => i.status === '未开票').length;
+                document.getElementById('noSign').textContent = invoices.filter(i => i.status === '已开票待签收').length;
+            }
+
+            // ---------- 统计卡片汇总 ----------
+            function updateStats() {
+            }
+
+            // ---------- Tab 切换 ----------
+            function initTabs() {
+                const btns = document.querySelectorAll('.tab-btn');
+                const contents = {
+                    tab1: document.getElementById('tab1'),
+                    tab2: document.getElementById('tab2'),
+                    tab3: document.getElementById('tab3'),
+                    tab4: document.getElementById('tab4'),
+                };
+                btns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        btns.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        Object.keys(contents).forEach(key => {
+                            contents[key].classList.toggle('active', key === this.dataset.tab);
+                        });
+                    });
+                });
+            }
+
+            // ---------- 筛选事件 ----------
+            function bindFilters() {
+                document.getElementById('filterPartsStatus').addEventListener('change', function() {
+                    paginationState.parts.page = 1;
+                    renderParts();
+                });
+                document.getElementById('filterInvoiceStatus').addEventListener('change', function() {
+                    paginationState.invoices.page = 1;
+                    renderInvoices();
+                });
+                document.getElementById('filterOrderStatus').addEventListener('change', function() {
+                    paginationState.orders.page = 1;
+                    renderOrders();
+                });
+                document.getElementById('filterSaleStatus').addEventListener('change', function() {
+                    paginationState.sales.page = 1;
+                    renderSales();
+                });
+                document.getElementById('filterLaborStatus').addEventListener('change', function() {
+                    paginationState.labors.page = 1;
+                    renderLabors();
+                });
+
+                // 单据类型标签点击事件
+                document.getElementById('orderTypeCounts').addEventListener('click', function(e) {
+                    const chip = e.target.closest('.chip');
+                    if (chip && chip.dataset.type) {
+                        const type = chip.dataset.type;
+                        toggleOrderType(type);
+                    }
+                });
+            }
+
+            // ---------- 配件占用详情模态框 ----------
+            function initOccupyModal() {
+                document.getElementById('partsTableBody').addEventListener('click', function(e) {
+                    const link = e.target.closest('[data-occupy-idx]');
+                    if (!link) return;
+                    const idx = parseInt(link.dataset.occupyIdx);
+                    const part = parts[idx];
+                    if (!part) return;
+                    document.getElementById('occupyPartCode').textContent = part.code;
+                    document.getElementById('occupyPartName').textContent = part.name;
+                    const total = (part.occupyList || []).reduce((sum, item) => sum + item.qty, 0);
+                    document.getElementById('occupyTotal').textContent = total;
+                    const tbody = document.getElementById('occupyTableBody');
+                    if (!part.occupyList || part.occupyList.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--gray-500);padding:16px;">暂无占用记录</td></tr>';
+                    } else {
+                        tbody.innerHTML = part.occupyList.map((item, i) => `
+                            <tr>
+                                <td>${i + 1}</td>
+                                <td>${item.docType}</td>
+                                <td><strong class="doc-link">${item.docId}</strong></td>
+                                <td>${item.creator}</td>
+                                <td>${renderStatus(item.docStatus)}</td>
+                                <td>${item.qty}</td>
+                                <td>${item.time}</td>
+                            </tr>
+                        `).join('');
+                    }
+                    document.getElementById('occupyModal').classList.add('show');
+                });
+
+                document.getElementById('btnCloseOccupyModal').addEventListener('click', function() {
+                    document.getElementById('occupyModal').classList.remove('show');
+                });
+            }
+
+            // ---------- 业务结算申请模态页面 ----------
+            function initResignModal() {
+                const modal = document.getElementById('resignModal');
+                const btnResign = document.getElementById('btnResign');
+                const btnCloseModal = document.getElementById('btnCloseModal');
+                const btnCancelResign = document.getElementById('btnCancelResign');
+                const btnSubmitResign = document.getElementById('btnSubmitResign');
+                const resignDate = document.getElementById('resignDate');
+
+                // 设置最小日期为今天
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                resignDate.min = `${yyyy}-${mm}-${dd}`;
+
+                // 打开模态页面
+                btnResign.addEventListener('click', function() {
+                    const emp = engineers[activeEngineerId];
+                    document.getElementById('applicantName').value = emp.name + ' - ' + emp.id;
+                    modal.classList.add('show');
+                });
+
+                // 关闭模态页面
+                function closeModal() {
+                    modal.classList.remove('show');
+                    document.getElementById('resignForm').reset();
+                }
+
+                btnCloseModal.addEventListener('click', closeModal);
+                btnCancelResign.addEventListener('click', closeModal);
+
+                // 点击遮罩层关闭
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        closeModal();
+                    }
+                });
+
+                // 切换为撤销业务结算申请按钮
+                function switchToCancelButton() {
+                    btnResign.innerHTML = '<i class="fas fa-undo"></i> 撤销业务结算';
+                    btnResign.className = 'btn-cancel-resign';
+                    btnResign.id = 'btnCancelResignApp';
+                }
+
+                // 切换为申请业务结算按钮
+                function switchToApplyButton() {
+                    const btn = document.getElementById('btnCancelResignApp');
+                    btn.innerHTML = '<i class="fas fa-user-times"></i> 申请业务结算';
+                    btn.className = 'btn-resign';
+                    btn.id = 'btnResign';
+                    btn.addEventListener('click', function() {
+                        modal.classList.add('show');
+                    });
+                }
+
+                // 提交申请
+                btnSubmitResign.addEventListener('click', function() {
+                    const date = resignDate.value;
+                    const reason = document.getElementById('resignReason').value.trim();
+
+                    if (!date) {
+                        alert('请选择计划结清日期');
+                        resignDate.focus();
+                        return;
+                    }
+
+                    if (!reason) {
+                        alert('请填写业务结算原因');
+                        document.getElementById('resignReason').focus();
+                        return;
+                    }
+
+                    const emp = engineers[activeEngineerId];
+                    alert('业务结算申请已提交！\n\n申请人：' + emp.name + ' - ' + emp.id + '\n计划结清日期：' + date + '\n业务结算原因：' + reason);
+                    closeModal();
+                    renderFlowProgress(date);
+                    switchToCancelButton();
+                });
+
+                // 撤销业务结算申请（事件委托）
+                document.addEventListener('click', function(e) {
+                    if (e.target.closest('#btnCancelResignApp')) {
+                        if (confirm('确定要撤销业务结算申请吗？')) {
+                            stopFlowSimulation();
+                            document.getElementById('flowProgress').style.display = 'none';
+                            document.getElementById('btnCertificate').style.display = 'none';
+                            switchToApplyButton();
+                            alert('业务结算申请已撤销');
+                        }
+                    }
+                });
+
+                // 生成业务结清凭证
+                document.getElementById('btnCertificate').addEventListener('click', function() {
+                    const now = new Date();
+                    const certNo = 'YWSQ' + now.getFullYear() + (now.getMonth()+1).toString().padStart(2,'0') + now.getDate().toString().padStart(2,'0') + Math.floor(Math.random()*10000).toString().padStart(4,'0');
+                    const emp = engineers[activeEngineerId];
+
+                    document.getElementById('certEmpName').textContent = emp.name;
+                    document.getElementById('certEmpId').textContent = emp.id;
+                    document.getElementById('certApplicant').textContent = emp.name + ' - ' + emp.id;
+                    document.getElementById('certDate').textContent = flowPlannedDate;
+                    document.getElementById('certActualDate').textContent = now.getFullYear() + '-' + (now.getMonth()+1).toString().padStart(2,'0') + '-' + now.getDate().toString().padStart(2,'0');
+                    document.getElementById('certTime').textContent = formatNow();
+                    document.getElementById('certNo').textContent = certNo;
+
+                    // 填充审批记录（从 flowStepData 提取）
+                    const certRows = [];
+                    flowStepData.forEach(step => {
+                        // 跳过申请提交和接收申请（非审批节点）
+                        if (step.id === 1 || step.id === 2) return;
+                        // 审批时间 = 通过时间往前推3秒（模拟审批发起时间）
+                        let approvalTime = '-';
+                        if (step.time) {
+                            const passed = new Date(step.time.replace(/-/g, '/'));
+                            passed.setSeconds(passed.getSeconds() - 3);
+                            const pad = n => n.toString().padStart(2, '0');
+                            approvalTime = `${passed.getFullYear()}-${pad(passed.getMonth()+1)}-${pad(passed.getDate())} ${pad(passed.getHours())}:${pad(passed.getMinutes())}:${pad(passed.getSeconds())}`;
+                        }
+                        certRows.push(`
+                            <tr style="border-bottom:1px solid var(--gray-200);">
+                                <td style="padding:4px 0;">${step.label}</td>
+                                <td style="padding:4px 0;font-weight:600;">${step.person || '-'}</td>
+                                <td style="padding:4px 0;color:var(--gray-500);">${approvalTime}</td>
+                                <td style="padding:4px 0;text-align:right;color:var(--gray-500);">${step.time || '-'}</td>
+                            </tr>
+                        `);
+                    });
+                    document.querySelector('#certApprovals tbody').innerHTML = certRows.join('');
+
+                    document.getElementById('certificateModal').classList.add('show');
+                });
+
+                // 关闭凭证模态框
+                document.getElementById('btnCloseCertificateModal').addEventListener('click', function() {
+                    document.getElementById('certificateModal').classList.remove('show');
+                });
+
+                document.getElementById('btnDownloadCert').addEventListener('click', function() {
+                    alert('凭证已下载到本地！');
+                    document.getElementById('certificateModal').classList.remove('show');
+                });
+            }
+
+            // ---------- 渲染流程进度条 ----------
+            // 流程步骤数据（在IIFE内维护）
+            let flowStepData = [];
+            let flowPlannedDate = '';
+            let flowTimer = null;
+
+            function formatNow() {
+                const now = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                return `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+            }
+
+            function renderFlowProgress(plannedDate) {
+                flowPlannedDate = plannedDate;
+                const submitTime = formatNow();
+                const emp = engineers[activeEngineerId];
+                const empLabel = emp.name + ' - ' + emp.id;
+
+                flowStepData = [
+                    { id: 1, label: '申请提交', status: 'completed', time: submitTime, person: empLabel },
+                    { id: 2, label: '接收申请', status: 'completed', time: submitTime, person: '李敏 - 90018521' },
+                    { id: 3, label: '服务单完结', status: 'active', time: '', person: empLabel, group: 'docs' },
+                    { id: 4, label: '三包索赔单完结', status: 'active', time: '', person: empLabel, group: 'docs' },
+                    { id: 5, label: '检查单完结', status: 'active', time: '', person: empLabel, group: 'docs' },
+                    { id: 6, label: '终端销售单完结', status: 'active', time: '', person: empLabel, group: 'docs' },
+                    { id: 7, label: '借件单完结', status: 'active', time: '', person: empLabel, group: 'docs' },
+                    { id: 8, label: '核销单完结', status: 'active', time: '', person: empLabel, group: 'docs' },
+                    { id: 9, label: '借件库存核销', status: 'pending', time: '', person: '' },
+                    { id: 10, label: '款项结清', status: 'pending', time: '', person: '' },
+                    { id: 11, label: '发票完结', status: 'pending', time: '', person: '' },
+                    { id: 12, label: '审批完结', status: 'pending', time: '', person: '' },
+                ];
+
+                renderFlowSteps();
+                document.getElementById('flowPlannedDate').innerHTML = '<i class="far fa-calendar-alt"></i> 计划结清日期：' + plannedDate;
+                document.getElementById('flowProgress').style.display = 'block';
+                document.getElementById('btnCertificate').style.display = 'none';
+
+                // 模拟流程自动推进
+                startFlowSimulation();
+            }
+
+            let flowExpanded = false;
+
+            function renderFlowSteps() {
+                const container = document.getElementById('flowSteps');
+                let html = '';
+                let i = 0;
+                while (i < flowStepData.length) {
+                    const step = flowStepData[i];
+                    if (step.group) {
+                        const groupName = step.group;
+                        const groupSteps = [];
+                        while (i < flowStepData.length && flowStepData[i].group === groupName) {
+                            groupSteps.push(flowStepData[i]);
+                            i++;
+                        }
+                        const allDone = groupSteps.every(s => s.status === 'completed');
+                        const anyActive = groupSteps.some(s => s.status === 'active');
+                        const groupStatus = allDone ? 'completed' : (anyActive ? 'active' : 'pending');
+                        const doneCount = groupSteps.filter(s => s.status === 'completed').length;
+                        const totalCount = groupSteps.length;
+                        const groupIcon = allDone ? '<i class="fas fa-check"></i>' : (anyActive ? '<i class="fas fa-spinner fa-spin"></i>' : '<i class="fas fa-code-branch"></i>');
+
+                        html += `<div class="flow-step ${groupStatus}" style="cursor:pointer;" onclick="toggleParallelGroup()">`;
+                        html += `<div class="step-icon">${groupIcon}</div>`;
+                        html += `<div class="step-label">单据完结</div>`;
+                        if (allDone) {
+                            const lastTime = groupSteps.map(s => s.time).filter(Boolean).sort().pop() || '';
+                            html += `<div class="step-time">${lastTime}</div>`;
+                        }
+                        html += `<div class="step-person">${doneCount}/${totalCount} 已完成 <i class="fas fa-${flowExpanded ? 'chevron-up' : 'chevron-down'}" style="margin-left:4px;"></i></div>`;
+                        html += `</div>`;
+
+                        if (flowExpanded) {
+                            html += `<div class="flow-parallel-group ${groupStatus}">`;
+                            html += `<div class="flow-parallel-label"><i class="fas fa-code-branch"></i> 单据完结（并行）</div>`;
+                            html += `<div class="flow-parallel-steps">`;
+                            groupSteps.forEach(s => {
+                                html += renderSingleStep(s);
+                            });
+                            html += `</div></div>`;
+                        }
+                    } else {
+                        html += renderSingleStep(step);
+                        i++;
+                    }
+                }
+                container.innerHTML = html;
+            }
+
+            function toggleParallelGroup() {
+                flowExpanded = !flowExpanded;
+                renderFlowSteps();
+            }
+
+            window.toggleParallelGroup = toggleParallelGroup;
+
+            function renderSingleStep(step) {
+                return `
+                    <div class="flow-step ${step.status}">
+                        <div class="step-icon">
+                            ${step.status === 'completed' ? '<i class="fas fa-check"></i>' : step.status === 'active' ? '<i class="fas fa-spinner fa-spin"></i>' : step.id}
+                        </div>
+                        <div class="step-label">${step.label}</div>
+                        ${step.time ? `<div class="step-time">${step.time}</div>` : ''}
+                        ${step.person ? `<div class="step-person">${step.person}</div>` : ''}
+                    </div>
+                `;
+            }
+
+            function startFlowSimulation() {
+                if (flowTimer) clearTimeout(flowTimer);
+
+                flowTimer = setTimeout(function advanceStep() {
+                    const emp = engineers[activeEngineerId];
+                    const empLabel = emp.name + ' - ' + emp.id;
+                    const stepPersons = {
+                        3: empLabel,
+                        4: empLabel,
+                        5: empLabel,
+                        6: empLabel,
+                        7: empLabel,
+                        8: empLabel,
+                        9: '张仓库 - 90018388',
+                        10: '王芳 - 90018200',
+                        11: '王芳 - 90018200',
+                        12: '李敏 - 90018521'
+                    };
+
+                    // 找到所有active步骤
+                    const activeIndices = flowStepData.map((s, idx) => s.status === 'active' ? idx : -1).filter(idx => idx !== -1);
+
+                    if (activeIndices.length === 0) return;
+
+                    // 完成第一个active步骤（模拟并行中的某个先完成）
+                    const activeIdx = activeIndices[0];
+                    flowStepData[activeIdx].status = 'completed';
+                    flowStepData[activeIdx].time = formatNow();
+                    if (stepPersons[flowStepData[activeIdx].id]) {
+                        flowStepData[activeIdx].person = stepPersons[flowStepData[activeIdx].id];
+                    }
+
+                    // 检查是否还有active步骤
+                    const remainingActive = flowStepData.filter(s => s.status === 'active');
+
+                    if (remainingActive.length > 0) {
+                        // 并行组中还有未完成的，继续推进
+                        renderFlowSteps();
+                        flowTimer = setTimeout(advanceStep, 2000);
+                    } else {
+                        // 所有active都完成了，激活下一个pending步骤
+                        const nextPendingIdx = flowStepData.findIndex(s => s.status === 'pending');
+                        if (nextPendingIdx !== -1) {
+                            flowStepData[nextPendingIdx].status = 'active';
+                            const nextId = flowStepData[nextPendingIdx].id;
+                            if (stepPersons[nextId]) {
+                                flowStepData[nextPendingIdx].person = stepPersons[nextId];
+                            }
+                            renderFlowSteps();
+                            flowTimer = setTimeout(advanceStep, 3000);
+                        } else {
+                            // 全部完成
+                            renderFlowSteps();
+                            document.getElementById('btnCertificate').style.display = 'inline-flex';
+                        }
+                    }
+                }, 3000);
+            }
+
+            function stopFlowSimulation() {
+                if (flowTimer) {
+                    clearTimeout(flowTimer);
+                    flowTimer = null;
+                }
+                flowExpanded = false;
+            }
+
+            // ---------- 总部审批中心渲染 ----------
+            let acCollapsed = false;
+            const acPagination = { page: 1, pageSize: 5 };
+
+            function getPendingApprovalTasks() {
+                const sortBy = document.getElementById('acSortBy') ? document.getElementById('acSortBy').value : 'submitTime';
+                return approvalTasks
+                    .filter(t => t.status === 'pending')
+                    .sort((a, b) => (a[sortBy] || '').localeCompare(b[sortBy] || ''));
+            }
+
+            function renderApprovalTasks() {
+                const pendingTasks = getPendingApprovalTasks();
+                const pendingCount = pendingTasks.length;
+                document.getElementById('acPendingCount').textContent = pendingCount;
+
+                const tbody = document.getElementById('approvalTableBody');
+                if (pendingCount === 0) {
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--gray-500);padding:24px;">暂无待审批任务</td></tr>';
+                    document.getElementById('approvalPagination').innerHTML = '';
+                    return;
+                }
+
+                const pageSize = acPagination.pageSize;
+                const totalPages = Math.ceil(pendingCount / pageSize);
+                if (acPagination.page > totalPages) acPagination.page = 1;
+                const start = (acPagination.page - 1) * pageSize;
+                const pageData = pendingTasks.slice(start, start + pageSize);
+
+                tbody.innerHTML = pageData.map((t, idx) => {
+                    const empLabel = t.empName + ' - ' + t.empId;
+                    const approverLabel = t.approver + ' - ' + t.approverId;
+                    return `<tr>
+                        <td>${start + idx + 1}</td>
+                        <td><span class="emp-tag">${empLabel}</span></td>
+                        <td>${t.station}</td>
+                        <td>${t.plannedDate}</td>
+                        <td style="font-size:13px;color:var(--gray-600);">${t.submitTime}</td>
+                        <td><span class="node-tag">${t.node}</span></td>
+                        <td><span class="approver-tag">${approverLabel}</span></td>
+                        <td><button class="btn-approve" data-task-id="${t.id}"><i class="fas fa-check"></i> 审批通过</button></td>
+                    </tr>`;
+                }).join('');
+
+                renderApprovalPagination(pendingCount, totalPages);
+            }
+
+            function renderApprovalPagination(total, totalPages) {
+                const container = document.getElementById('approvalPagination');
+                if (totalPages <= 1) {
+                    container.innerHTML = `<div class="page-info">共 ${total} 条</div>`;
+                    return;
+                }
+                const cur = acPagination.page;
+                let pages = '';
+                pages += `<button class="page-btn ${cur === 1 ? 'disabled' : ''}" data-ac-page="${cur - 1}"><i class="fas fa-chevron-left"></i></button>`;
+                for (let p = 1; p <= totalPages; p++) {
+                    pages += `<button class="page-btn ${p === cur ? 'active' : ''}" data-ac-page="${p}">${p}</button>`;
+                }
+                pages += `<button class="page-btn ${cur === totalPages ? 'disabled' : ''}" data-ac-page="${cur + 1}"><i class="fas fa-chevron-right"></i></button>`;
+                pages += `<select class="page-size"><option value="5">5条/页</option><option value="10">10条/页</option><option value="20">20条/页</option><option value="50">50条/页</option></select>`;
+                pages += `<div class="page-info">共 ${total} 条</div>`;
+                container.innerHTML = pages;
+                const sel = container.querySelector('.page-size');
+                sel.value = acPagination.pageSize;
+            }
+
+            function approveTask(taskId) {
+                const task = approvalTasks.find(t => t.id === taskId);
+                if (!task || task.status === 'passed') return;
+                if (!confirm(`确认审批通过？\n\n申请人：${task.empName} - ${task.empId}\n审批节点：${task.node}\n审批人：${task.approver} - ${task.approverId}`)) return;
+                task.status = 'passed';
+                task.passTime = formatNow();
+                renderApprovalTasks();
+                if (confirm('审批通过！是否查看该工程师的业务结算进度？')) {
+                    document.getElementById('selectEmployee').value = task.empId;
+                    switchEngineer(task.empId);
+                }
+            }
+
+            // ---------- 工程师切换 ----------
+            function switchEngineer(empId) {
+                activeEngineerId = empId;
+                const emp = engineers[empId];
+                orders = emp.orders;
+                parts = emp.parts;
+                sales = emp.sales;
+                labors = emp.labors;
+                invoices = emp.invoices;
+
+                // 更新头部工号/手机号
+                document.getElementById('empId').textContent = emp.id;
+                document.getElementById('empPhone').textContent = emp.phone;
+
+                // 重置分页状态
+                Object.keys(paginationState).forEach(key => {
+                    paginationState[key].page = 1;
+                });
+
+                // 重置筛选状态
+                const filterOrderStatus = document.getElementById('filterOrderStatus');
+                const filterSaleStatus = document.getElementById('filterSaleStatus');
+                const filterLaborStatus = document.getElementById('filterLaborStatus');
+                const filterInvoiceStatus = document.getElementById('filterInvoiceStatus');
+                if (filterOrderStatus) filterOrderStatus.value = 'all';
+                if (filterSaleStatus) filterSaleStatus.value = 'all';
+                if (filterLaborStatus) filterLaborStatus.value = 'all';
+                if (filterInvoiceStatus) filterInvoiceStatus.value = 'all';
+
+                // 重置单据类型标签筛选
+                selectedOrderTypes = [];
+
+                // 重新渲染所有列表
+                renderOrders();
+                renderParts();
+                renderSales();
+                renderLabors();
+                renderInvoices();
+                updateStats();
+
+                // 隐藏业务结算进度（新工程师未提交申请）
+                if (flowTimer) clearTimeout(flowTimer);
+                document.getElementById('flowProgress').style.display = 'none';
+                document.getElementById('btnCertificate').style.display = 'none';
+                switchToApplyButton();
+            }
+
+            // ---------- 初始化 ----------
+            function init() {
+                renderApprovalTasks();
+                renderOrders();
+                renderParts();
+                renderSales();
+                renderLabors();
+                renderInvoices();
+                updateStats();
+                initTabs();
+                bindFilters();
+                bindPaginationEvents();
+                initResignModal();
+                initOccupyModal();
+
+                // 工程师下拉切换事件
+                document.getElementById('selectEmployee').addEventListener('change', function(e) {
+                    switchEngineer(e.target.value);
+                });
+
+                // 审批通过按钮事件委托
+                document.getElementById('approvalTableBody').addEventListener('click', function(e) {
+                    const btn = e.target.closest('.btn-approve');
+                    if (btn) {
+                        const taskId = parseInt(btn.dataset.taskId);
+                        approveTask(taskId);
+                    }
+                });
+
+                // 审批中心折叠切换
+                document.getElementById('acToggle').addEventListener('click', function() {
+                    acCollapsed = !acCollapsed;
+                    const body = document.getElementById('acBody');
+                    const chevron = document.getElementById('acChevron');
+                    if (acCollapsed) {
+                        body.style.display = 'none';
+                        chevron.className = 'fas fa-chevron-down';
+                    } else {
+                        body.style.display = 'block';
+                        chevron.className = 'fas fa-chevron-up';
+                    }
+                });
+
+                // 审批中心分页事件
+                document.getElementById('approvalPagination').addEventListener('click', function(e) {
+                    const btn = e.target.closest('.page-btn');
+                    if (btn && !btn.classList.contains('disabled')) {
+                        const page = parseInt(btn.dataset.acPage);
+                        if (!isNaN(page)) {
+                            acPagination.page = page;
+                            renderApprovalTasks();
+                        }
+                    }
+                });
+                document.getElementById('approvalPagination').addEventListener('change', function(e) {
+                    if (e.target.classList.contains('page-size')) {
+                        acPagination.pageSize = parseInt(e.target.value);
+                        acPagination.page = 1;
+                        renderApprovalTasks();
+                    }
+                });
+
+                // 排序切换事件
+                document.getElementById('acSortBy').addEventListener('change', function() {
+                    acPagination.page = 1;
+                    renderApprovalTasks();
+                });
+            }
+
+            init();
+
+        })();
+    </script>
+
+</body>
+</html>

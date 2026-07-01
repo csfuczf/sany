@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>业务导航 - 配件模块</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5c8a;
+            --primary-light: #2a7bb5;
+            --primary-dark: #0e3b5a;
+            --success: #2e7d32;
+            --warning: #b76e0a;
+            --info: #0d6efd;
+            --purple: #7b1fa2;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #ced4da;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --transition: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #f0f4f8;
+            color: var(--gray-800);
+            line-height: 1.6;
+            font-size: 15px;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* ========== 主区域 ========== */
+        .main {
+            margin-left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 32px 40px 40px;
+        }
+
+        .main::-webkit-scrollbar {
+            width: 8px;
+        }
+        .main::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 4px;
+        }
+
+        /* 顶部条 */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--gray-500);
+        }
+
+        .breadcrumb .crumb {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .breadcrumb .crumb a {
+            color: var(--gray-500);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+
+        .breadcrumb .crumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb .crumb.current {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .breadcrumb i {
+            font-size: 11px;
+            color: var(--gray-300);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        .topbar-right .date-pill {
+            background: #fff;
+            padding: 6px 14px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .topbar-right .date-pill i {
+            color: var(--primary);
+        }
+
+        /* 内容标题 */
+        .content-header {
+            margin-bottom: 22px;
+        }
+
+        .content-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-header h2 i {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .content-header p {
+            font-size: 14px;
+            color: var(--gray-500);
+        }
+
+        /* 卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 18px;
+        }
+
+        .nav-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 22px 22px 18px;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: transform var(--transition), box-shadow var(--transition);
+            border: 1px solid var(--gray-200);
+            cursor: pointer;
+        }
+
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            transition: width var(--transition);
+        }
+
+        /* 卡片序号 */
+        .nav-card .card-num {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 8px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(26, 92, 138, 0.3);
+            z-index: 2;
+        }
+        .nav-card .card-num .num-label {
+            font-size: 10px;
+            opacity: 0.7;
+            margin-right: 3px;
+            font-weight: 500;
+        }
+
+        /* 计划卡片 */
+        .plan-card {
+            border-left: 5px solid #7b1fa2;
+        }
+        .plan-card::before {
+            background: #7b1fa2;
+        }
+        .plan-card .card-icon.plan {
+            background: linear-gradient(135deg, #7b1fa2, #9c27b0);
+        }
+        .plan-card:hover {
+            transform: none;
+        }
+        .plan-card .card-desc {
+            margin-bottom: 14px;
+        }
+
+        /* 计划清单 */
+        .plan-list {
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .plan-list .plan-head {
+            display: flex;
+            background: var(--gray-100);
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-600);
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .plan-list .plan-head .ph-func { flex: 1; }
+        .plan-list .plan-head .ph-date {
+            width: 110px;
+            text-align: right;
+        }
+        .plan-item {
+            display: flex;
+            align-items: center;
+            padding: 9px 14px;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 13px;
+            transition: background var(--transition);
+        }
+        .plan-item:last-child { border-bottom: none; }
+        .plan-item:hover { background: #faf5fc; }
+        .plan-item .pi-func {
+            flex: 1;
+            color: var(--gray-700);
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            line-height: 1.5;
+        }
+        .plan-item .pi-func .pi-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #9c27b0;
+            margin-top: 7px;
+            flex-shrink: 0;
+        }
+        .plan-item .pi-date {
+            width: 110px;
+            text-align: right;
+            color: var(--gray-600);
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .plan-item .pi-date.near { color: var(--warning); }
+        .plan-item .pi-date.future { color: var(--gray-500); }
+        .plan-card .card-footer { justify-content: flex-end; }
+        .plan-card .card-footer .plan-hint {
+            font-size: 12px;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-style: italic;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .nav-card:hover::before {
+            width: 6px;
+        }
+
+        .nav-card .card-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+            padding-right: 44px;
+        }
+
+        .nav-card .card-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            font-size: 20px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .nav-card .card-icon.engineer {
+            background: linear-gradient(135deg, #1a5c8a, #2a7bb5);
+        }
+        .nav-card .card-icon.hq {
+            background: linear-gradient(135deg, #7b1fa2, #9c27b0);
+        }
+        .nav-card .card-icon.factory {
+            background: linear-gradient(135deg, #b76e0a, #d68910);
+        }
+        .nav-card .card-icon.doc {
+            background: linear-gradient(135deg, #2e7d32, #388e3c);
+        }
+        .nav-card .card-icon.doc-md {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+        }
+
+        .nav-card .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 2px;
+        }
+
+        .nav-card .card-tag {
+            font-size: 12px;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        .nav-card .card-desc {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.7;
+            flex: 1;
+            margin-bottom: 16px;
+        }
+
+        .nav-card .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .nav-card .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--gray-100);
+            color: var(--gray-600);
+        }
+
+        .nav-card .tag.blue { background: #dbeafe; color: #1a56db; }
+        .nav-card .tag.green { background: #d1fae5; color: #065f46; }
+        .nav-card .tag.purple { background: #ede9fe; color: #5b21b6; }
+        .nav-card .tag.orange { background: #fef3c7; color: #92400e; }
+
+        .nav-card .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px dashed var(--gray-200);
+        }
+
+        .nav-card .card-footer .file-info {
+            font-size: 12px;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-card .card-footer .file-info i {
+            font-size: 11px;
+        }
+
+        .nav-card .enter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            transition: gap var(--transition);
+        }
+
+        .nav-card:hover .enter-btn {
+            gap: 10px;
+        }
+
+        /* 版本管理记录 */
+        .version-panel {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+        .version-panel .vp-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: #fff;
+            cursor: pointer;
+            user-select: none;
+            transition: background var(--transition);
+        }
+        .version-panel .vp-header:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+        .version-panel .vp-header .vp-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .version-panel .vp-header .vp-title i {
+            font-size: 16px;
+        }
+        .version-panel .vp-header .vp-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            opacity: 0.85;
+        }
+        .version-panel .vp-header .vp-toggle {
+            font-size: 12px;
+            transition: transform var(--transition);
+        }
+        .version-panel.collapsed .vp-header .vp-toggle {
+            transform: rotate(-90deg);
+        }
+        .version-panel .vp-body {
+            padding: 8px 20px 16px;
+            max-height: 600px;
+            overflow-y: auto;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        .version-panel.collapsed .vp-body {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .version-panel .vp-body::-webkit-scrollbar {
+            width: 6px;
+        }
+        .version-panel .vp-body::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 3px;
+        }
+
+        /* ========== 通用区块面板（需求/计划/设计） ========== */
+        .section-panel {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+
+        .section-panel .sp-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            color: #fff;
+            cursor: pointer;
+            user-select: none;
+            transition: background var(--transition);
+        }
+        .section-panel.sp-req .sp-header {
+            background: linear-gradient(135deg, #1b5e20 0%, var(--success) 100%);
+        }
+        .section-panel.sp-req .sp-header:hover {
+            background: linear-gradient(135deg, var(--success) 0%, #4caf50 100%);
+        }
+        .section-panel.sp-plan .sp-header {
+            background: linear-gradient(135deg, #4a148c 0%, #7b1fa2 100%);
+        }
+        .section-panel.sp-plan .sp-header:hover {
+            background: linear-gradient(135deg, #7b1fa2 0%, #9c27b0 100%);
+        }
+        .section-panel.sp-design .sp-header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+        }
+        .section-panel.sp-design .sp-header:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+        .section-panel .sp-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .section-panel .sp-title i {
+            font-size: 16px;
+        }
+        .section-panel .sp-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            opacity: 0.85;
+        }
+        .section-panel .sp-toggle {
+            font-size: 12px;
+            transition: transform var(--transition);
+        }
+        .section-panel.collapsed .sp-toggle {
+            transform: rotate(-90deg);
+        }
+        .section-panel .sp-body {
+            padding: 20px;
+            max-height: 3000px;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+        }
+        .section-panel.collapsed .sp-body {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .section-panel .sp-body .card-grid {
+            margin-bottom: 0;
+        }
+
+        /* 版本时间线 */
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+            margin-top: 10px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: var(--gray-200);
+        }
+        .timeline-item {
+            position: relative;
+            padding: 8px 0 14px 4px;
+        }
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -23px;
+            top: 14px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 92, 138, 0.12);
+        }
+        .timeline-item.latest::before {
+            background: var(--success);
+            border-color: var(--success);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.18);
+        }
+        .timeline-item .ti-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+        .timeline-item .ver-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--primary);
+            color: #fff;
+        }
+        .timeline-item.latest .ver-tag {
+            background: var(--success);
+        }
+        .timeline-item .ver-tag.initial {
+            background: var(--gray-500);
+        }
+        .timeline-item .ver-date {
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+        .timeline-item .ver-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+        .timeline-item .ver-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 4px;
+        }
+        .timeline-item .ver-list li {
+            font-size: 13px;
+            color: var(--gray-600);
+            line-height: 1.7;
+            padding-left: 14px;
+            position: relative;
+        }
+        .timeline-item .ver-list li::before {
+            content: '·';
+            position: absolute;
+            left: 4px;
+            top: -2px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .timeline-item .ver-list li.add::before { color: var(--success); }
+        .timeline-item .ver-list li.del::before { color: #dc3545; }
+        .timeline-item .ver-list li.mod::before { color: var(--warning); }
+
+        /* iframe 视图 */
+        .iframe-view {
+            display: none;
+            flex-direction: column;
+            height: calc(100vh - 80px);
+        }
+        .iframe-view.active {
+            display: flex;
+        }
+        .iframe-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 10px 16px;
+            border-radius: var(--radius) var(--radius) 0 0;
+            border: 1px solid var(--gray-200);
+            border-bottom: none;
+            box-shadow: var(--shadow);
+        }
+        .iframe-toolbar .iframe-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--gray-700);
+            font-weight: 600;
+        }
+        .iframe-toolbar .iframe-title i {
+            color: var(--primary);
+        }
+        .iframe-toolbar .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+        .iframe-toolbar .btn-back:hover {
+            background: var(--primary-dark);
+        }
+        .iframe-wrap {
+            flex: 1;
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: 0 0 var(--radius) var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .iframe-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .main { padding: 24px 20px; }
+        }
+
+        @media (max-width: 640px) {
+            body { overflow: auto; height: auto; }
+            .main {
+                height: auto;
+            }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 右侧主区域 -->
+    <main class="main">
+        <!-- 内容容器 -->
+        <div id="contentArea">
+            <!-- 业务导航内容 -->
+            <div id="view-business-nav" class="view">
+                <div class="content-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> 业务导航</h2>
+                    <p>配件模块下的业务办理入口，包含工程师业务面板、总部审批中心、厂端离职导航及相关需求文档</p>
+                </div>
+
+                <!-- 版本管理记录 -->
+                <div class="version-panel collapsed" id="versionPanel">
+                    <div class="vp-header" id="vpHeader">
+                        <div class="vp-title">
+                            <i class="fas fa-history"></i>
+                            <span>版本管理记录</span>
+                        </div>
+                        <div class="vp-meta">
+                            <span><i class="far fa-clock"></i> 最近更新 2026-06-30</span>
+                            <span><i class="fas fa-code-branch"></i> 共 6 个版本</span>
+                            <i class="fas fa-chevron-down vp-toggle"></i>
+                        </div>
+                    </div>
+                    <div class="vp-body">
+                        <div class="timeline">
+                            <!-- v0.1.6 -->
+                            <div class="timeline-item latest">
+                                <div class="ti-head">
+                                    <span class="ver-tag"><i class="fas fa-star"></i> v0.1.6</span>
+                                    <span class="ver-date">2026-06-30</span>
+                                    <span class="ver-title">入口页与文档完善</span>
+                                </div>
+                                <ul class="ver-list">
+                                    <li class="add">新增 index.html 统一入口页，左侧菜单+右侧内容布局</li>
+                                    <li class="add">一级菜单：配件模块 / 服务模块 / 营销模块（手风琴展开）</li>
+                                    <li class="add">卡片链接改为 iframe 内嵌跳转，支持返回卡片导航</li>
+                                    <li class="add">生成 HTML 格式需求说明文档（9 章节）</li>
+                                    <li class="add">新增版本管理记录面板</li>
+                                </ul>
+                            </div>
+                            <!-- v0.1.5 -->
+                            <div class="timeline-item">
+                                <div class="ti-head">
+                                    <span class="ver-tag">v0.1.5</span>
+                                    <span class="ver-date">2026-06-30</span>
+                                    <span class="ver-title">业务结算流程优化</span>
+                                </div>
+                                <ul class="ver-list">
+                                    <li class="add">业务结算进度栏 7 个主节点间增加链接箭头（fa-chevron-right）</li>
+                                    <li class="add">箭头颜色随上一节点完成状态变绿</li>
+                                    <li class="add">总部视角新增"按申请人"排序方式</li>
+                                </ul>
+                            </div>
+                            <!-- v0.1.4 -->
+                            <div class="timeline-item">
+                                <div class="ti-head">
+                                    <span class="ver-tag">v0.1.4</span>
+                                    <span class="ver-date">2026-06-30</span>
+                                    <span class="ver-title">总部视角与多工程师支持</span>
+                                </div>
+                                <ul class="ver-list">
+                                    <li class="add">新建 业务导航-总部视角v0.1.html 总部审批中心</li>
+                                    <li class="add">左上角工程师改为下拉选择器（张伟/李强/王芳）</li>
+                                    <li class="add">审批中心仅显示待审批任务，分页 5 条/页</li>
+                                    <li class="add">审批中心支持折叠展开</li>
+                                    <li class="add">列表新增"所属服务站"列</li>
+                                    <li class="add">排序选项：按提交时间 / 按计划结清日期 / 按申请人</li>
+                                </ul>
+                            </div>
+                            <!-- v0.1.3 -->
+                            <div class="timeline-item">
+                                <div class="ti-head">
+                                    <span class="ver-tag">v0.1.3</span>
+                                    <span class="ver-date">2026-06-30</span>
+                                    <span class="ver-title">各 Tab 功能完善</span>
+                                </div>
+                                <ul class="ver-list">
+                                    <li class="add">单据/款项/发票 Tab 新增状态下拉筛选框与导出按钮</li>
+                                    <li class="add">款项列表新增"已付金额""待付金额""要求付款日期""账期/逾期"列</li>
+                                    <li class="add">借件库存列表新增"占用数量"列及占用详情弹窗</li>
+                                    <li class="add">配件占用详情弹窗：含单据类型/编号/创建人/状态/数量/时间</li>
+                                    <li class="add">款项两个子列表新增分页功能</li>
+                                    <li class="del">移除账号与权限 Tab 及相关 JS 代码</li>
+                                    <li class="del">发票 Tab 移除"卡点原因""下一步"列</li>
+                                </ul>
+                            </div>
+                            <!-- v0.1.2 -->
+                            <div class="timeline-item">
+                                <div class="ti-head">
+                                    <span class="ver-tag">v0.1.2</span>
+                                    <span class="ver-date">2026-06-30</span>
+                                    <span class="ver-title">业务结清凭证完善</span>
+                                </div>
+                                <ul class="ver-list">
+                                    <li class="add">凭证新增"实际结清日期"字段</li>
+                                    <li class="mod">"生成时间"更名为"凭证生成时间"</li>
+                                    <li class="mod">印章文字改为"业务结清凭证"</li>
+                                    <li class="del">移除签章栏"电子签章"文字</li>
+                                    <li class="add">凭证新增审批记录表（节点/审批人/审批时间/通过时间）</li>
+                                    <li class="mod">调整为左右双栏布局，一屏完整显示</li>
+                                    <li class="mod">左侧标题靠右对齐、值靠左对齐</li>
+                                    <li class="add">"申请业务结算"按钮可切换为"撤销业务结算"</li>
+                                </ul>
+                            </div>
+                            <!-- v0.1.1 -->
+                            <div class="timeline-item">
+                                <div class="ti-head">
+                                    <span class="ver-tag">v0.1.1</span>
+                                    <span class="ver-date">2026-06-30</span>
+                                    <span class="ver-title">业务结算流程与并行节点</span>
+                                </div>
+                                <ul class="ver-list">
+                                    <li class="add">业务结算进度 7 主节点：申请提交→接收申请→单据完结→借件库存核销→款项结清→发票完结→审批完结</li>
+                                    <li class="add">单据完结并行组：服务单/索赔单/配件单 完结情况</li>
+                                    <li class="add">所有节点完成后才显示"生成业务结清凭证"按钮</li>
+                                    <li class="add">各 Tab 新增分页功能（5/10/20/50）</li>
+                                </ul>
+                            </div>
+                            <!-- v0.1.0 -->
+                            <div class="timeline-item">
+                                <div class="ti-head">
+                                    <span class="ver-tag initial"><i class="fas fa-flag"></i> v0.1.0</span>
+                                    <span class="ver-date">2026-06-30</span>
+                                    <span class="ver-title">初始版本</span>
+                                </div>
+                                <ul class="ver-list">
+                                    <li class="add">创建 业务导航-工程师视角v0.1.html 工程师业务面板</li>
+                                    <li class="add">包含单据、借件库存、款项、发票 4 个 Tab</li>
+                                    <li class="add">业务结算流程跟踪与凭证生成</li>
+                                    <li class="add">创建 厂端-离职导航v0.1.html 厂端离职导航</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== 需求面板 ========== -->
+                <div class="section-panel sp-req collapsed" id="reqPanel">
+                    <div class="sp-header">
+                        <div class="sp-title">
+                            <i class="fas fa-file-alt"></i>
+                            <span>需求</span>
+                        </div>
+                        <div class="sp-meta">
+                            <span>1 个文档</span>
+                            <i class="fas fa-chevron-down sp-toggle"></i>
+                        </div>
+                    </div>
+                    <div class="sp-body">
+                        <div class="card-grid">
+                            <!-- 需求说明文档（无序号） -->
+                            <a class="nav-card" href="业务导航-工程师视角-需求说明文档.html">
+                                <div class="card-head">
+                                    <div class="card-icon doc"><i class="fas fa-file-alt"></i></div>
+                                    <div>
+                                        <div class="card-title">需求说明文档</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <span class="file-info"><i class="far fa-file-code"></i> 业务导航-工程师视角-需求说明文档.html</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== 计划面板 ========== -->
+                <div class="section-panel sp-plan collapsed" id="planPanel">
+                    <div class="sp-header">
+                        <div class="sp-title">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>计划</span>
+                        </div>
+                        <div class="sp-meta">
+                            <span>8 项功能点</span>
+                            <i class="fas fa-chevron-down sp-toggle"></i>
+                        </div>
+                    </div>
+                    <div class="sp-body">
+                        <!-- 计划卡片（无序号） -->
+                        <div class="nav-card plan-card">
+                            <div class="card-head">
+                                <div class="card-icon plan"><i class="fas fa-calendar-check"></i></div>
+                                <div>
+                                    <div class="card-title">计划清单</div>
+                                    <div class="card-tag">功能点 · 计划上线日期</div>
+                                </div>
+                            </div>
+                            <div class="card-desc">
+                                配件模块下各功能点的开发计划与对应上线日期，便于跟踪迭代进度。
+                            </div>
+                            <div class="plan-list">
+                                <div class="plan-head">
+                                    <div class="ph-func">功能点说明</div>
+                                    <div class="ph-date">计划上线日期</div>
+                                </div>
+                                <div class="plan-item">
+                                    <div class="pi-func"><span class="pi-dot"></span><span>借件库存预警功能（库存阈值提醒、自动补货建议）</span></div>
+                                    <div class="pi-date near">2026-07-15</div>
+                                </div>
+                                <div class="plan-item">
+                                    <div class="pi-func"><span class="pi-dot"></span><span>总部审批中心 - 批量审批与驳回功能</span></div>
+                                    <div class="pi-date near">2026-07-20</div>
+                                </div>
+                                <div class="plan-item">
+                                    <div class="pi-func"><span class="pi-dot"></span><span>工程师视角 - 移动端适配与响应式优化</span></div>
+                                    <div class="pi-date future">2026-07-28</div>
+                                </div>
+                                <div class="plan-item">
+                                    <div class="pi-func"><span class="pi-dot"></span><span>业务结清凭证 - PDF 导出与打印功能</span></div>
+                                    <div class="pi-date future">2026-08-05</div>
+                                </div>
+                                <div class="plan-item">
+                                    <div class="pi-func"><span class="pi-dot"></span><span>款项管理 - 与财务系统自动对账</span></div>
+                                    <div class="pi-date future">2026-08-12</div>
+                                </div>
+                                <div class="plan-item">
+                                    <div class="pi-func"><span class="pi-dot"></span><span>发票管理 - 电子发票平台对接</span></div>
+                                    <div class="pi-date future">2026-08-20</div>
+                                </div>
+                                <div class="plan-item">
+                                    <div class="pi-func"><span class="pi-dot"></span><span>多角色权限体系升级（RBAC 细粒度控制）</span></div>
+                                    <div class="pi-date future">2026-08-28</div>
+                                </div>
+                                <div class="plan-item">
+                                    <div class="pi-func"><span class="pi-dot"></span><span>数据看板与统计分析模块</span></div>
+                                    <div class="pi-date future">2026-09-05</div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <span class="plan-hint"><i class="fas fa-info-circle"></i> 共 8 项功能点计划</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== 设计面板 ========== -->
+                <div class="section-panel sp-design" id="designPanel">
+                    <div class="sp-header">
+                        <div class="sp-title">
+                            <i class="fas fa-paint-brush"></i>
+                            <span>设计</span>
+                        </div>
+                        <div class="sp-meta">
+                            <span>2 个页面</span>
+                            <i class="fas fa-chevron-down sp-toggle"></i>
+                        </div>
+                    </div>
+                    <div class="sp-body">
+                        <div class="card-grid">
+                            <!-- 序号 1：业务导航 - 工程师视角 -->
+                            <a class="nav-card" href="站端-PC-业务导航-工程师视角v0.1.html">
+                                <div class="card-num"><span class="num-label">No.</span>1</div>
+                                <div class="card-head">
+                                    <div class="card-icon engineer"><i class="fas fa-user-cog"></i></div>
+                                    <div>
+                                        <div class="card-title">站端-PC-业务导航 - 工程师视角</div>
+                                        <div class="card-tag">服务工程师 · 业务办理</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">
+                                    服务工程师日常业务办理面板，包含单据、借件库存、款项、发票四个 Tab，以及业务结算全流程跟踪与业务结清凭证生成。
+                                </div>
+                                <div class="card-tags">
+                                    <span class="tag blue">单据管理</span>
+                                    <span class="tag blue">借件库存</span>
+                                    <span class="tag blue">款项结算</span>
+                                    <span class="tag blue">发票跟踪</span>
+                                    <span class="tag green">业务结算流程</span>
+                                </div>
+                                <div class="card-footer">
+                                    <span class="file-info"><i class="far fa-file-code"></i> 业务导航-工程师视角v0.1.html</span>
+                                    <span class="enter-btn">进入 <i class="fas fa-arrow-right"></i></span>
+                                </div>
+                            </a>
+
+                            <!-- 序号 2：业务导航 - 总部视角 -->
+                            <a class="nav-card" href="厂端-PC-业务导航-总部视角v0.1.html">
+                                <div class="card-num"><span class="num-label">No.</span>2</div>
+                                <div class="card-head">
+                                    <div class="card-icon hq"><i class="fas fa-building"></i></div>
+                                    <div>
+                                        <div class="card-title">厂端-PC-业务导航 - 总部视角</div>
+                                        <div class="card-tag">总部审批人员 · 审批中心</div>
+                                    </div>
+                                </div>
+                                <div class="card-desc">
+                                    总部业务结算审批中心，支持查看所有工程师的待审批任务，按提交时间/计划结清日期/申请人排序，可折叠分页显示，配置审批节点的用户可点击审批通过。
+                                </div>
+                                <div class="card-tags">
+                                    <span class="tag purple">审批中心</span>
+                                    <span class="tag purple">待办列表</span>
+                                    <span class="tag purple">分页排序</span>
+                                    <span class="tag purple">多工程师切换</span>
+                                </div>
+                                <div class="card-footer">
+                                    <span class="file-info"><i class="far fa-file-code"></i> 业务导航-总部视角v0.1.html</span>
+                                    <span class="enter-btn">进入 <i class="fas fa-arrow-right"></i></span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- iframe 内嵌视图 -->
+            <div id="view-iframe" class="iframe-view">
+                <div class="iframe-toolbar">
+                    <div class="iframe-title">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span id="iframeTitle">页面预览</span>
+                    </div>
+                    <button class="btn-back" id="btnBack" type="button">
+                        <i class="fas fa-arrow-left"></i> 返回卡片导航
+                    </button>
+                </div>
+                <div class="iframe-wrap">
+                    <iframe id="contentFrame" src="about:blank" title="内容框架"></iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        var viewBusinessNav = document.getElementById('view-business-nav');
+        var viewIframe = document.getElementById('view-iframe');
+        var contentFrame = document.getElementById('contentFrame');
+        var iframeTitle = document.getElementById('iframeTitle');
+        var btnBack = document.getElementById('btnBack');
+
+        // 显示业务导航卡片视图
+        function showCardView() {
+            viewBusinessNav.style.display = 'block';
+            viewIframe.classList.remove('active');
+            contentFrame.src = 'about:blank';
+        }
+
+        // 在右侧 iframe 中加载页面
+        function loadInFrame(url, title) {
+            viewBusinessNav.style.display = 'none';
+            viewIframe.classList.add('active');
+            iframeTitle.textContent = title || '页面预览';
+            contentFrame.src = url;
+        }
+
+        // 卡片点击：在右侧 iframe 内加载，不跳转新窗口
+        var navCards = document.querySelectorAll('a.nav-card');
+        navCards.forEach(function(card) {
+            card.addEventListener('click', function(e) {
+                e.preventDefault();
+                var url = card.getAttribute('href');
+                var title = card.querySelector('.card-title') ?
+                    card.querySelector('.card-title').textContent : '页面预览';
+                loadInFrame(url, title);
+            });
+        });
+
+        // 返回按钮：回到卡片视图
+        btnBack.addEventListener('click', function() {
+            showCardView();
+        });
+
+        // 版本管理面板折叠/展开
+        var versionPanel = document.getElementById('versionPanel');
+        var vpHeader = document.getElementById('vpHeader');
+        vpHeader.addEventListener('click', function() {
+            versionPanel.classList.toggle('collapsed');
+        });
+
+        // 需求/计划/设计面板折叠/展开
+        var sectionPanels = document.querySelectorAll('.section-panel');
+        sectionPanels.forEach(function(panel) {
+            var header = panel.querySelector('.sp-header');
+            header.addEventListener('click', function() {
+                panel.classList.toggle('collapsed');
+            });
+        });
+    </script>
+</body>
+</html>

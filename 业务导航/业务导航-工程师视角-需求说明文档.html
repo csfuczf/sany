@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>业务办理导航- 需求说明文档</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+:root {
+    --primary: #1a5c8a;
+    --primary-light: #2a7bb5;
+    --primary-dark: #0e3b5a;
+    --success: #2e7d32;
+    --warning: #b76e0a;
+    --danger: #b71c1c;
+    --info: #0d6efd;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --radius: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--gray-100);
+    color: var(--gray-800);
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* 顶部封面 */
+.cover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+    color: #fff;
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.cover::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+}
+.cover::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+}
+.cover h1 { font-size: 32px; margin-bottom: 12px; position: relative; z-index: 1; }
+.cover .subtitle { font-size: 16px; opacity: 0.9; position: relative; z-index: 1; }
+.cover .meta {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+.cover .meta-item {
+    background: rgba(255,255,255,0.15);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+.cover .meta-item i { margin-right: 6px; }
+
+/* 布局 */
+.layout {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 24px;
+    padding: 24px;
+}
+
+/* 侧边导航 */
+.sidebar {
+    flex: 0 0 240px;
+    position: sticky;
+    top: 24px;
+    align-self: flex-start;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 0;
+}
+.sidebar nav a {
+    display: block;
+    padding: 10px 24px;
+    color: var(--gray-600);
+    text-decoration: none;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+.sidebar nav a:hover {
+    background: var(--gray-50);
+    color: var(--primary);
+    border-left-color: var(--primary-light);
+}
+.sidebar nav a.level2 {
+    padding-left: 40px;
+    font-size: 13px;
+    color: var(--gray-500);
+}
+.sidebar nav a.active {
+    background: rgba(26,92,138,0.06);
+    color: var(--primary);
+    border-left-color: var(--primary);
+    font-weight: 600;
+}
+.sidebar .nav-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    letter-spacing: 1px;
+    padding: 16px 24px 8px;
+    font-weight: 700;
+}
+
+/* 主内容 */
+.main {
+    flex: 1;
+    min-width: 0;
+}
+.section {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    scroll-margin-top: 24px;
+}
+.section h2 {
+    font-size: 24px;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.section h2 .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 16px;
+}
+.section h3 {
+    font-size: 18px;
+    color: var(--primary);
+    margin-top: 28px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.section h3 i { color: var(--primary-light); }
+.section h4 {
+    font-size: 15px;
+    color: var(--gray-700);
+    margin-top: 20px;
+    margin-bottom: 8px;
+    padding-left: 12px;
+    border-left: 3px solid var(--primary-light);
+}
+.section p { margin-bottom: 10px; color: var(--gray-700); }
+.section ul, .section ol { margin: 8px 0 12px 24px; }
+.section li { margin-bottom: 6px; color: var(--gray-700); }
+.section strong { color: var(--gray-900); }
+
+/* 提示框 */
+.callout {
+    background: rgba(26,92,138,0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 16px 0;
+}
+.callout.warning {
+    background: rgba(183,110,10,0.05);
+    border-left-color: var(--warning);
+}
+.callout.danger {
+    background: rgba(183,28,28,0.05);
+    border-left-color: var(--danger);
+}
+.callout.success {
+    background: rgba(46,125,50,0.05);
+    border-left-color: var(--success);
+}
+.callout-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 表格 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 14px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+thead {
+    background: var(--gray-100);
+}
+th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--gray-700);
+    border-bottom: 2px solid var(--gray-200);
+    font-size: 13px;
+    white-space: nowrap;
+}
+td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--gray-100);
+    color: var(--gray-700);
+    vertical-align: top;
+}
+tbody tr:hover { background: var(--gray-50); }
+tbody tr:last-child td { border-bottom: none; }
+
+/* 评审/澄清记录表格 - 单行不换行 */
+.review-table td, .review-table th { white-space: nowrap; }
+.review-table td.wrap-cell { white-space: normal; }
+
+/* 状态标签 */
+.tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.tag.green { background: rgba(46,125,50,0.1); color: var(--success); }
+.tag.blue { background: rgba(26,92,138,0.1); color: var(--primary); }
+.tag.orange { background: rgba(183,110,10,0.1); color: var(--warning); }
+.tag.red { background: rgba(183,28,28,0.1); color: var(--danger); }
+.tag.gray { background: var(--gray-100); color: var(--gray-500); }
+.tag.purple { background: rgba(123,31,162,0.1); color: #7b1fa2; }
+
+/* 代码块 */
+pre {
+    background: var(--gray-900);
+    color: #e0e0e0;
+    padding: 18px 22px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+code {
+    font-family: "Consolas", "Monaco", "Courier New", monospace;
+}
+p code, li code, td code {
+    background: var(--gray-100);
+    color: var(--danger);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* 流程图 */
+.flow-diagram {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 12px 0;
+    font-family: "Consolas", monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+/* 布局示意图 */
+.layout-box {
+    border: 2px solid var(--gray-300);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0;
+    font-family: "Consolas", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    background: var(--gray-50);
+    white-space: pre;
+    overflow-x: auto;
+}
+
+/* 颜色样本 */
+.color-swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 16px;
+    margin-bottom: 8px;
+}
+.color-swatch .swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    border: 1px solid var(--gray-300);
+}
+
+/* 目录 */
+.toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+.toc-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 14px;
+    text-decoration: none;
+    color: var(--gray-700);
+    transition: all 0.2s;
+}
+.toc-card:hover {
+    background: rgba(26,92,138,0.05);
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+.toc-card i {
+    color: var(--primary);
+    margin-right: 8px;
+}
+.toc-card .desc {
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 4px;
+}
+
+/* 页脚 */
+.footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--gray-400);
+    font-size: 13px;
+}
+
+/* 响应式 */
+@media (max-width: 900px) {
+    .layout { flex-direction: column; padding: 12px; }
+    .sidebar { position: static; flex: none; }
+    .section { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<div class="cover">
+    <h1><i class="fas fa-clipboard-list"></i> 业务办理导航</h1>
+    <div class="subtitle">需求说明文档 · 供开发人员使用</div>
+    <div class="meta">
+        <span class="meta-item"><i class="fas fa-file-code"></i> 基准文件：站端-PC-业务导航-工程师视角v0.1.html / 厂端-PC-业务导航-总部视角v0.1.html</span>
+        <span class="meta-item"><i class="fas fa-user"></i> 角色：服务工程师、总部审批人员</span>
+        <span class="meta-item"><i class="fas fa-tag"></i> 版本：v0.1</span>
+    </div>
+</div>
+
+<div class="layout">
+    <!-- 侧边导航 -->
+    <aside class="sidebar">
+        <nav id="nav">
+            <div class="nav-title">目录</div>
+            <a href="#sec1">一、产品概述</a>
+            <a href="#sec2">二、页面结构</a>
+            <a href="#sec3">三、功能模块</a>
+            <a href="#sec3-1" class="level2">3.1 顶部 Header</a>
+            <a href="#sec3-2" class="level2">3.2 业务结算进度条</a>
+            <a href="#sec3-3" class="level2">3.3 申请模态框</a>
+            <a href="#sec3-4" class="level2">3.4 业务结清凭证</a>
+            <a href="#sec3-5" class="level2">3.5 统计卡片</a>
+            <a href="#sec3-6" class="level2">3.6 单据标签页</a>
+            <a href="#sec3-7" class="level2">3.7 借件库存标签页</a>
+            <a href="#sec3-8" class="level2">3.8 款项标签页</a>
+            <a href="#sec3-9" class="level2">3.9 发票标签页</a>
+            <a href="#sec3-10" class="level2">3.10 工程师选择器（总部视角）</a>
+            <a href="#sec3-11" class="level2">3.11 业务结算审批中心（总部视角）</a>
+            <a href="#sec4">四、通用功能</a>
+            <a href="#sec5">五、数据模型</a>
+            <a href="#sec6">六、业务流程</a>
+            <a href="#sec7">七、UI 设计规范</a>
+            <a href="#sec8">八、技术说明</a>
+            <a href="#sec9">九、待完善项</a>
+            <a href="#sec10">十、需求评审记录</a>
+            <a href="#sec11">十一、需求澄清记录</a>
+        </nav>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main">
+
+        <!-- 一、产品概述 -->
+        <section class="section" id="sec1">
+            <h2><span class="num">1</span> 产品概述</h2>
+
+            <h3><i class="fas fa-bullseye"></i> 产品定位</h3>
+            <p>面向服务工程师与总部审批人员的<strong>业务办理导航面板</strong>，提供两个使用视角：工程师视角集中展示工程师名下的单据、借件库存、款项、发票等待办数据，并支持发起业务结算流程、生成业务结清凭证；总部视角支持在多个工程师间切换查看，并提供业务结算审批中心对全量待审批任务进行统一处理。</p>
+
+            <h3><i class="fas fa-star"></i> 核心价值</h3>
+            <ul>
+                <li><strong>一站式待办聚合</strong>：单据、借件库存、款项、发票四类数据统一展示</li>
+                <li><strong>业务结算全流程闭环</strong>：从申请提交到生成结清凭证，流程可视化</li>
+                <li><strong>并行审批流支持</strong>：单据完结节点支持多单据类型并行审批</li>
+                <li><strong>总部统一审批</strong>：总部审批人员可跨工程师查看并处理业务结算审批任务</li>
+                <li><strong>多工程师切换</strong>：总部视角支持工程师下拉切换，数据与分页/筛选状态同步重置</li>
+            </ul>
+
+            <h3><i class="fas fa-users"></i> 用户角色</h3>
+            <table>
+                <thead><tr><th>角色</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="tag blue">服务工程师</span></td><td>工程师视角主要使用者，查看自身待办数据、发起业务结算申请</td></tr>
+                    <tr><td><span class="tag purple">总部审批人员</span></td><td>总部视角使用者，通过工程师下拉切换查看各工程师数据，并在业务结算审批中心统一处理待审批任务</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 二、页面结构 -->
+        <section class="section" id="sec2">
+            <h2><span class="num">2</span> 页面结构</h2>
+
+            <h3><i class="fas fa-user-cog"></i> 2.1 工程师视角（站端 PC）</h3>
+            <p>页面自上而下分为以下区块：</p>
+            <div class="layout-box">┌─────────────────────────────────────────────┐
+│  顶部 Header                                 │
+│  - 标题：业务办理导航                          │
+│  - 工程师信息（姓名·岗位 / 工号·手机）          │
+│  - 今日日期 + 申请业务结算按钮                 │
+├─────────────────────────────────────────────┤
+│  业务结算进度条（申请提交后显示，可折叠）         │
+│  - 标题 + 计划结清日期                         │
+│  - 流程步骤节点（含链接箭头 + 并行节点）         │
+│  - 生成业务结清凭证按钮（全部完成后显示）        │
+├─────────────────────────────────────────────┤
+│  统计卡片（4 张）                              │
+│  - 单据 / 借件库存 / 未结算金额 / 发票          │
+├─────────────────────────────────────────────┤
+│  主面板 Tabs（4 个标签页）                     │
+│  - 单据 | 借件库存 | 款项 | 发票               │
+└─────────────────────────────────────────────┘</div>
+
+            <h3><i class="fas fa-building"></i> 2.2 总部视角（厂端 PC）</h3>
+            <p>总部视角在工程师视角基础上新增"工程师下拉选择器"与"业务结算审批中心"两个模块，其余统计卡片、Tabs、模态框等结构与工程师视角一致（数据随所选工程师切换）：</p>
+            <div class="layout-box">┌─────────────────────────────────────────────┐
+│  顶部 Header                                 │
+│  - 标题：业务办理导航                          │
+│  - 工程师下拉选择器 + 工号·手机（随选择联动）    │
+│  - 今日日期 + 申请业务结算按钮                 │
+├─────────────────────────────────────────────┤
+│  业务结算审批中心（可折叠，总部视角独有）        │
+│  - 标题 + 待审批数汇总                         │
+│  - 排序下拉（提交时间/计划结清日期/申请人）     │
+│  - 审批任务列表 + 审批通过按钮 + 独立分页       │
+├─────────────────────────────────────────────┤
+│  业务结算进度条（申请提交后显示，可折叠）         │
+│  - 同工程师视角                                │
+├─────────────────────────────────────────────┤
+│  统计卡片（4 张） + 主面板 Tabs（4 个标签页）   │
+│  - 同工程师视角，数据随工程师切换重置            │
+└─────────────────────────────────────────────┘</div>
+            <div class="callout">
+                <div class="callout-title"><i class="fas fa-info-circle"></i> 视角差异说明</div>
+                <ul style="margin-bottom:0;">
+                    <li>工程师视角：仅可查看本人数据，无工程师下拉、无审批中心</li>
+                    <li>总部视角：通过工程师下拉切换查看任意工程师数据，并独有"业务结算审批中心"模块</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 三、功能模块 -->
+        <section class="section" id="sec3">
+            <h2><span class="num">3</span> 功能模块详细说明</h2>
+
+            <!-- 3.1 Header -->
+            <h3 id="sec3-1"><i class="fas fa-window-maximize"></i> 3.1 顶部 Header</h3>
+            <table>
+                <thead><tr><th>元素</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>页面标题</td><td>"业务办理导航"</td></tr>
+                    <tr><td>工程师徽章</td><td>显示"姓名 · 服务工程师"，蓝色圆角徽章</td></tr>
+                    <tr><td>工号/手机</td><td>格式：<code>工号：90018373 · 手机：13800138000</code></td></tr>
+                    <tr><td>今日日期</td><td>格式：<code>今日 YYYY-MM-DD</code>，白色圆角背景</td></tr>
+                    <tr><td>申请业务结算按钮</td><td>点击弹出申请模态框；提交后变为"撤销业务结算"按钮</td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <div class="callout-title"><i class="fas fa-info-circle"></i> 按钮状态切换逻辑</div>
+                <ul style="margin-bottom:0;">
+                    <li>初始状态：显示"申请业务结算"按钮</li>
+                    <li>申请提交后：按钮变为"撤销业务结算"（红色样式）</li>
+                    <li>点击"撤销业务结算"：确认后重置为初始状态，隐藏进度条</li>
+                </ul>
+            </div>
+
+            <!-- 3.2 业务结算进度条 -->
+            <h3 id="sec3-2"><i class="fas fa-route"></i> 3.2 业务结算进度条</h3>
+            <p><strong>显示条件</strong>：工程师提交业务结算申请后显示，撤销后隐藏。</p>
+
+            <h4>流程节点（共 12 个）</h4>
+            <table>
+                <thead>
+                    <tr><th>序号</th><th>节点名称</th><th>类型</th><th>审批人</th><th>说明</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>申请提交</td><td><span class="tag blue">串行</span></td><td>申请人本人</td><td>提交后自动完成，记录提交时间</td></tr>
+                    <tr><td>2</td><td>接收申请</td><td><span class="tag blue">串行</span></td><td>接收人（如李敏）</td><td>接收后自动完成，记录接收时间</td></tr>
+                    <tr><td>3</td><td>服务单完结</td><td><span class="tag orange">并行</span></td><td>申请人本人</td><td rowspan="6">属于"单据完结"并行组，无先后顺序，可同时进行</td></tr>
+                    <tr><td>4</td><td>三包索赔单完结</td><td><span class="tag orange">并行</span></td><td>申请人本人</td></tr>
+                    <tr><td>5</td><td>检查单完结</td><td><span class="tag orange">并行</span></td><td>申请人本人</td></tr>
+                    <tr><td>6</td><td>终端销售单完结</td><td><span class="tag orange">并行</span></td><td>申请人本人</td></tr>
+                    <tr><td>7</td><td>借件单完结</td><td><span class="tag orange">并行</span></td><td>申请人本人</td></tr>
+                    <tr><td>8</td><td>核销单完结</td><td><span class="tag orange">并行</span></td><td>申请人本人</td></tr>
+                    <tr><td>9</td><td>借件库存核销</td><td><span class="tag blue">串行</span></td><td>仓管员（如张仓库）</td><td>单据完结组全部完成后开始</td></tr>
+                    <tr><td>10</td><td>款项结清</td><td><span class="tag blue">串行</span></td><td>财务（如王会计）</td><td>—</td></tr>
+                    <tr><td>11</td><td>发票完结</td><td><span class="tag blue">串行</span></td><td>开票员（如王芳）</td><td>—</td></tr>
+                    <tr><td>12</td><td>审批完结</td><td><span class="tag blue">串行</span></td><td>审批人（如李敏）</td><td>全部完成后显示凭证按钮</td></tr>
+                </tbody>
+            </table>
+
+            <h4>节点状态</h4>
+            <table>
+                <thead><tr><th>状态</th><th>图标</th><th>颜色</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="tag green">completed</span></td><td><i class="fas fa-check"></i></td><td>绿色</td><td>已完成，显示完成时间</td></tr>
+                    <tr><td><span class="tag blue">active</span></td><td><i class="fas fa-spinner fa-spin"></i></td><td>蓝色</td><td>进行中</td></tr>
+                    <tr><td><span class="tag gray">pending</span></td><td>序号</td><td>灰色</td><td>待处理</td></tr>
+                </tbody>
+            </table>
+
+            <h4>链接箭头</h4>
+            <p>主节点之间（申请提交 → 接收申请 → 单据完结 → 借件库存核销 → 款项结清 → 发票完结 → 审批完结）通过 <code>fa-chevron-right</code> 箭头连接，共 6 个箭头。前一个节点为已完成状态时，箭头变为绿色。</p>
+
+            <h4>并行节点（单据完结）</h4>
+            <ul>
+                <li>节点 3-8 同属 <code>group: 'docs'</code> 并行组</li>
+                <li>以<strong>折叠/展开</strong>形式展示：
+                    <ul>
+                        <li>折叠状态：显示"单据完结"汇总节点，标注 <code>已完成数/总数 已完成</code>，点击展开</li>
+                        <li>展开状态：显示 6 个并行子节点</li>
+                    </ul>
+                </li>
+                <li>并行组全部完成后，组状态变为 <code>completed</code></li>
+            </ul>
+
+            <h4>流程推进规则</h4>
+            <table>
+                <thead><tr><th>阶段</th><th>规则</th></tr></thead>
+                <tbody>
+                    <tr><td>申请提交 → 接收申请</td><td>提交后自动推进</td></tr>
+                    <tr><td>接收申请 → 单据完结（并行）</td><td>接收后自动推进到并行组</td></tr>
+                    <tr><td>并行组内部</td><td>每个子节点按时间间隔自动完成（模拟）</td></tr>
+                    <tr><td>并行组全部完成 → 借件库存核销</td><td>并行组全部完成后自动推进</td></tr>
+                    <tr><td>后续串行节点</td><td>每个节点完成后自动推进到下一个</td></tr>
+                    <tr><td>审批完结 → 显示凭证按钮</td><td>所有 12 个节点完成后显示"生成业务结清凭证"按钮</td></tr>
+                </tbody>
+            </table>
+
+            <h4>计划结清日期</h4>
+            <p>显示在进度标题右侧，格式：<code>计划结清日期：YYYY-MM-DD</code></p>
+
+            <!-- 3.3 申请模态框 -->
+            <h3 id="sec3-3"><i class="fas fa-file-alt"></i> 3.3 业务结算申请模态框</h3>
+            <p>点击"申请业务结算"按钮后弹出。</p>
+            <table>
+                <thead><tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>业务结算申请人</td><td>文本（只读）</td><td><span class="tag red">是</span></td><td>默认显示当前登录人"姓名 - 工号"，不可修改</td></tr>
+                    <tr><td>计划结清日期</td><td>日期选择器</td><td><span class="tag red">是</span></td><td>最小日期为今天</td></tr>
+                    <tr><td>业务结算原因</td><td>多行文本</td><td><span class="tag red">是</span></td><td>placeholder："请填写业务结算原因..."</td></tr>
+                </tbody>
+            </table>
+            <p><strong>操作按钮</strong>：取消（关闭模态框）/ 提交申请（校验必填项后提交，显示进度条）</p>
+
+            <!-- 3.4 业务结清凭证 -->
+            <h3 id="sec3-4"><i class="fas fa-file-signature"></i> 3.4 业务结清凭证</h3>
+            <p>点击"生成业务结清凭证"按钮后弹出凭证模态框，采用<strong>左右双栏</strong>布局。</p>
+
+            <h4>左侧栏 - 凭证信息</h4>
+            <table>
+                <thead><tr><th>字段</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>申请人</td><td>姓名 - 工号</td></tr>
+                    <tr><td>计划结清日期</td><td>申请时填写的日期</td></tr>
+                    <tr><td>实际结清日期</td><td>点击生成凭证时的当前日期</td></tr>
+                    <tr><td>凭证生成时间</td><td>点击生成凭证时的完整时间戳（YYYY-MM-DD HH:mm:ss）</td></tr>
+                    <tr><td>凭证编号</td><td>格式：<code>YWSQ</code> + 年月日 + 4位随机数字</td></tr>
+                    <tr><td>状态</td><td>"已结清"（绿色）</td></tr>
+                    <tr><td>印章</td><td>红色圆形印章，文字"业务结清凭证"，旋转 -15°</td></tr>
+                </tbody>
+            </table>
+
+            <h4>右侧栏 - 审批记录表</h4>
+            <table>
+                <thead><tr><th>列名</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>节点</td><td>审批节点名称（不含申请提交、接收申请）</td></tr>
+                    <tr><td>审批人</td><td>姓名 - 工号</td></tr>
+                    <tr><td>审批时间</td><td>审批发起时间</td></tr>
+                    <tr><td>通过时间</td><td>审批通过时间</td></tr>
+                </tbody>
+            </table>
+            <p><strong>操作按钮</strong>：下载凭证（点击后提示下载成功，模拟）；右上角 × 关闭</p>
+
+            <!-- 3.5 统计卡片 -->
+            <h3 id="sec3-5"><i class="fas fa-th-large"></i> 3.5 统计卡片</h3>
+            <p>4 张统计卡片，数据随各标签页数据联动更新。</p>
+            <table>
+                <thead><tr><th>卡片</th><th>主数字</th><th>明细</th></tr></thead>
+                <tbody>
+                    <tr><td>单据</td><td>单据种类数（类）</td><td>未完结单据数（单）</td></tr>
+                    <tr><td>借件库存</td><td>配件种类数（种）</td><td>未核销数量（件） · 未核销金额（¥）</td></tr>
+                    <tr><td>未结算金额</td><td>销售待付 + 工时待结算（¥）</td><td>销售明细（¥） · 工时明细（¥）</td></tr>
+                    <tr><td>发票</td><td>发票总数</td><td>未开票数 · 未签收数</td></tr>
+                </tbody>
+            </table>
+
+            <!-- 3.6 单据标签页 -->
+            <h3 id="sec3-6"><i class="fas fa-file-invoice"></i> 3.6 标签页 - 单据</h3>
+
+            <h4>工具栏</h4>
+            <p><strong>左侧 - 单据类型统计标签</strong>：</p>
+            <ul>
+                <li>按单据类型统计未完结数量，显示为可点击的 chip 标签</li>
+                <li>支持的 8 种单据类型：服务单、三包索赔单、检查单、服务索赔单、服务申请单(让渡)、终端销售单、核销单、借件单</li>
+                <li>点击标签：选中/取消选中，选中后下方列表仅显示该类型的单据</li>
+                <li>支持多选；数量 &gt; 0 显示红色，= 0 显示灰色，选中显示蓝色</li>
+            </ul>
+            <p><strong>右侧</strong>：状态下拉筛选框（全部状态 / 待受理 / 处理中 / 待客户确认 / 待核销）+ 导出按钮</p>
+
+            <h4>单据列表</h4>
+            <table>
+                <thead><tr><th>列名</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>序号</td><td>跨页连续编号</td></tr>
+                    <tr><td>单据编号</td><td>蓝色链接样式</td></tr>
+                    <tr><td>单据类型</td><td>—</td></tr>
+                    <tr><td>当前状态</td><td>彩色 chip 样式</td></tr>
+                    <tr><td>下一步审批人</td><td>无则显示"-"</td></tr>
+                    <tr><td>创建日期</td><td>YYYY-MM-DD</td></tr>
+                    <tr><td>备注</td><td>—</td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout warning">
+                <div class="callout-title"><i class="fas fa-exclamation-triangle"></i> 筛选联动</div>
+                类型标签筛选与状态下拉筛选为 <strong>AND</strong> 关系，切换任一筛选条件时重置到第 1 页。
+            </div>
+
+            <!-- 3.7 借件库存标签页 -->
+            <h3 id="sec3-7"><i class="fas fa-cogs"></i> 3.7 标签页 - 借件库存</h3>
+            <h4>工具栏</h4>
+            <p>状态下拉筛选框（全部状态 / 已领用未核销 / 借用未归还 / 已归还待确认）+ 导出按钮</p>
+
+            <h4>借件库存列表</h4>
+            <table>
+                <thead><tr><th>列名</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>序号</td><td>跨页连续编号</td></tr>
+                    <tr><td>配件名称</td><td>—</td></tr>
+                    <tr><td>配件编码</td><td>—</td></tr>
+                    <tr><td>未清数量</td><td>—</td></tr>
+                    <tr><td>占用数量</td><td>&gt; 0 时显示为蓝色链接，点击弹出占用详情；= 0 显示纯文本</td></tr>
+                    <tr><td>来源单据</td><td>借件单编号（前缀 JJ），多个用英文逗号+换行分隔</td></tr>
+                </tbody>
+            </table>
+
+            <h4>配件占用详情模态框</h4>
+            <p>点击占用数量链接后弹出。</p>
+            <p><strong>顶部信息</strong>：配件编码、配件名称、占用数量（列表中所有记录的占用数量之和）</p>
+            <table>
+                <thead><tr><th>列名</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>序号</td><td>—</td></tr>
+                    <tr><td>单据类型</td><td>服务单 / 三包索赔单 / 检查单 / 终端销售单 / 借件单 / 核销单</td></tr>
+                    <tr><td>单据编号</td><td>—</td></tr>
+                    <tr><td>创建人</td><td>姓名 - 工号</td></tr>
+                    <tr><td>单据状态</td><td>彩色 chip 样式</td></tr>
+                    <tr><td>占用数量</td><td>—</td></tr>
+                    <tr><td>占用时间</td><td>YYYY-MM-DD HH:mm:ss</td></tr>
+                </tbody>
+            </table>
+            <p><strong>关闭方式</strong>：右上角 × 按钮（无底部按钮）</p>
+
+            <!-- 3.8 款项标签页 -->
+            <h3 id="sec3-8"><i class="fas fa-money-bill-wave"></i> 3.8 标签页 - 款项</h3>
+            <p>包含两个子区块，各自独立的工具栏、列表和分页。</p>
+
+            <h4>对外销售未结算金额</h4>
+            <p><strong>工具栏</strong>：标题 + 笔数 chip + 状态下拉（全部状态 / 已发货 / 待签收 / 待支付）+ 导出按钮</p>
+            <table>
+                <thead><tr><th>列名</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>序号</td><td>跨页连续编号</td></tr>
+                    <tr><td>销售单号</td><td>终端销售单格式（Z 前缀）</td></tr>
+                    <tr><td>客户名称</td><td>—</td></tr>
+                    <tr><td>销售金额</td><td>¥</td></tr>
+                    <tr><td>已付金额</td><td>绿色文字</td></tr>
+                    <tr><td>待付金额</td><td>红色文字</td></tr>
+                    <tr><td>要求付款日期</td><td>YYYY-MM-DD</td></tr>
+                    <tr><td>账期/逾期</td><td>chip 样式，逾期显示红色</td></tr>
+                    <tr><td>当前状态</td><td>已发货 / 待签收 / 待支付</td></tr>
+                </tbody>
+            </table>
+
+            <h4>服务工时费未结清</h4>
+            <p><strong>工具栏</strong>：标题 + 单数 chip + 状态下拉（全部状态 / 待客户确认 / 待服务经理审核）+ 导出按钮</p>
+            <table>
+                <thead><tr><th>列名</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>序号</td><td>跨页连续编号</td></tr>
+                    <tr><td>工单编号</td><td>服务单格式（W 前缀）</td></tr>
+                    <tr><td>客户 / 车牌</td><td>—</td></tr>
+                    <tr><td>工时数 × 单价</td><td>如 <code>4.5 × ¥180</code></td></tr>
+                    <tr><td>待结算工时费</td><td>¥</td></tr>
+                    <tr><td>当前状态</td><td>待客户确认 / 待服务经理审核</td></tr>
+                </tbody>
+            </table>
+
+            <!-- 3.9 发票标签页 -->
+            <h3 id="sec3-9"><i class="fas fa-receipt"></i> 3.9 标签页 - 发票</h3>
+            <h4>工具栏</h4>
+            <p>状态下拉筛选框（全部状态 / 未开票 / 已开票待签收 / 已签收）+ 导出按钮</p>
+            <table>
+                <thead><tr><th>列名</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>序号</td><td>跨页连续编号</td></tr>
+                    <tr><td>业务单号</td><td>蓝色链接样式</td></tr>
+                    <tr><td>客户名称</td><td>—</td></tr>
+                    <tr><td>开票金额</td><td>¥</td></tr>
+                    <tr><td>发票状态</td><td>彩色 chip 样式</td></tr>
+                </tbody>
+            </table>
+
+            <!-- 3.10 工程师选择器（总部视角） -->
+            <h3 id="sec3-10"><i class="fas fa-user-cog"></i> 3.10 工程师选择器（总部视角）</h3>
+            <p>总部视角顶部 Header 内的下拉选择器，用于在多个服务工程师之间切换查看其待办数据。</p>
+            <table>
+                <thead><tr><th>元素</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>控件类型</td><td><code>&lt;select&gt;</code> 下拉框，id=<code>selectEmployee</code></td></tr>
+                    <tr><td>选项格式</td><td>"姓名 · 服务工程师"，value 为工号</td></tr>
+                    <tr><td>默认选中</td><td>排在首位的工程师（如 张伟 · 90018373）</td></tr>
+                    <tr><td>联动 - 工号/手机</td><td>切换后顶部工号、手机号同步更新</td></tr>
+                </tbody>
+            </table>
+
+            <h4>工程师列表（示例数据）</h4>
+            <table>
+                <thead><tr><th>工号</th><th>姓名</th><th>手机</th><th>所属服务站</th></tr></thead>
+                <tbody>
+                    <tr><td>90018373</td><td>张伟</td><td>13800138000</td><td>杭州西湖服务站</td></tr>
+                    <tr><td>90018456</td><td>李强</td><td>13900139000</td><td>宁波鄞州服务站</td></tr>
+                    <tr><td>90018521</td><td>王芳</td><td>13700137000</td><td>温州鹿城服务站</td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <div class="callout-title"><i class="fas fa-info-circle"></i> 切换时联动重置</div>
+                <ul style="margin-bottom:0;">
+                    <li>重新加载该工程师的 orders / parts / sales / labors / invoices 数据并重新渲染</li>
+                    <li>重置所有分页状态（page=1）</li>
+                    <li>重置所有筛选状态（状态下拉、单据类型标签）</li>
+                    <li>隐藏业务结算进度条，"申请业务结算"按钮恢复为初始状态</li>
+                </ul>
+            </div>
+
+            <!-- 3.11 业务结算审批中心（总部视角） -->
+            <h3 id="sec3-11"><i class="fas fa-gavel"></i> 3.11 业务结算审批中心（总部视角）</h3>
+            <p>总部视角独有的可折叠面板，集中展示全量工程师的业务结算待审批任务，支持排序与逐条审批通过。</p>
+
+            <h4>面板结构</h4>
+            <table>
+                <thead><tr><th>元素</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>面板标题</td><td>"业务结算审批中心"，前置图标 <code>fa-gavel</code></td></tr>
+                    <tr><td>汇总信息</td><td>"待审批 N"，N 为待审批任务数（橙色）</td></tr>
+                    <tr><td>折叠交互</td><td>点击标题行可折叠/展开，折叠图标在 <code>fa-chevron-up</code>/<code>fa-chevron-down</code> 间切换</td></tr>
+                    <tr><td>排序下拉</td><td>id=<code>acSortBy</code>，3 个选项：按提交时间 / 按计划结清日期 / 按申请人</td></tr>
+                </tbody>
+            </table>
+
+            <h4>审批任务列表</h4>
+            <p>仅展示 <code>status === 'pending'</code> 的任务，按所选排序字段升序排列。</p>
+            <table>
+                <thead><tr><th>列名</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>序号</td><td>跨页连续编号</td></tr>
+                    <tr><td>申请人</td><td>蓝色胶囊标签："姓名 - 工号"</td></tr>
+                    <tr><td>所属服务站</td><td>服务站名称</td></tr>
+                    <tr><td>计划结清日期</td><td>YYYY-MM-DD</td></tr>
+                    <tr><td>提交时间</td><td>YYYY-MM-DD HH:mm:ss（灰色小字）</td></tr>
+                    <tr><td>当前审批节点</td><td>灰色方框标签，如"服务单完结""款项结清"</td></tr>
+                    <tr><td>审批人</td><td>"姓名 - 工号"</td></tr>
+                    <tr><td>操作</td><td>"审批通过"按钮（绿色，图标 <code>fa-check</code>）</td></tr>
+                </tbody>
+            </table>
+
+            <h4>分页（独立）</h4>
+            <ul>
+                <li>分页状态：<code>acPagination = { page: 1, pageSize: 5 }</code>，与各 Tab 分页相互独立</li>
+                <li>每页条数可选：5 / 10 / 20 / 50 条</li>
+                <li>显示"共 N 条"</li>
+            </ul>
+
+            <h4>审批通过交互</h4>
+            <ol>
+                <li>点击"审批通过"按钮 → 弹出 confirm 确认框（显示申请人、审批节点、审批人）</li>
+                <li>确认后：任务 <code>status</code> 置为 <code>passed</code>，记录 <code>passTime</code>（当前时间戳）</li>
+                <li>再次弹出 confirm 询问"是否查看该工程师的业务结算进度"</li>
+                <li>确认则切换工程师下拉到该任务对应工程师，并触发 <code>switchEngineer</code> 联动</li>
+            </ol>
+
+            <div class="callout warning">
+                <div class="callout-title"><i class="fas fa-exclamation-triangle"></i> 数据说明</div>
+                <ul style="margin-bottom:0;">
+                    <li>示例数据共 18 条审批任务，覆盖 3 个工程师、12 类审批节点</li>
+                    <li>审批节点与工程师视角"业务结算进度条"的 12 个节点对应（去除申请提交、接收申请）</li>
+                    <li>审批人包括：赵主管、李经理、张仓库、王会计、王芳、李敏</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 四、通用功能 -->
+        <section class="section" id="sec4">
+            <h2><span class="num">4</span> 通用功能</h2>
+
+            <h3><i class="fas fa-list-ol"></i> 分页</h3>
+            <p>所有列表均支持分页，统一的分页组件包含：</p>
+            <ul>
+                <li>上一页 / 页码按钮 / 下一页</li>
+                <li>每页条数选择：<strong>5 / 10 / 20 / 50</strong> 条</li>
+                <li>总条数显示</li>
+            </ul>
+            <p><strong>分页状态管理</strong>：</p>
+<pre><code>const paginationState = {
+    orders:   { page: 1, pageSize: 5 },
+    parts:    { page: 1, pageSize: 5 },
+    invoices: { page: 1, pageSize: 5 },
+    sales:    { page: 1, pageSize: 5 },
+    labors:   { page: 1, pageSize: 5 }
+};</code></pre>
+            <p><strong>序号规则</strong>：跨页连续编号，公式：<code>(当前页 - 1) × 每页条数 + 行索引 + 1</code></p>
+
+            <h3><i class="fas fa-filter"></i> 筛选</h3>
+            <ul>
+                <li>所有筛选切换时<strong>重置到第 1 页</strong></li>
+                <li>多个筛选条件为 <strong>AND</strong> 关系</li>
+            </ul>
+
+            <h3><i class="fas fa-window-restore"></i> 模态框</h3>
+            <ul>
+                <li>遮罩层覆盖全屏</li>
+                <li>点击遮罩层关闭</li>
+                <li>右上角 × 关闭按钮</li>
+                <li>表单需校验必填项</li>
+            </ul>
+        </section>
+
+        <!-- 五、数据模型 -->
+        <section class="section" id="sec5">
+            <h2><span class="num">5</span> 数据模型</h2>
+
+            <h3><i class="fas fa-file-invoice"></i> 单据（Order）</h3>
+<pre><code>{
+    id: String,          // 单据编号
+    customer: String,    // 客户名称 · 车牌
+    type: String,        // 单据类型（8种之一）
+    status: String,      // 当前状态
+    next: String,        // 下一步审批人（空则显示"-"）
+    date: String,        // 创建日期 YYYY-MM-DD
+    remark: String       // 备注
+}</code></pre>
+            <p><strong>单据类型枚举</strong>：服务单、三包索赔单、检查单、服务索赔单、服务申请单(让渡)、终端销售单、核销单、借件单</p>
+            <p><strong>单据状态枚举</strong>：待受理、处理中、待客户确认、待核销、待质检、待结算、服务中、待派工、待关闭</p>
+
+            <h3><i class="fas fa-cogs"></i> 借件库存（Part）</h3>
+<pre><code>{
+    name: String,        // 配件名称
+    code: String,        // 配件编码
+    qty: Number,         // 未清数量
+    amount: Number,      // 金额
+    sourceDoc: String,   // 来源单据（多个用 ,\n 分隔）
+    occupied: Number,    // 占用数量
+    occupyList: [        // 占用列表
+        {
+            docType: String,    // 单据类型
+            docId: String,      // 单据编号
+            qty: Number,        // 占用数量
+            time: String,       // 占用时间
+            creator: String,    // 创建人 姓名-工号
+            docStatus: String   // 单据状态
+        }
+    ]
+}</code></pre>
+
+            <h3><i class="fas fa-money-bill-wave"></i> 对外销售（Sale）</h3>
+<pre><code>{
+    id: String,          // 销售单号
+    customer: String,    // 客户名称
+    amount: Number,      // 销售金额
+    paid: Number,        // 已付金额
+    unpaid: Number,      // 待付金额
+    status: String,      // 当前状态
+    aging: String,       // 账期/逾期
+    dueDate: String      // 要求付款日期
+}</code></pre>
+
+            <h3><i class="fas fa-tools"></i> 服务工时费（Labor）</h3>
+<pre><code>{
+    id: String,          // 工单编号
+    customer: String,    // 客户 / 车牌
+    hours: String,       // 工时数 × 单价
+    total: Number,       // 待结算工时费
+    status: String       // 当前状态
+}</code></pre>
+
+            <h3><i class="fas fa-receipt"></i> 发票（Invoice）</h3>
+<pre><code>{
+    bizId: String,       // 业务单号
+    customer: String,    // 客户名称
+    amount: Number,      // 开票金额
+    status: String       // 发票状态
+}</code></pre>
+
+            <h3><i class="fas fa-route"></i> 流程步骤（FlowStep）</h3>
+<pre><code>{
+    id: Number,          // 步骤ID
+    label: String,       // 节点名称
+    status: String,      // 状态：completed / active / pending
+    time: String,        // 完成时间
+    person: String,      // 审批人 姓名-工号
+    group: String        // 并行组标识（'docs' 为单据完结并行组）
+}</code></pre>
+
+            <h3><i class="fas fa-gavel"></i> 审批任务（ApprovalTask）- 总部视角</h3>
+<pre><code>{
+    id: Number,          // 任务ID
+    empId: String,       // 申请人工号
+    empName: String,     // 申请人姓名
+    station: String,     // 所属服务站
+    plannedDate: String, // 计划结清日期 YYYY-MM-DD
+    submitTime: String,  // 提交时间 YYYY-MM-DD HH:mm:ss
+    node: String,        // 当前审批节点名称
+    approver: String,    // 审批人姓名
+    approverId: String,  // 审批人工号
+    status: String,      // 状态：pending / passed
+    passTime: String     // 通过时间（status=passed 时有值）
+}</code></pre>
+            <p><strong>状态枚举</strong>：pending（待审批）、passed（已通过）</p>
+            <p><strong>排序字段</strong>：submitTime（提交时间）、plannedDate（计划结清日期）、empName（申请人）</p>
+        </section>
+
+        <!-- 六、业务流程 -->
+        <section class="section" id="sec6">
+            <h2><span class="num">6</span> 业务流程</h2>
+
+            <h3><i class="fas fa-play"></i> 业务结算申请流程</h3>
+            <div class="flow-diagram">用户点击"申请业务结算"
+    ↓
+弹出申请模态框（申请人只读、计划结清日期必选、原因必填）
+    ↓
+提交申请
+    ↓
+按钮变为"撤销业务结算"
+    ↓
+显示业务结算进度条（12个节点）
+    ↓
+流程自动推进（模拟）：
+    申请提交(completed) → 接收申请(completed) → 单据完结并行组(active)
+    → [6个并行子节点逐一完成] → 借件库存核销 → 款项结清 → 发票完结 → 审批完结
+    ↓
+全部完成后显示"生成业务结清凭证"按钮
+    ↓
+点击生成凭证 → 弹出凭证模态框</div>
+
+            <h3><i class="fas fa-undo"></i> 撤销流程</h3>
+            <div class="flow-diagram">用户点击"撤销业务结算"
+    ↓
+确认对话框
+    ↓
+确认后：按钮恢复为"申请业务结算"，隐藏进度条和凭证按钮</div>
+        </section>
+
+        <!-- 七、UI 设计规范 -->
+        <section class="section" id="sec7">
+            <h2><span class="num">7</span> UI 设计规范</h2>
+
+            <h3><i class="fas fa-palette"></i> 色彩体系</h3>
+            <table>
+                <thead><tr><th>变量</th><th>色值</th><th>样本</th><th>用途</th></tr></thead>
+                <tbody>
+                    <tr><td><code>--primary</code></td><td>#1a5c8a</td><td><span class="color-swatch"><span class="swatch" style="background:#1a5c8a;"></span></span></td><td>主色（蓝色）</td></tr>
+                    <tr><td><code>--primary-light</code></td><td>#2a7bb5</td><td><span class="color-swatch"><span class="swatch" style="background:#2a7bb5;"></span></span></td><td>主色浅</td></tr>
+                    <tr><td><code>--primary-dark</code></td><td>#0e3b5a</td><td><span class="color-swatch"><span class="swatch" style="background:#0e3b5a;"></span></span></td><td>主色深</td></tr>
+                    <tr><td><code>--success</code></td><td>#2e7d32</td><td><span class="color-swatch"><span class="swatch" style="background:#2e7d32;"></span></span></td><td>成功（绿色）</td></tr>
+                    <tr><td><code>--warning</code></td><td>#b76e0a</td><td><span class="color-swatch"><span class="swatch" style="background:#b76e0a;"></span></span></td><td>警告（橙色）</td></tr>
+                    <tr><td><code>--danger</code></td><td>#b71c1c</td><td><span class="color-swatch"><span class="swatch" style="background:#b71c1c;"></span></span></td><td>危险（红色）</td></tr>
+                    <tr><td><code>--info</code></td><td>#0d6efd</td><td><span class="color-swatch"><span class="swatch" style="background:#0d6efd;"></span></span></td><td>信息（蓝色）</td></tr>
+                </tbody>
+            </table>
+
+            <h3><i class="fas fa-tag"></i> 状态颜色映射</h3>
+            <table>
+                <thead><tr><th>状态类型</th><th>颜色</th><th>样本</th></tr></thead>
+                <tbody>
+                    <tr><td>已完成 / 已通过 / 已结清</td><td>绿色（success）</td><td><span class="tag green">已完成</span></td></tr>
+                    <tr><td>进行中 / 待处理</td><td>蓝色（primary/info）</td><td><span class="tag blue">进行中</span></td></tr>
+                    <tr><td>待审批 / 警告</td><td>橙色（warning）</td><td><span class="tag orange">待审批</span></td></tr>
+                    <tr><td>逾期 / 待支付 / 危险</td><td>红色（danger）</td><td><span class="tag red">逾期</span></td></tr>
+                </tbody>
+            </table>
+
+            <h3><i class="fas fa-mobile-alt"></i> 响应式</h3>
+            <ul>
+                <li>统计卡片：<code>grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))</code></li>
+                <li>顶部 Header：<code>flex-wrap: wrap</code>，窄屏自动换行</li>
+            </ul>
+        </section>
+
+        <!-- 八、技术说明 -->
+        <section class="section" id="sec8">
+            <h2><span class="num">8</span> 技术说明</h2>
+
+            <h3><i class="fas fa-code"></i> 技术栈</h3>
+            <ul>
+                <li>纯 HTML + CSS + JavaScript（无框架）</li>
+                <li>Font Awesome 6.0 图标库（CDN 引入）</li>
+                <li>IIFE 封装，避免全局污染</li>
+            </ul>
+
+            <h3><i class="fas fa-mouse-pointer"></i> 事件处理</h3>
+            <ul>
+                <li>分页事件采用<strong>事件委托</strong>（document 级别），通过 <code>data-*</code> 属性传递参数</li>
+                <li>标签切换、筛选均通过事件监听器绑定</li>
+                <li>模态框点击遮罩层关闭</li>
+            </ul>
+
+            <h3><i class="fas fa-sync"></i> 数据渲染</h3>
+            <ul>
+                <li>所有列表均由 JS 动态渲染</li>
+                <li>统计卡片数字由 <code>updateStats()</code> 函数统一更新</li>
+                <li>流程步骤由 <code>renderFlowSteps()</code> 动态渲染</li>
+            </ul>
+
+            <h3><i class="fas fa-plug"></i> 后端接口建议</h3>
+            <table>
+                <thead><tr><th>接口</th><th>方法</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>/api/orders</td><td>GET</td><td>获取单据列表（支持类型、状态筛选）</td></tr>
+                    <tr><td>/api/parts</td><td>GET</td><td>获取借件库存列表</td></tr>
+                    <tr><td>/api/parts/{code}/occupy</td><td>GET</td><td>获取配件占用详情</td></tr>
+                    <tr><td>/api/sales</td><td>GET</td><td>获取对外销售未结算列表</td></tr>
+                    <tr><td>/api/labors</td><td>GET</td><td>获取工时费未结清列表</td></tr>
+                    <tr><td>/api/invoices</td><td>GET</td><td>获取发票列表</td></tr>
+                    <tr><td>/api/business-settlement/apply</td><td>POST</td><td>提交业务结算申请</td></tr>
+                    <tr><td>/api/business-settlement/cancel</td><td>POST</td><td>撤销业务结算申请</td></tr>
+                    <tr><td>/api/business-settlement/progress</td><td>GET</td><td>获取流程进度</td></tr>
+                    <tr><td>/api/business-settlement/certificate</td><td>POST</td><td>生成业务结清凭证</td></tr>
+                    <tr><td>/api/business-settlement/certificate/{id}</td><td>GET</td><td>下载凭证</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 九、待完善项 -->
+        <section class="section" id="sec9">
+            <h2><span class="num">9</span> 待完善项</h2>
+            <div class="callout warning">
+                <div class="callout-title"><i class="fas fa-tools"></i> 以下功能当前为模拟实现，需对接实际后端</div>
+                <ol style="margin-bottom:0;">
+                    <li><strong>导出功能</strong>：当前导出按钮为模拟，需对接实际导出逻辑（Excel/PDF）</li>
+                    <li><strong>凭证下载</strong>：当前为 alert 模拟，需实现实际文件下载</li>
+                    <li><strong>流程推进</strong>：当前为前端定时器模拟，实际应由后端审批驱动</li>
+                    <li><strong>数据权限</strong>：需确保工程师只能查看自身数据</li>
+                    <li><strong>单据编号点击</strong>：当前单据编号为链接样式但无跳转，需对接单据详情页</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 十、需求评审记录 -->
+        <section class="section" id="sec10">
+            <h2><span class="num">10</span> 需求评审记录</h2>
+
+            <h3><i class="fas fa-gavel"></i> 评审记录</h3>
+            <table class="review-table">
+                <thead>
+                    <tr>
+                        <th style="width:140px;">评审时间</th>
+                        <th style="width:90px;">评审主持人</th>
+                        <th>评审参与人</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>2026-06-30 10:00</td><td>陈志峰</td><td>张明烨、文苑、张恩睿、周雄锋</td><td>首轮需求评审，确认工程师视角与总部视角核心功能范围、业务结算流程与审批中心架构</td></tr>
+                    <tr><td>2026-06-30 14:00</td><td>陈志峰</td><td>张明烨、文苑、张恩睿、周雄锋</td><td>评审单据/借件库存/款项/发票四个 Tab 字段定义与筛选逻辑，以及总部视角工程师切换联动规则</td></tr>
+                    <tr><td>2026-06-30 16:30</td><td>陈志峰</td><td>张明烨、文苑、张恩睿、周雄锋</td><td>评审业务结清凭证生成逻辑、审批记录表结构与审批中心排序/分页方案</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 十一、需求澄清记录 -->
+        <section class="section" id="sec11">
+            <h2><span class="num">11</span> 需求澄清记录</h2>
+
+            <h3><i class="fas fa-comments"></i> 澄清记录</h3>
+            <table class="review-table">
+                <thead>
+                    <tr>
+                        <th style="width:140px;">澄清时间</th>
+                        <th style="width:90px;">主持人</th>
+                        <th>澄清参与人</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>2026-06-30 09:00</td><td>陈志峰</td><td>张明烨、文苑、张恩睿、周雄锋</td><td>澄清工程师实际使用场景：需在同一页面查看所有待办单据，避免频繁切换</td></tr>
+                    <tr><td>2026-06-30 11:30</td><td>陈志峰</td><td>张明烨、文苑、张恩睿、周雄锋</td><td>澄清款项"账期/逾期"字段计算规则：以计划结清日期与当前日期差值判断</td></tr>
+                    <tr><td>2026-06-30 15:30</td><td>陈志峰</td><td>张明烨、文苑、张恩睿、周雄锋</td><td>澄清业务结算并行节点审批逻辑：单据完结组六类单据可并行推进，互不阻塞</td></tr>
+                    <tr><td>2026-06-30 17:00</td><td>陈志峰</td><td>张明烨、文苑、张恩睿、周雄锋</td><td>澄清凭证生成后不可修改，如需更正需走撤销重审流程；审批中心审批通过后可跳转查看对应工程师进度</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="footer">
+            <p>业务办理导航 需求说明文档 · v0.1 · 基于站端-PC-业务导航-工程师视角v0.1.html / 厂端-PC-业务导航-总部视角v0.1.html 生成</p>
+        </div>
+
+    </main>
+</div>
+
+<script>
+// 侧边导航高亮
+const navLinks = document.querySelectorAll('#nav a');
+const sections = document.querySelectorAll('.section');
+window.addEventListener('scroll', function() {
+    let current = '';
+    sections.forEach(sec => {
+        const top = sec.offsetTop - 80;
+        if (window.scrollY >= top) current = sec.id;
+    });
+    navLinks.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+});
+</script>
+
+</body>
+</html>

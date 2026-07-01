@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>借件单详情-厂端PC版v0.1</title>
+    <style>
+        :root {
+            --color-primary: #1A6FF5;
+            --color-success: #10B981;
+            --color-warning: #F59E0B;
+            --color-danger: #EF4444;
+            --color-text-primary: #1E293B;
+            --color-text-secondary: #64748B;
+            --color-text-tertiary: #94A3B8;
+            --color-border: #E2E8F0;
+            --color-border-light: #F1F5F9;
+            --color-bg-white: #FFFFFF;
+            --color-bg-page: #F8FAFC;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            --font-mono: 'SF Mono', 'JetBrains Mono', 'Menlo', monospace;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font-family);
+            background: var(--color-bg-page);
+            color: var(--color-text-primary);
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .page-container {
+            width: 100%;
+            max-width: 1340px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--color-text-tertiary);
+        }
+        .page-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all .18s;
+            font-family: inherit;
+        }
+        .btn-outline {
+            background: #fff;
+            border-color: var(--color-border);
+            color: var(--color-text-secondary);
+        }
+        .btn-outline:hover {
+            border-color: #CBD5E1;
+            color: var(--color-text-primary);
+            background: #F8FAFC;
+        }
+        .btn-primary {
+            background: var(--color-primary);
+            color: #fff;
+            border-color: var(--color-primary);
+        }
+        .btn-primary:hover {
+            background: #155ED4;
+        }
+        .btn-danger {
+            background: var(--color-danger);
+            color: #fff;
+            border-color: var(--color-danger);
+        }
+        .btn-danger:hover {
+            background: #DC2626;
+        }
+        .btn-warning {
+            background: var(--color-warning);
+            color: #fff;
+            border-color: var(--color-warning);
+        }
+        .btn-warning:hover {
+            background: #D97706;
+        }
+        .btn-success {
+            background: var(--color-success);
+            color: #fff;
+            border-color: var(--color-success);
+        }
+        .btn-success:hover {
+            background: #059669;
+        }
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 12px;
+            border-radius: 5px;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-danger {
+            background: #FEF2F2;
+            color: #DC2626;
+            border: 1px solid #FECACA;
+        }
+        .badge-warning {
+            background: #FFFBEB;
+            color: #D97706;
+            border: 1px solid #FDE68A;
+        }
+        .badge-success {
+            background: #ECFDF5;
+            color: #059669;
+            border: 1px solid #A7F3D0;
+        }
+        .badge-info {
+            background: #EBF3FE;
+            color: #1A6FF5;
+            border: 1px solid #BFDBFE;
+        }
+        .badge-neutral {
+            background: #F1F5F9;
+            color: #64748B;
+            border: 1px solid #E2E8F0;
+        }
+        .alert-banner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            background: #FEF2F2;
+            border: 1.5px solid #FECACA;
+            font-size: 14px;
+            color: #991B1B;
+        }
+        .collapsible-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        .collapsible-card summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--color-border-light);
+            background: #F8FAFC;
+            cursor: pointer;
+            list-style: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .collapsible-card summary .card-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .collapsible-card summary .accordion-icon {
+            width: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .2s;
+            color: var(--color-text-tertiary);
+            margin-left: auto;
+        }
+        .collapsible-card[open] summary .accordion-icon {
+            transform: rotate(90deg);
+        }
+        .collapsible-card .card-body {
+            padding: 20px 24px;
+            overflow: visible;
+        }
+        .vertical-timeline {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 18px 0;
+        }
+        .stage-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            overflow-x: auto;
+        }
+        .stage-container {
+            display: inline-flex;
+            align-items: center;
+            border: 2px dashed #CBD5E1;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-top: 8px;
+            background: rgba(248, 250, 252, 0.4);
+            position: relative;
+            overflow: visible;
+        }
+        .stage-container .stage-label {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #fff;
+            padding: 2px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            border: 1px solid #CBD5E1;
+            border-radius: 20px;
+            z-index: 5;
+        }
+        .timeline-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 90px;
+            margin: 0 6px;
+        }
+        .timeline-node .node-dot {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            border: 3px solid #fff;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+        .node-dot-completed {
+            background: var(--color-success);
+            color: #fff;
+        }
+        .node-dot-pending {
+            background: #E2E8F0;
+            color: #94A3B8;
+        }
+        .node-dot-rejected {
+            background: var(--color-danger);
+            color: #fff;
+        }
+        .node-dot-processing {
+            background: var(--color-warning);
+            color: #fff;
+        }
+        .node-dot-gray {
+            background: #E2E8F0;
+            color: #94A3B8;
+        }
+        .node-corner-badge {
+            position: absolute;
+            background: #DC2626;
+            color: #fff;
+            font-weight: 100;
+            border-radius: 3px;
+            line-height: 1.2;
+            white-space: nowrap;
+            z-index: 10;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+            letter-spacing: 0.02em;
+        }
+        .badge-pos1 {
+            top: -10px;
+            right: -4px;
+            font-size: 8px;
+            padding: 1px 4px;
+            background: #DC2626;
+        }
+        .badge-single {
+            top: -10px;
+            right: -4px;
+            font-size: 8px;
+            padding: 1px 6px;
+            background: #DC2626;
+            line-height: 1.4;
+        }
+        .timeline-arrow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 4px 20px 4px;
+        }
+        .arrow-event {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--color-text-secondary);
+            margin-bottom: 2px;
+        }
+        .arrow-horizontal {
+            font-size: 22px;
+            color: var(--color-primary);
+            line-height: 1;
+        }
+        .arrow-detail {
+            margin-top: 4px;
+            text-align: center;
+            font-size: 11px;
+        }
+        .arrow-detail .arrow-time {
+            display: block;
+            color: var(--color-text-tertiary);
+            font-family: var(--font-mono);
+        }
+        .arrow-detail .arrow-operator {
+            display: block;
+            color: var(--color-text-secondary);
+            margin-top: 1px;
+        }
+        .arrow-vertical {
+            font-size: 28px;
+            color: var(--color-primary);
+            margin: 4px 0 4px 40px;
+        }
+        .logistics-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 20px;
+            background: #F8FAFC;
+            border-radius: var(--radius-md);
+            flex-wrap: wrap;
+        }
+        .logistics-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-width: 140px;
+            flex: 1;
+            background: #fff;
+            border-radius: var(--radius-md);
+            padding: 14px;
+            border: 1px solid var(--color-border-light);
+        }
+        .logistics-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .logistics-arrow .arrow-symbol {
+            font-size: 32px;
+            color: var(--color-primary);
+            line-height: 1;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: inline-block;
+            transform: scaleX(2);
+            transform-origin: center;
+        }
+        .link {
+            color: var(--color-primary);
+            text-decoration: underline;
+            cursor: pointer;
+            font-family: var(--font-mono);
+        }
+        .link:hover {
+            color: #155ED4;
+        }
+        .sap-steps {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .sap-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            min-width: 80px;
+        }
+        .sap-step .step-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #E2E8F0;
+            color: #94A3B8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            border: 3px solid #fff;
+        }
+        .sap-step.done .step-circle {
+            background: var(--color-success);
+            color: #fff;
+        }
+        .sap-step.active .step-circle {
+            background: var(--color-primary);
+            color: #fff;
+        }
+        .sap-step .step-label {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .sap-step .step-time {
+            font-size: 10px;
+            color: var(--color-text-tertiary);
+            font-family: var(--font-mono);
+            margin-top: 2px;
+        }
+        .sap-step .step-extra {
+            font-size: 10px;
+            color: var(--color-text-secondary);
+            margin-top: 1px;
+            text-align: center;
+        }
+        .sap-arrow-icon {
+            font-size: 20px;
+            color: var(--color-primary);
+            margin-bottom: 24px;
+            flex-shrink: 0;
+        }
+        .accordion-group {
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+            background: #fff;
+        }
+        .accordion-item {
+            border-bottom: 1px solid var(--color-border-light);
+        }
+        .accordion-item summary {
+            padding: 14px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #FAFBFC;
+        }
+        .accordion-item summary .accordion-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .accordion-item summary .accordion-icon {
+            transition: transform .2s;
+            color: var(--color-text-tertiary);
+            margin-left: auto;
+        }
+        .accordion-item[open] summary .accordion-icon {
+            transform: rotate(90deg);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        thead th {
+            background: #F8FAFC;
+            padding: 11px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--color-border);
+        }
+        tbody tr:nth-child(odd) {
+            background: #FAFBFC;
+        }
+        tbody tr:nth-child(even) {
+            background: #FFFFFF;
+        }
+        tbody tr:hover {
+            background: #EEF4FF;
+        }
+        .progress-stacked {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 160px;
+        }
+        .progress-row {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        .progress-label {
+            font-size: 11px;
+            color: var(--color-text-secondary);
+            width: 32px;
+            flex-shrink: 0;
+        }
+        .progress-bar-wrap {
+            flex: 1;
+            height: 22px;
+            background: #E2E8F0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            transition: width 0.3s;
+        }
+        .progress-fill-danger {
+            background: var(--color-danger);
+        }
+        .progress-fill-warning {
+            background: var(--color-warning);
+        }
+        .progress-fill-success {
+            background: var(--color-success);
+        }
+        .progress-text-inner {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 8px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #1E293B;
+            box-sizing: border-box;
+        }
+        .progress-text-inner span {
+            white-space: nowrap;
+        }
+        .progress-remain {
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+        .log-list {
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .log-item {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+        .log-time {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-tertiary);
+            min-width: 130px;
+        }
+        .log-operator {
+            font-weight: 600;
+            color: var(--color-text-primary);
+            min-width: 60px;
+        }
+        .pagination-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 12px 16px;
+            gap: 8px;
+            font-size: 13px;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 1280px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--color-text-secondary);
+        }
+        .ship-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .ship-table th, .ship-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--color-border-light);
+            text-align: left;
+            vertical-align: middle;
+        }
+        .ship-table th {
+            background: #F8FAFC;
+            font-weight: 600;
+        }
+        .stepper {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            background: white;
+        }
+        .stepper-btn {
+            width: 28px;
+            height: 28px;
+            background: #F8FAFC;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--color-text-primary);
+            border-radius: 4px;
+        }
+        .stepper-btn:hover:not(:disabled) {
+            background: #E2E8F0;
+        }
+        .stepper-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .stepper-input {
+            width: 60px;
+            text-align: center;
+            border: none;
+            padding: 4px 0;
+            font-size: 13px;
+            font-weight: 500;
+            background: white;
+        }
+        .stepper-input:focus {
+            outline: none;
+        }
+        .sync-info-highlight {
+            background: #F0F7FF;
+            border: 1px solid #BFDBFE;
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--color-text-primary);
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            z-index: 999;
+            border: none;
+        }
+        .badge-clickable {
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="page-header">
+            <div class="breadcrumb"><span>借件单管理</span><span class="sep">›</span><span>详情</span><span class="sep">›</span><span class="btn-danger btn-sm"><span class="current">借件单 #1067445427</span>
+            <span style="text-align:center;">【山西太原配件中心库</span>
+            <span class="arrow-symbol">➡</span>
+            <span style="text-align:center;">山西交文直服站·借件人：王锦鑫(90057664)·18890018037】</span></span>		
+            </div>
+            <div class="page-actions">
+                <button class="btn btn-danger btn-sm" title="To开发：
+1.仓管员在意向单未全部发货前+未取消时可见可操作;
+2.必须弹框2次确认">取消</button>
+                <button class="btn btn-warning btn-sm" title="To开发：
+1.审核者在待审核状态+未废弃时可见可操作（待定）">驳回</button>
+                <button class="btn btn-success btn-sm" title="To开发：
+1.同驳回">审批通过</button>
+                <button class="btn btn-outline btn-sm">🖨️ 打印</button>
+				<!-- 替换原来的下拉菜单，改为独立的发货按钮 -->
+                <button class="btn btn-primary btn-sm" id="directShipBtn" title="To开发：
+1.发货者在审核通过后可见可操作">🚚 发货</button>
+            </div>
+        </div>
+
+        <div class="alert-banner">
+            <div class="alert-icon">⚠️</div>
+            <div><span>该借件单已超过归还期限</span> <span class="alert-highlight" style="font-weight:700;font-size:16px;color:#DC2626;background:#FEE2E2;padding:2px 10px;border-radius:4px;">-11 天</span> ，归还期限为 <strong>2026-04-15</strong></div>
+        </div>
+
+        <!-- 单据全生命周期 -->
+        <details class="collapsible-card" open>
+            <summary>
+                <span class="card-title">🔗 单据全生命周期</span>
+                <span class="badge badge-info">共 9 个节点 · 当前处于「待核销」阶段</span>
+                <span class="accordion-icon">▶</span>
+            </summary>
+            <div class="card-body">
+                <div class="vertical-timeline">
+                    <div class="stage-row">
+                        <div class="stage-container">
+                            <span class="stage-label">🔗 借件单.全生命周期</span>
+                            <div class="timeline-node"><div class="node-dot node-dot-completed">✓</div><div class="node-label">待发货</div></div>
+                            <div class="timeline-arrow-container"><span class="arrow-event">SAP已创建交货单
+且SAP已同步拣货任务给WMS</span><span class="arrow-horizontal">→</span><div class="arrow-detail"><span class="arrow-time">2026-04-11 20:49</span><span class="arrow-operator">System</span></div></div>
+                            <div class="timeline-node"><div class="node-dot node-dot-completed">✓</div><div class="node-label">拣配中</div></div>
+                            <div class="timeline-arrow-container"><span class="arrow-event">仓管员部分发货确认：
+SAP返回已发数量、物料与会计凭证号</span><span class="arrow-horizontal">→</span><div class="arrow-detail"><span class="arrow-time">2026-04-11 20:49</span><span class="arrow-operator">李超(90058272) · 仓库主管</span></div></div>
+                            <div class="timeline-node">
+                                <div class="node-dot node-dot-processing">⏳</div>
+                                <div class="node-status">部分发货</div>
+                            </div><div class="timeline-arrow-container"><span class="arrow-event">仓管员全部发货确认：
+SAP返回已发数量、物料与会计凭证号</span><span class="arrow-horizontal">→</span><div class="arrow-detail"><span class="arrow-time">2026-04-11 20:49</span><span class="arrow-operator">李超(90058272) · 仓库主管</span></div></div>
+                            <div class="timeline-node">
+								<div class="timeline-node"><div class="node-dot node-dot-completed">✓<span class="node-corner-badge badge-single">预留库存</span></div><div class="node-label">全部发货</div></div>
+                            </div><div class="timeline-arrow-container"><span class="arrow-horizontal">→</span></div>
+                            <div class="timeline-node">
+								<div class="timeline-node"><div class="node-dot node-dot-completed">✓<span class="node-corner-badge badge-single">锁定库存</span></div><div class="node-label">待收货</div></div>
+                            </div>
+							
+							<div class="timeline-arrow-container"><span class="arrow-event">部分确认收货</span><span class="arrow-horizontal">→</span><div class="arrow-detail"><span class="arrow-time">2026-04-11 20:49</span><span class="arrow-operator">王锦鑫(90057664) · 工程师</span></div></div>
+                            <div class="timeline-node">
+								<div class="timeline-node"><div class="node-dot node-dot-completed">✓<span class="node-corner-badge badge-single">在途库存</span></div><div class="node-label">待全部收货</div></div>
+                            </div>
+							
+							<div class="timeline-arrow-container"><span class="arrow-event">全部确认收货</span><span class="arrow-horizontal">→</span><div class="arrow-detail"><span class="arrow-time">2026-04-11 20:49</span><span class="arrow-operator">王锦鑫(90057664) · 工程师</span></div></div>
+                            <div class="timeline-node">
+								<div class="timeline-node"><div class="node-dot node-dot-completed">✓<span class="node-corner-badge badge-single">在途库存</span></div><div class="node-label">已全部收货</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <!-- 借件物流1 -->
+        <details class="collapsible-card" open>
+            <summary>
+                <span class="card-title">🚚 借件物流1</span>
+                <span class="accordion-icon">▶</span>
+            </summary>
+            <div class="card-body">
+                <div class="logistics-flow">
+                    <div class="logistics-node"><div class="node-icon">🏭</div><div class="node-title">山西太原配件中心库</div><div class="node-person">👤 李超(90058272) · 仓库主管</div><div class="node-time">2026-03-16 16:00:01</div></div>
+                   
+                   <div class="logistics-arrow"><div class="logistics-info">sap发货单号：
+                   <span class="badge badge-warning">待同步</span></div>
+                    <span class="arrow-symbol">➡</span><div class="logistics-info">自提</div></div>
+                    <div class="logistics-node"><div class="node-icon">📍</div><div class="node-title">山西省吕梁市交城县义望村</div><div class="node-person">👤 SYSTEM（系统）</div><div class="node-time">2026-03-16 17:04:26</div></div>
+                </div>
+                <div class="logistics-flow">
+                    <div class="logistics-node"><div class="node-icon">🏭</div><div class="node-title">山西太原配件中心库</div><div class="node-person">👤 李超(90058272) · 仓库主管</div><div class="node-time">2026-03-16 16:00:01</div></div>
+                   
+                   <div class="logistics-arrow"><div class="logistics-info">sap发货单号：<a class="link" style="font-size:15px;" title="sap单号，点击查看详情" onclick="openSapDeliveryDetail('1067445425')">1067445425</a>
+                   <span class="badge badge-info badge-clickable" onclick="openSapSyncInfo('1067445425')" title="点击查看同步详情" >同步中</span></div>
+                    <span class="arrow-symbol">➡</span><div class="logistics-info">自提</div></div>
+                    <div class="logistics-node"><div class="node-icon">📍</div><div class="node-title">山西省吕梁市交城县义望村</div><div class="node-person">👤 SYSTEM（系统）</div><div class="node-time">2026-03-16 17:04:26</div></div>
+                </div>
+                <div class="logistics-flow">
+                    <div class="logistics-node"><div class="node-icon">🏭</div><div class="node-title">山西太原配件中心库</div><div class="node-person">👤 李超(90058272) · 仓库主管</div><div class="node-time">2026-03-16 16:00:01</div></div>
+                    <div class="logistics-arrow"><div class="logistics-info">sap发货单号:<a class="link" style="font-size:15px;" title="sap单号，点击查看详情" onclick="openSapDeliveryDetail('1067445426')">1067445426</a><span class="badge badge-success badge-clickable" onclick="openSapSyncInfo('1067445426')" title="点击查看同步详情" >同步成功</span></div><span class="arrow-symbol">➡</span><div class="logistics-info">跨越物流:<a class="link" style="font-size:15px;" title="1个物流单号可以对应多个sap发货单号" onclick="openLogisticsDetail()">1234567890123456</a></div></div>
+                    <div class="logistics-node"><div class="node-icon">📍</div><div class="node-title">山西省吕梁市交城县义望村</div><div class="node-person">👤 SYSTEM（系统）</div><div class="node-time">2026-03-16 17:04:26</div></div>
+                </div>
+                <div class="logistics-flow">
+                    <div class="logistics-node"><div class="node-icon">🏭</div><div class="node-title">山西太原配件中心库</div><div class="node-person">👤 李超(90058272) · 仓库主管</div><div class="node-time">2026-03-16 16:00:01</div></div>
+                    <div class="logistics-arrow"><div class="logistics-info">sap发货单号:<a class="link" style="font-size:15px;" title="sap单号，点击查看详情" onclick="openSapDeliveryDetail('1067445427')">1067445427</a><span class="badge badge-danger badge-clickable" onclick="openSapSyncInfo('1067445427')" title="点击查看同步详情" >同步失败</span></div><span class="arrow-symbol">➡</span><div class="logistics-info">跨越物流:<a class="link" style="font-size:15px;" title="1个物流单号可以对应多个sap发货单号" onclick="openLogisticsDetail()">1234567890123456</a></div></div>
+                    <div class="logistics-node"><div class="node-icon">📍</div><div class="node-title">山西省吕梁市交城县义望村</div><div class="node-person">👤 SYSTEM（系统）</div><div class="node-time">2026-03-16 17:04:26</div></div>
+                </div>
+                <div style="text-align:center;margin-top:12px;">借件人：王锦鑫(90057664) · 山西交文直服站 · 18890018037</div>
+            </div>
+        </details>
+
+        <!-- 借件物流2 -->
+        <details class="accordion-item" open>
+            <summary><span class="accordion-title">📦 借件物流2</span><span class="accordion-icon">▶</span></summary>
+            <div class="accordion-content">
+                <div style="display:flex;justify-content:flex-end;padding:12px 16px;gap:8px;"><input class="search-input" style="padding:7px 12px;border:1px solid var(--color-border);border-radius:var(--radius-sm);font-size:13px;width:180px;" placeholder="发货单号/物流单号..."><button class="btn btn-outline btn-sm">搜索</button><button class="btn btn-ghost btn-sm">重置</button><button class="btn btn-outline btn-sm">导出</button></div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>SAP发货单号</th>
+                            <th>同步状态</th>
+                            <th>发货状态</th>
+                            <th>发货单号</th>
+                            <th>发货人</th>
+                            <th>发货时间</th>
+                            <th>物流方向</th>
+                            <th>收货人</th>
+                            <th>收货时间</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><a class="link" style="font-size:15px;" onclick="openSapDeliveryDetail('1067445427')" title="点击查看SAP发货单详情">1067445427</a></td>
+                            <td><span class="badge badge-success badge-clickable" onclick="openSapSyncInfo('1067445427')" title="点击查看同步详情">同步成功</span></td>
+                            <td>已收货</td>
+                            <td>-</td><td>李超</td>
+                            <td>2026/3/16 16:00:01</td>
+                            <td>
+							
+							<div class="logistics-arrow">
+								<div class="logistics-info">山西太原配件中心库：</div>
+									<span class="arrow-symbol">➡</span>
+								<div class="logistics-info">山西省吕梁市交城县义望村</div>
+							</div>
+					
+                            </td>
+                            <td>系统</td>
+                            <td>2026/3/16 16:00:01</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><a class="link" style="font-size:15px;" onclick="openSapDeliveryDetail('1067445428')" title="点击查看SAP发货单详情">1067445428</a></td>
+                            <td><span class="badge badge-success badge-clickable" onclick="openSapSyncInfo('1067445428')" title="点击查看同步详情">同步成功</span></td>
+                            <td>运输中</td>
+                            <td><a class="link" style="font-size:15px;" onclick="openLogisticsDetail()" title="点击查看物流详情">1234567890123456</a></td><td>李超</td>
+                            <td>2026/3/17 16:00:01</td>
+                            <td><div class="logistics-arrow">
+								<div class="logistics-info">山西太原配件中心库：</div>
+									<span class="arrow-symbol">➡</span>
+								<div class="logistics-info">山西省吕梁市交城县义望村</div>
+							</div></td>
+                            <td>王锦鑫</td>
+                            <td></td>
+                        </tr></tbody>
+                </table>
+                <div class="pagination-container"><span>共 5 条</span><button class="page-btn" disabled>‹</button><button class="page-btn active">1</button><button class="page-btn" disabled>›</button><span>每页 10 条</span></div>
+            </div>
+        </details>
+
+        <!-- 借件SAP同步信息 -->
+        <details class="collapsible-card" open>
+            <summary>
+                <span class="card-title">🔄 借件SAP同步信息</span>
+                <span class="badge badge-info badge-clickable" onclick="openSapSyncInfo()" title="点击查看SAP同步信息详情">同步中</span>
+                <span class="accordion-icon">▶</span>
+            </summary>
+            <div class="card-body">
+                <div class="sap-steps">
+                    <div class="sap-step done"><div class="step-circle">✓</div><div class="step-label">发货员发起发货</div><div class="step-time">2026-05-10 09:30:00</div><div class="step-extra">张伟(90058272) · 仓库主管</div></div>
+                    <span class="sap-arrow-icon">→</span>
+                    <div class="sap-step done"><div class="step-circle">✓</div><div class="step-label">SAP发货单创建</div><div class="step-time">2026-05-10 10:15:32</div><div class="step-extra">单号: 2067445890</div></div>
+                    <span class="sap-arrow-icon">→</span>
+                    <div class="sap-step active"><div class="step-circle" style="background:var(--color-primary);">⟳</div><div class="step-label">从SAP同步发货完成状态至CRM</div><div class="step-time">进行中...</div><div class="step-extra"><a class="link" onclick="manualSync()">手动同步</a></div></div>
+                    <span class="sap-arrow-icon">→</span>
+                    <div class="sap-step"><div class="step-circle" style="background:#E2E8F0;color:#94A3B8;">...</div><div class="step-label">同步完成</div><div class="step-time">—</div><div class="step-extra">状态：等待中</div></div>
+                </div>
+                <div style="margin-top:16px;padding:12px;background:#EBF3FE;border:1px solid #BFDBFE;border-radius:8px;font-size:13px;">
+                    <span style="font-weight:600;">💡 同步进度</span>
+                    <div style="margin-top:6px;">系统正在将SAP发货信息同步至CRM，预计30秒内完成</div>
+                </div>
+            </div>
+        </details>
+
+        <!-- 配件清单 v0.8 -->
+        <div class="accordion-group">
+            <details class="accordion-item" open>
+                <summary><span class="accordion-title">📦 配件清单（共 5 条记录）</span><span class="accordion-icon">▶</span></summary>
+                <div class="accordion-content">
+                    <div style="display:flex;justify-content:flex-end;padding:12px 16px;gap:8px;"><span class="summary-tag" style="font-size:13px;padding:6px 12px;background:#F8FAFC;border-radius:var(--radius-sm);">总金额 <strong>¥511.00</strong></span><input class="search-input" style="padding:7px 12px;border:1px solid var(--color-border);border-radius:var(--radius-sm);font-size:13px;width:180px;" placeholder="搜索配件..."><button class="btn btn-outline btn-sm">搜索</button><button class="btn btn-ghost btn-sm">重置</button><button class="btn btn-outline btn-sm">导出</button></div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>序号</th><th>配件编码</th><th>配件名称</th><th>单价(元)</th>
+                                <th>数量</th><th>金额(元)</th><th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td><td><a class="link" onclick="openPartDetail('120101050140A')">120101050140A</a></td><td>螺栓M10×30GB16674</td><td>1.00</td>
+                                <td>
+                                    <div class="progress-stacked">
+                                        <div class="progress-row">
+                                            <span class="progress-label">预留</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>预留:0/总借:2</span><span class="progress-remain">余:2</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">发货</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>已发:0/总借:2</span><span class="progress-remain">余:2</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">核销</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>已核:0/应核:0</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="progress-stacked">
+                                        <div class="progress-row">
+                                            <span class="progress-label">预留</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>预留:0/总借:2</span><span class="progress-remain">余:2</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">发货</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>已发:0/总借:2</span><span class="progress-remain">余:2</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">核销</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>已核:0/应核:0</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><button class="btn btn-outline btn-sm" disabled>核销</button></td>
+                            </tr>
+                            <tr>
+                                <td>2</td><td><a class="link" onclick="openPartDetail('120102090043A')">120102090043A</a></td><td>螺母M10GB6177.18</td><td>1.00</td>
+                                <td>
+                                    <div class="progress-stacked">
+                                        <div class="progress-row">
+                                            <span class="progress-label">预留</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>预留:1/总借:2</span><span class="progress-remain">余:1</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">发货</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-warning" style="width:50%;"></div>
+                                                <div class="progress-text-inner"><span>已发:1/总借:2</span><span class="progress-remain">余:1</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">核销</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-success" style="width:100%;"></div>
+                                                <div class="progress-text-inner"><span>已核:1/应核:1</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="progress-stacked">
+                                        <div class="progress-row">
+                                            <span class="progress-label">预留</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>预留:1/总借:2</span><span class="progress-remain">余:1</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">发货</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-warning" style="width:50%;"></div>
+                                                <div class="progress-text-inner"><span>已发:1/总借:2</span><span class="progress-remain">余:1</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">核销</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-success" style="width:100%;"></div>
+                                                <div class="progress-text-inner"><span>已核:1/应核:1</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><button class="btn btn-outline btn-sm" disabled>核销</button></td>
+                            </tr>
+                            <tr>
+                                <td>3</td><td><a class="link" onclick="openPartDetail('61009216')">61009216</a></td><td>储气筒Φ285-45L</td><td>405.00</td>
+                                <td>
+                                    <div class="progress-stacked">
+                                        <div class="progress-row">
+                                            <span class="progress-label">预留</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>预留:1/总借:1</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">发货</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-success" style="width:100%;"></div>
+                                                <div class="progress-text-inner"><span>已发:1/总借:1</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">核销</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>已核:0/应核:1</span><span class="progress-remain">余:1</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="progress-stacked">
+                                        <div class="progress-row">
+                                            <span class="progress-label">预留</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>预留:1/总借:1</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">发货</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-success" style="width:100%;"></div>
+                                                <div class="progress-text-inner"><span>已发:405/总借:405</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">核销</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>已核:0/应核:405</span><span class="progress-remain">余:405</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><button class="btn btn-outline btn-sm">核销</button></td>
+                            </tr>
+                            <tr>
+                                <td>4</td><td><a class="link" onclick="openPartDetail('HQ3513215SQDEX')">HQ3513215SQDEX</a></td><td>储气筒带总成SYM4</td><td>28.00</td>
+                                <td>
+                                    <div class="progress-stacked">
+                                        <div class="progress-row">
+                                            <span class="progress-label">预留</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>预留:2/总借:2</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">发货</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-success" style="width:100%;"></div>
+                                                <div class="progress-text-inner"><span>已发:2/总借:2</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">核销</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-success" style="width:100%;"></div>
+                                                <div class="progress-text-inner"><span>已核:2/应核:2</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="progress-stacked">
+                                        <div class="progress-row">
+                                            <span class="progress-label">预留</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>预留:56/总借:56</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">发货</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-success" style="width:100%;"></div>
+                                                <div class="progress-text-inner"><span>已发:56/总借:56</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">核销</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-success" style="width:100%;"></div>
+                                                <div class="progress-text-inner"><span>已核:56/应核:56</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><button class="btn btn-outline btn-sm" disabled>核销</button></td>
+                            </tr>
+                            <tr>
+                                <td>5</td><td><a class="link" onclick="openPartDetail('KEV011704434')">KEV011704434</a></td><td>储气筒支架3512G20-5</td><td>23.00</td>
+                                <td>
+                                    <div class="progress-stacked">
+                                        <div class="progress-row">
+                                            <span class="progress-label">预留</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>预留:1/总借:2</span><span class="progress-remain">余:1</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">发货</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-warning" style="width:50%;"></div>
+                                                <div class="progress-text-inner"><span>已发:1/总借:2</span><span class="progress-remain">余:1</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">核销</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-success" style="width:100%;"></div>
+                                                <div class="progress-text-inner"><span>已核:1/应核:1</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="progress-stacked">
+                                        <div class="progress-row">
+                                            <span class="progress-label">预留</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-danger" style="width:0%;"></div>
+                                                <div class="progress-text-inner"><span>预留:23/总借:46</span><span class="progress-remain">余:23</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">发货</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-warning" style="width:50%;"></div>
+                                                <div class="progress-text-inner"><span>已发:23/总借:46</span><span class="progress-remain">余:23</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="progress-row">
+                                            <span class="progress-label">核销</span>
+                                            <div class="progress-bar-wrap">
+                                                <div class="progress-fill progress-fill-success" style="width:100%;"></div>
+                                                <div class="progress-text-inner"><span>已核:23/应核:23</span><span class="progress-remain">余:0</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><button class="btn btn-outline btn-sm" disabled>核销</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-container"><span>共 5 条</span><button class="page-btn" disabled>‹</button><button class="page-btn active">1</button><button class="page-btn" disabled>›</button><span>每页 10 条</span></div>
+                </div>
+            </details>
+            <details class="accordion-item" id="writeoff-records">
+                <summary><span class="accordion-title">🔁 关联核销记录（共 4 条记录）</span><span class="accordion-icon">▶</span></summary>
+                <div class="accordion-content">
+                    <table>
+                        <thead><tr><th>序号</th><th>核销单号</th><th>类型</th><th>状态</th><th>提交人</th><th>提交时间</th><th>操作</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td><a class="link" onclick="openWriteOffDetail('HX20260422001947')">HX20260422001947</a></td><td>归还配件</td><td><span class="badge badge-warning">核销中</span></td><td>陈志峰(90078426)</td><td>2026-04-22 11:05:48</td><td>—</td></tr>
+                            <tr><td>2</td><td><a class="link" onclick="openWriteOffDetail('HX20260418001256')">HX20260418001256</a></td><td>归还配件</td><td><span class="badge badge-neutral">作废</span></td><td>李超(90058272)</td><td>2026-04-18 14:10:33</td><td>—</td></tr>
+                            <tr><td>3</td><td><a class="link" onclick="openWriteOffDetail('HX20260415000832')">HX20260415000832</a></td><td>归还配件</td><td><span class="badge badge-neutral">作废</span></td><td>王锦鑫(90057664)</td><td>2026-04-15 09:22:15</td><td>—</td></tr>
+                            <tr><td>4</td><td><a class="link" onclick="openWriteOffDetail('HX20260411000326')">HX20260411000326</a></td><td>归还配件</td><td><span class="badge badge-danger">已驳回</span></td><td>陈志峰(90078426)</td><td>2026-04-11 20:49:08</td><td><button class="btn btn-primary btn-sm">重新提交</button></td></tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-container"><span>共 4 条</span><button class="page-btn" disabled>‹</button><button class="page-btn active">1</button><button class="page-btn" disabled>›</button><span>每页 10 条</span></div>
+                </div>
+            </details>
+            <details class="accordion-item">
+                <summary><span class="accordion-title">📋 审批记录</span><span class="accordion-icon">▶</span></summary>
+                <div class="accordion-content" style="padding:20px 24px;">
+                    <div class="sap-steps">
+                        <div class="sap-step done"><div class="step-circle">✓</div><div class="step-label">提交审批</div><div class="step-time">2026-03-16 10:48:52</div><div class="step-extra">王锦鑫(90057664)</div></div>
+                        <span class="sap-arrow-icon">→</span>
+                        <div class="sap-step done"><div class="step-circle">✓</div><div class="step-label">李超审批</div><div class="step-time">2026-03-16 15:59:54</div><div class="step-extra">仓库主管 · 同意</div></div>
+                        <span class="sap-arrow-icon">→</span>
+                        <div class="sap-step done"><div class="step-circle">✓</div><div class="step-label">审批完成</div><div class="step-time">2026-03-16 15:59:54</div><div class="step-extra">状态：通过</div></div>
+                    </div>
+                </div>
+            </details>
+            <details class="accordion-item">
+                <summary><span class="accordion-title">📝 操作日志（共 5 条记录）</span><span class="accordion-icon">▶</span></summary>
+                <div class="accordion-content">
+                    <div class="log-list">
+                        <div class="log-item"><span class="log-time">2026-03-16 17:04:26</span><span class="log-operator">SYSTEM</span>借件单收货</div>
+                        <div class="log-item"><span class="log-time">2026-03-16 16:00:01</span><span class="log-operator">李超(90058272)</span>借件单发货</div>
+                        <div class="log-item"><span class="log-time">2026-03-16 15:59:54</span><span class="log-operator">李超(90058272)</span>审批通过 · 同意</div>
+                        <div class="log-item"><span class="log-time">2026-03-16 10:48:52</span><span class="log-operator">王锦鑫(90057664)</span>提交审批</div>
+                        <div class="log-item"><span class="log-time">2026-03-16 10:48:49</span><span class="log-operator">王锦鑫(90057664)</span>新增借件单</div>
+                    </div>
+                    <div class="pagination-container"><span>共 5 条</span><button class="page-btn" disabled>‹</button><button class="page-btn active">1</button><button class="page-btn" disabled>›</button><span>每页 10 条</span></div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <a class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="返回顶部">↑</a>
+
+    <!-- 物流详情弹窗 -->
+    <div class="modal-overlay" id="logisticsModal">
+        <div class="modal-content" style="max-width:720px;">
+            <div class="modal-header">
+                <h3>🚚 物流详情</h3>
+                <button class="modal-close" onclick="closeModal('logisticsModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <!-- 物流基本信息 -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+                    <div style="padding:12px;background:#F8FAFC;border-radius:8px;">
+                        <div style="font-size:12px;color:#64748B;margin-bottom:4px;">运单号</div>
+                        <div style="font-weight:600;">YT20260510001588</div>
+                    </div>
+                    <div style="padding:12px;background:#F8FAFC;border-radius:8px;">
+                        <div style="font-size:12px;color:#64748B;margin-bottom:4px;">物流公司</div>
+                        <div style="font-weight:600;">圆通速递</div>
+                    </div>
+                    <div style="padding:12px;background:#F8FAFC;border-radius:8px;">
+                        <div style="font-size:12px;color:#64748B;margin-bottom:4px;">发货仓库</div>
+                        <div style="font-weight:600;">山西太原配件中心库</div>
+                    </div>
+                    <div style="padding:12px;background:#F8FAFC;border-radius:8px;">
+                        <div style="font-size:12px;color:#64748B;margin-bottom:4px;">当前状态</div>
+                        <div style="font-weight:600;"><span class="badge badge-success">已签收</span></div>
+                    </div>
+                </div>
+                
+                <!-- 物流轨迹 -->
+                <div style="margin-bottom:20px;">
+                    <h4 style="font-size:14px;margin-bottom:12px;color:#1E293B;">📍 物流轨迹</h4>
+                    <div style="border-left:2px solid #E2E8F0;padding-left:20px;margin-left:8px;">
+                        <div style="position:relative;padding-bottom:20px;">
+                            <div style="position:absolute;left:-26px;width:12px;height:12px;border-radius:50%;background:#10B981;border:2px solid #fff;box-shadow:0 0 0 2px #A7F3D0;"></div>
+                            <div style="background:#ECFDF5;padding:10px 14px;border-radius:8px;">
+                                <div style="font-weight:600;color:#059669;font-size:13px;">✅ 已签收</div>
+                                <div style="font-size:12px;color:#64748B;margin-top:4px;">2026-05-12 14:32:00</div>
+                                <div style="font-size:12px;color:#475569;margin-top:4px;">快件已签收，签收人是【本人】，签收网点是【山西省吕梁市交城县】</div>
+                            </div>
+                        </div>
+                        <div style="position:relative;padding-bottom:20px;">
+                            <div style="position:absolute;left:-26px;width:12px;height:12px;border-radius:50%;background:#1A6FF5;border:2px solid #fff;"></div>
+                            <div style="background:#EBF3FE;padding:10px 14px;border-radius:8px;">
+                                <div style="font-weight:600;color:#1A6FF5;font-size:13px;">🚚 派送中</div>
+                                <div style="font-size:12px;color:#64748B;margin-top:4px;">2026-05-12 08:15:00</div>
+                                <div style="font-size:12px;color:#475569;margin-top:4px;">【交城县】正在为您派送，揽投员：刘师傅</div>
+                            </div>
+                        </div>
+                        <div style="position:relative;padding-bottom:20px;">
+                            <div style="position:absolute;left:-26px;width:12px;height:12px;border-radius:50%;background:#1A6FF5;border:2px solid #fff;"></div>
+                            <div style="background:#EBF3FE;padding:10px 14px;border-radius:8px;">
+                                <div style="font-weight:600;color:#1A6FF5;font-size:13px;">🏠 到达目的地</div>
+                                <div style="font-size:12px;color:#64748B;margin-top:4px;">2026-05-12 06:48:00</div>
+                                <div style="font-size:12px;color:#475569;margin-top:4px;">快件到达【山西省吕梁市交城县义望村】</div>
+                            </div>
+                        </div>
+                        <div style="position:relative;padding-bottom:20px;">
+                            <div style="position:absolute;left:-26px;width:12px;height:12px;border-radius:50%;background:#1A6FF5;border:2px solid #fff;"></div>
+                            <div style="background:#EBF3FE;padding:10px 14px;border-radius:8px;">
+                                <div style="font-weight:600;color:#1A6FF5;font-size:13px;">📦 到达中转站</div>
+                                <div style="font-size:12px;color:#64748B;margin-top:4px;">2026-05-11 22:15:00</div>
+                                <div style="font-size:12px;color:#475569;margin-top:4px;">快件从【太原转运中心】发出，正在发往【吕梁转运中心】</div>
+                            </div>
+                        </div>
+                        <div style="position:relative;padding-bottom:20px;">
+                            <div style="position:absolute;left:-26px;width:12px;height:12px;border-radius:50%;background:#1A6FF5;border:2px solid #fff;"></div>
+                            <div style="background:#EBF3FE;padding:10px 14px;border-radius:8px;">
+                                <div style="font-weight:600;color:#1A6FF5;font-size:13px;">🏭 已发货</div>
+                                <div style="font-size:12px;color:#64748B;margin-top:4px;">2026-05-10 15:30:00</div>
+                                <div style="font-size:12px;color:#475569;margin-top:4px;">快件从【山西太原配件中心库】发出，承运商【圆通速递】</div>
+                            </div>
+                        </div>
+                        <div style="position:relative;">
+                            <div style="position:absolute;left:-26px;width:12px;height:12px;border-radius:50%;background:#10B981;border:2px solid #fff;box-shadow:0 0 0 2px #A7F3D0;"></div>
+                            <div style="background:#ECFDF5;padding:10px 14px;border-radius:8px;">
+                                <div style="font-weight:600;color:#059669;font-size:13px;">📋 已揽收</div>
+                                <div style="font-size:12px;color:#64748B;margin-top:4px;">2026-05-10 14:20:00</div>
+                                <div style="font-size:12px;color:#475569;margin-top:4px;">快件已揽收</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 收发货信息 -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div style="padding:14px;background:#FEF2F2;border-radius:8px;border:1px solid #FECACA;">
+                        <div style="font-size:12px;color:#DC2626;font-weight:600;margin-bottom:8px;">📤 发货信息</div>
+                        <div style="font-size:13px;color:#1E293B;line-height:1.6;">
+                            <strong>发货仓库：</strong>山西太原配件中心库<br>
+                            <strong>发货地址：</strong>山西省太原市<br>
+                            <strong>发货人：</strong>李超
+                        </div>
+                    </div>
+                    <div style="padding:14px;background:#ECFDF5;border-radius:8px;border:1px solid #A7F3D0;">
+                        <div style="font-size:12px;color:#059669;font-weight:600;margin-bottom:8px;">📥 收货信息</div>
+                        <div style="font-size:13px;color:#1E293B;line-height:1.6;">
+                            <strong>收货地址：</strong>山西省吕梁市交城县义望村<br>
+                            <strong>收货人：</strong>王锦鑫<br>
+                            <strong>联系电话：</strong>188****8037
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 核销单详情弹窗 -->
+    <div class="modal-overlay" id="writeoffModal">
+        <div class="modal-content"><div class="modal-header"><h3>🔁 核销单详情</h3><button class="modal-close" onclick="closeModal('writeoffModal')">✕</button></div><div class="modal-body" id="writeoffModalBody"></div></div>
+    </div>
+    <!-- 配件详情弹窗 -->
+    <div class="modal-overlay" id="partModal">
+        <div class="modal-content"><div class="modal-header"><h3>🔧 配件详情</h3><button class="modal-close" onclick="closeModal('partModal')">✕</button></div><div class="modal-body" id="partDetailContent">配件信息加载中...</div></div>
+    </div>
+    <!-- SAP同步信息弹窗 -->
+    <div class="modal-overlay" id="syncInfoModal">
+        <div class="modal-content" style="max-width:680px;">
+            <div class="modal-header"><h3>🔄 SAP同步信息详情
+                    <span class="badge" id="syncStatusBadge" style="font-size:13px;padding:6px 14px;">同步成功</span></h3><button class="modal-close" onclick="closeModal('syncInfoModal')">✕</button></div>
+            <div class="modal-body" id="syncInfoModalBody"></div>
+        </div>
+    </div>
+    <!-- SAP发货单详情弹窗（新增） -->
+    <div class="modal-overlay" id="sapDeliveryModal">
+        <div class="modal-content" style="max-width:800px;">
+            <div class="modal-header"><h3>📦 SAP发货单详情</h3><button class="modal-close" onclick="closeModal('sapDeliveryModal')">✕</button></div>
+            <div class="modal-body" id="sapDeliveryModalBody"></div>
+        </div>
+    </div>
+	 <!-- 发货模态框（步进器模式） -->
+    <div class="modal-overlay" id="directShipModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>🚚 批量发货 · 选择配件并调整数量</h3><button class="modal-close" onclick="closeModal('directShipModal')">✕</button></div>
+            <div class="modal-body" id="shipModalBody" style="padding:20px;"></div>
+            <div style="padding:16px 20px; border-top:1px solid var(--color-border); text-align:right; gap:12px; display:flex; justify-content:flex-end;">
+                <button class="btn btn-outline" onclick="closeModal('directShipModal')">取消</button>
+                <button class="btn btn-primary" id="confirmShipBtn">确认发货</button>
+            </div>
+        </div>
+    </div>
+    <script>
+
+        function handleShip(t) { alert(`已触发"${t}"`);
+            shipDropdown.classList.remove('show'); }
+
+        function openLogisticsDetail() { document.getElementById('logisticsModal').classList.add('active'); }
+
+        function openWriteOffRecords() { const el = document.getElementById('writeoff-records'); if (el) { el.open = true;
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
+
+        function manualSync() { if (confirm('是否确认手动同步？')) alert('已触发手动同步'); }
+
+        function openWriteOffDetail(doc) {
+            let c = '';
+            if (doc === 'HX20260411000326') c =
+                `<p><strong>核销单号：</strong>HX20260411000326</p><p><strong>核销类型：</strong>归还配件</p><p><strong>状态：</strong>已驳回</p><p><strong>提交人：</strong>陈志峰(90078426)</p><p><strong>驳回原因：</strong>配件实物与清单不符</p>`;
+            else if (doc === 'HX20260422001947') c =
+                `<p><strong>核销单号：</strong>HX20260422001947</p><p><strong>核销类型：</strong>归还配件</p><p><strong>状态：</strong>核销中</p><p><strong>提交人：</strong>陈志峰(90078426)</p>`;
+            else if (doc === 'HX20260418001256') c =
+                `<p><strong>核销单号：</strong>HX20260418001256</p><p><strong>核销类型：</strong>归还配件</p><p><strong>状态：</strong>作废</p><p><strong>提交人：</strong>李超(90058272)</p>`;
+            else if (doc === 'HX20260415000832') c =
+                `<p><strong>核销单号：</strong>HX20260415000832</p><p><strong>核销类型：</strong>归还配件</p><p><strong>状态：</strong>作废</p><p><strong>提交人：</strong>王锦鑫(90057664)</p>`;
+            document.getElementById('writeoffModalBody').innerHTML = c;
+            document.getElementById('writeoffModal').classList.add('active');
+        }
+
+        function openPartDetail(code) {
+            const info = { '120101050140A': '螺栓M10×30GB16674，规格M10×30，材质钢', '120102090043A': '螺母M10GB6177.18，规格M10，表面镀锌',
+                '61009216': '储气筒Φ285-45L，容积45L，工作压力1.0MPa', 'HQ3513215SQDEX': '储气筒带总成SYM4，含支架与密封件',
+                'KEV011704434': '储气筒支架3512G20-5，适配固定' };
+            document.getElementById('partDetailContent').innerHTML =
+                `<p><strong>编码：</strong>${code}</p><p>${info[code] || '暂无详细信息'}</p>`;
+            document.getElementById('partModal').classList.add('active');
+        }
+
+        /**
+         * 打开SAP同步信息弹窗
+         * @param {string} sapDeliveryNo - SAP发货单号
+         */
+        function openSapSyncInfo(sapDeliveryNo) {
+            let html = '';
+            const syncData = getSapSyncData(sapDeliveryNo);
+            // 根据状态动态设置标题中的badge样式
+            const statusBadge = document.getElementById('syncStatusBadge');
+            statusBadge.textContent = syncData.syncStatus;
+            statusBadge.className = 'badge'; // 重置类名
+            if (syncData.syncStatus === '成功' || syncData.syncStatus === '同步成功') {
+                statusBadge.classList.add('badge-success');
+            } else if (syncData.syncStatus === '失败' || syncData.syncStatus === '同步失败') {
+                statusBadge.classList.add('badge-danger');
+            } else if (syncData.syncStatus === '同步中') {
+                statusBadge.classList.add('badge-info');
+            } else if (syncData.syncStatus === '待同步') {
+                statusBadge.classList.add('badge-warning');
+            } else {
+                statusBadge.classList.add('badge-neutral');
+            }
+
+            html += `
+                <div style="margin-bottom:16px;">
+                    <span style="margin-left:10px;font-size:14px;font-weight:600;color:var(--color-text-primary);">SAP发货单号：${sapDeliveryNo}</span>
+                </div>
+                <div class="sap-steps" style="flex-wrap:wrap;gap:6px;">
+                    <div class="sap-step done">
+                        <div class="step-circle">✓</div>
+                        <div class="step-label">发货员发起发货</div>
+                        <div class="step-time">${syncData.step1Time}</div>
+                        <div class="step-extra">${syncData.step1Operator}</div>
+                    </div>
+                    <span class="sap-arrow-icon">→</span>
+                    <div class="sap-step done">
+                        <div class="step-circle">✓</div>
+                        <div class="step-label">SAP发货单创建</div>
+                        <div class="step-time">${syncData.step2Time}</div>
+                        <div class="step-extra">单号: ${sapDeliveryNo}</div>
+                    </div>
+                    <span class="sap-arrow-icon">→</span>
+                    <div class="sap-step done">
+                        <div class="step-circle">✓</div>
+                        <div class="step-label">从SAP同步发货完成状态至CRM</div>
+                        <div class="step-time">${syncData.step3Time}</div>
+                        <div class="step-extra">${ (syncData.syncStatus !== '成功' && syncData.syncStatus !== '同步成功') ? '<a class="link" onclick="manualSync()">手动同步</a>' : '' }</div>
+                    </div>
+                    <span class="sap-arrow-icon">→</span>
+                    <div class="sap-step active">
+                        <div class="step-circle">✓</div>
+                        <div class="step-label">同步完成</div>
+                        <div class="step-time">${syncData.step4Time}</div>
+                        <div class="step-extra">状态：${syncData.syncStatus}</div>
+                    </div>
+                </div>
+                <div class="sync-info-highlight" style="margin-top:18px;">
+                    <span style="font-weight:600;">📋 同步概要</span>
+                    <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+                        <div><strong>SAP发货单号：</strong>${sapDeliveryNo}</div>
+                        <div><strong>同步状态：</strong>${syncData.syncStatus}</div>
+                        <div><strong>发货时间：</strong>${syncData.step2Time}</div>
+                        <div><strong>同步完成时间：</strong>${syncData.step4Time}</div>
+                    </div>
+                </div>
+            `;
+            if (syncData.hasException) {
+                html += `
+                <div style="margin-top:14px;padding:12px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;font-size:13px;">
+                    <span style="font-weight:600;">⚠️ 最新异常记录</span>
+                    <div style="margin-top:6px;">${syncData.exceptionTime} · ${syncData.exceptionDesc}<br><small>错误代码：${syncData.exceptionCode}，${syncData.exceptionResolution}</small></div>
+                </div>`;
+            }
+            document.getElementById('syncInfoModalBody').innerHTML = html;
+            document.getElementById('syncInfoModal').classList.add('active');
+        }
+
+        /**
+         * 获取SAP同步数据
+         * @param {string} sapDeliveryNo - SAP发货单号
+         * @returns {object} 同步数据对象
+         */
+        function getSapSyncData(sapDeliveryNo) {
+            const dataMap = {
+                '1067445424': {
+                    step1Time: '2026-03-16 15:58:00',
+                    step1Operator: '李超(90058272) · 仓库主管',
+                    step2Time: '2026-03-16 16:00:01',
+                    step3Time: '2026-03-16 16:00:01',
+                    step4Time: '—',
+                    syncStatus: '待同步',
+                    hasException: false,
+                    exceptionTime: '',
+                    exceptionDesc: '',
+                    exceptionCode: '',
+                    exceptionResolution: ''
+                },
+                '1067445425': {
+                    step1Time: '2026-03-16 15:58:00',
+                    step1Operator: '李超(90058272) · 仓库主管',
+                    step2Time: '2026-03-16 16:00:01',
+                    step3Time: '2026-03-16 16:00:01',
+                    step4Time: '进行中...',
+                    syncStatus: '同步中',
+                    hasException: false,
+                    exceptionTime: '',
+                    exceptionDesc: '',
+                    exceptionCode: '',
+                    exceptionResolution: ''
+                },
+                '1067445426': {
+                    step1Time: '2026-03-16 15:58:00',
+                    step1Operator: '李超(90058272) · 仓库主管',
+                    step2Time: '2026-03-16 16:00:01',
+                    step3Time: '2026-03-16 16:00:01',
+                    step4Time: '2026-03-16 16:00:01',
+                    syncStatus: '同步成功',
+                    hasException: false,
+                    exceptionTime: '',
+                    exceptionDesc: '',
+                    exceptionCode: '',
+                    exceptionResolution: ''
+                },
+                '1067445427': {
+                    step1Time: '2026-03-16 15:58:00',
+                    step1Operator: '李超(90058272) · 仓库主管',
+                    step2Time: '2026-03-16 16:00:01',
+                    step3Time: '2026-03-16 16:00:01',
+                    step4Time: '2026-03-16 16:00:01',
+                    syncStatus: '同步失败',
+                    hasException: true,
+                    exceptionTime: '2026-03-16 16:05:23',
+                    exceptionDesc: '同步至CRM超时，已自动重试',
+                    exceptionCode: 'TIMEOUT_CRM_001',
+                    exceptionResolution: '重试后成功'
+                },
+                '1067445428': {
+                    step1Time: '2026-03-17 15:55:00',
+                    step1Operator: '李超(90058272) · 仓库主管',
+                    step2Time: '2026-03-17 16:00:01',
+                    step3Time: '2026-03-17 16:00:01',
+                    step4Time: '2026-03-17 16:00:01',
+                    syncStatus: '成功',
+                    hasException: false,
+                    exceptionTime: '',
+                    exceptionDesc: '',
+                    exceptionCode: '',
+                    exceptionResolution: ''
+                }
+            };
+            return dataMap[sapDeliveryNo] || {
+                step1Time: '—',
+                step1Operator: '—',
+                step2Time: '—',
+                step3Time: '—',
+                step4Time: '—',
+                syncStatus: '未知',
+                hasException: false,
+                exceptionTime: '',
+                exceptionDesc: '',
+                exceptionCode: '',
+                exceptionResolution: ''
+            };
+        }
+
+        /**
+         * 打开发货单详情弹窗
+         * @param {string} sapDeliveryNo - SAP发货单号
+         */
+        function openSapDeliveryDetail(sapDeliveryNo) {
+    const deliveryData = getSapDeliveryData(sapDeliveryNo);
+    // 重构模态框标题栏
+    const modalHeader = document.querySelector('#sapDeliveryModal .modal-header');
+    modalHeader.innerHTML = `
+        <div style="display:flex;flex-direction:column;flex:1;">
+            <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-size:16px;font-weight:700;">📦 SAP发货单详情</span>
+                <span style="color:var(--color-text-tertiary);">sap发货单号：${sapDeliveryNo}  发货时间：${deliveryData.shipTime}</span>
+            </div>
+        </div>
+        <button class="modal-close" onclick="closeModal('sapDeliveryModal')">✕</button>
+    `;
+    // 表格内容
+    let html = `
+        <table>
+            <thead>
+                <tr>
+                    <th>序号</th>
+                    <th>配件编码</th>
+                    <th>配件名称</th>
+                    <th>借用数量</th>
+                    <th>发货数量</th>
+                    <th>剩余数量</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+    deliveryData.items.forEach((item, index) => {
+        html += `
+            <tr>
+                <td>${index + 1}</td>
+                <td><a class="link" onclick="openPartDetail('${item.code}')">${item.code}</a></td>
+                <td>${item.name}</td>
+                <td>${item.borrowQty}</td>
+                <td>${item.shipQty}</td>
+                <td>${item.remainQty}</td>
+            </tr>
+        `;
+    });
+    html += `</tbody></table>`;
+    document.getElementById('sapDeliveryModalBody').innerHTML = html;
+    document.getElementById('sapDeliveryModal').classList.add('active');
+}
+
+        /**
+         * 获取发货单详情数据
+         */
+        function getSapDeliveryData(sapDeliveryNo) {
+            const dataMap = {
+                '1067445424': {
+                    logisticsType: '自提',sender: '李超(90058272) · 仓库主管',shipTime: '2026-03-16 16:00:01',
+                    items: [
+                        { code: '120101050140A', name: '螺栓M10×30GB16674', borrowQty: 2, shipQty: 0, remainQty: 2 },
+                        { code: '120102090043A', name: '螺母M10GB6177.18', borrowQty: 2, shipQty: 1, remainQty: 1 }
+                    ]
+                },
+                '1067445425': {
+                    logisticsType: '自提',sender: '李超(90058272) · 仓库主管',shipTime: '2026-03-16 16:00:01',
+                    items: [
+                        { code: '61009216', name: '储气筒Φ285-45L', borrowQty: 1, shipQty: 1, remainQty: 0 },
+                        { code: 'HQ3513215SQDEX', name: '储气筒带总成SYM4', borrowQty: 2, shipQty: 2, remainQty: 0 }
+                    ]
+                },
+                '1067445426': {
+                    logisticsType: '跨越物流',sender: '李超(90058272) · 仓库主管',shipTime: '2026-03-16 16:00:01',
+                    items: [
+                        { code: 'KEV011704434', name: '储气筒支架3512G20-5', borrowQty: 2, shipQty: 1, remainQty: 1 },
+                        { code: '120101050140A', name: '螺栓M10×30GB16674', borrowQty: 2, shipQty: 0, remainQty: 2 }
+                    ]
+                },
+                '1067445427': {
+                    logisticsType: '跨越物流',sender: '李超(90058272) · 仓库主管',shipTime: '2026-03-16 16:00:01',
+                    items: [
+                        { code: '61009216', name: '储气筒Φ285-45L', borrowQty: 1, shipQty: 1, remainQty: 0 },
+                        { code: '120102090043A', name: '螺母M10GB6177.18', borrowQty: 2, shipQty: 1, remainQty: 1 }
+                    ]
+                },
+                '1067445428': {
+                    logisticsType: '跨越物流',sender: '李超(90058272) · 仓库主管',shipTime: '2026-03-17 16:00:01',
+                    items: [
+                        { code: 'KEV011704434', name: '储气筒支架3512G20-5', borrowQty: 2, shipQty: 2, remainQty: 0 },
+                        { code: '120101050140A', name: '螺栓M10×30GB16674', borrowQty: 2, shipQty: 2, remainQty: 0 }
+                    ]
+                }
+            };
+            return dataMap[sapDeliveryNo] || { logisticsType: '未知', items: [] };
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); }));
+		
+		// 基于v0.3展示数据构造零件列表 (用于发货弹窗)
+        const partsData = [
+            { code: '120101050140A', name: '螺栓M10×30GB16674', totalBorrow: 2, reservedQty: 0, shippedQty: 0, price: 1.00 },
+            { code: '120102090043A', name: '螺母M10GB6177.18', totalBorrow: 2, reservedQty: 2, shippedQty: 0, price: 1.00 },
+            { code: '61009216', name: '储气筒Φ285-45L', totalBorrow: 1, reservedQty: 1, shippedQty: 0, price: 405.00 },
+            { code: 'HQ3513215SQDEX', name: '储气筒带总成SYM4', totalBorrow: 2, reservedQty: 1, shippedQty: 0, price: 28.00 },
+            { code: 'KEV011704434', name: '储气筒支架3512G20-5', totalBorrow: 2, reservedQty: 2, shippedQty: 0, price: 23.00 }
+        ];
+        // 计算可发货数量 = 预留数 - 已发数
+        partsData.forEach(p => { p.availableToShip = Math.max(0, p.reservedQty - p.shippedQty); p.remainTotal = p.totalBorrow - p.shippedQty; });
+
+        // 步进器工厂函数
+        function createStepper(currentVal, maxVal, onValueChange) {
+            const container = document.createElement('div');
+            container.className = 'stepper';
+            const minusBtn = document.createElement('button');
+            minusBtn.textContent = '-';
+            minusBtn.className = 'stepper-btn';
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = currentVal;
+            input.className = 'stepper-input';
+            const plusBtn = document.createElement('button');
+            plusBtn.textContent = '+';
+            plusBtn.className = 'stepper-btn';
+            const updateValue = (newVal) => {
+                let val = Math.min(maxVal, Math.max(0, parseInt(newVal) || 0));
+                input.value = val;
+                if(onValueChange) onValueChange(val);
+                minusBtn.disabled = (val <= 0);
+                plusBtn.disabled = (val >= maxVal);
+            };
+            minusBtn.addEventListener('click', () => updateValue(parseInt(input.value) - 1));
+            plusBtn.addEventListener('click', () => updateValue(parseInt(input.value) + 1));
+            input.addEventListener('change', () => updateValue(parseInt(input.value)));
+            updateValue(currentVal);
+            container.appendChild(minusBtn);
+            container.appendChild(input);
+            container.appendChild(plusBtn);
+            return { container, input, updateValue };
+        }
+		
+		// 打开发货弹窗并渲染动态表格
+        function openDirectShipModal() {
+            const modalBody = document.getElementById('shipModalBody');
+            if(!modalBody) return;
+            let html = `
+                <div style="background:#F9FAFB; padding:14px 16px; border-radius:12px; margin-bottom:24px; display:flex; flex-wrap:wrap; gap:24px;">
+                    <div><strong>📄 借件单号：</strong>1067445427</div>
+                    <div><strong>👤 借件人：</strong>王锦鑫(90057664) · 服务顾问</div>
+                    <div><strong>✅ 审核状态：</strong><span class="badge badge-success">审核通过</span></div>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="ship-table" style="width:100%;">
+                        <thead><tr><th style="width:40px;"><input type="checkbox" id="checkAllShip"></th><th>序号</th><th>配件编码</th><th>配件名称</th><th>借件总数</th><th>剩余可借</th><th>已预留数</th><th>已发数</th><th>本次可发(≤预留)</th><th>本次发货数</th></tr></thead>
+                        <tbody id="shipPartsList"></tbody>
+                    </table>
+                </div>
+                <div class="sync-info-highlight"><span>💡 步进器可调节数量，本次发货数不能超过可发数量；仅勾选并数量>0的配件将提交发货。</span></div>
+            `;
+            modalBody.innerHTML = html;
+            const tbody = document.getElementById('shipPartsList');
+            if(!tbody) return;
+            const rowsData = [];
+            partsData.forEach((part, idx) => {
+                const maxShip = part.availableToShip;
+                const defaultVal = maxShip;
+                const tr = document.createElement('tr');
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.className = 'ship-item-checkbox';
+                checkbox.disabled = (maxShip <= 0);
+                if(maxShip > 0) checkbox.checked = true;
+                let currentShipVal = defaultVal;
+                const { container, updateValue } = createStepper(defaultVal, maxShip, (newVal) => {
+                    currentShipVal = newVal;
+                    if(newVal === 0) { checkbox.checked = false; checkbox.disabled = true; }
+                    else { if(maxShip > 0) { checkbox.disabled = false; if(!checkbox.checked) checkbox.checked = true; } }
+                });
+                const tdCheck = document.createElement('td'); tdCheck.appendChild(checkbox);
+                const tdIdx = document.createElement('td'); tdIdx.innerText = (idx+1).toString();
+                const tdCode = document.createElement('td'); tdCode.innerText = part.code;
+                const tdName = document.createElement('td'); tdName.innerText = part.name;
+                const tdTotal = document.createElement('td'); tdTotal.innerText = part.totalBorrow;
+                const tdRemain = document.createElement('td'); tdRemain.innerText = part.remainTotal;
+                const tdReserved = document.createElement('td'); tdReserved.innerText = part.reservedQty;
+                const tdShipped = document.createElement('td'); tdShipped.innerText = part.shippedQty;
+                const tdMax = document.createElement('td'); tdMax.innerText = maxShip;
+                const tdStepper = document.createElement('td'); tdStepper.appendChild(container);
+                tr.appendChild(tdCheck); tr.appendChild(tdIdx); tr.appendChild(tdCode); tr.appendChild(tdName);
+                tr.appendChild(tdTotal); tr.appendChild(tdRemain); tr.appendChild(tdReserved); tr.appendChild(tdShipped); tr.appendChild(tdMax); tr.appendChild(tdStepper);
+                tbody.appendChild(tr);
+                rowsData.push({ checkbox, partCode: part.code, getVal: () => currentShipVal, maxShip });
+                checkbox.addEventListener('change', () => {});
+            });
+            const checkAll = document.getElementById('checkAllShip');
+            if(checkAll) checkAll.addEventListener('change', (e) => { document.querySelectorAll('#shipPartsList .ship-item-checkbox').forEach(cb => { if(!cb.disabled) cb.checked = e.target.checked; }); });
+            document.getElementById('directShipModal').classList.add('active');
+            const confirmBtn = document.getElementById('confirmShipBtn');
+            const newConfirm = confirmBtn.cloneNode(true);
+            confirmBtn.parentNode.replaceChild(newConfirm, confirmBtn);
+            newConfirm.addEventListener('click', () => confirmShipment(rowsData));
+        }
+
+        function confirmShipment(rowsData) {
+            const selected = [];
+            const allRows = document.querySelectorAll('#shipPartsList tr');
+            allRows.forEach((row, idx) => {
+                const cb = row.querySelector('.ship-item-checkbox');
+                if(cb && cb.checked) {
+                    const stepperContainer = row.querySelector('.stepper');
+                    const inputVal = stepperContainer?.querySelector('.stepper-input')?.value;
+                    let shipQty = parseInt(inputVal) || 0;
+                    const partCode = row.cells[2]?.innerText || '';
+                    if(shipQty > 0) selected.push({ code: partCode, shipQty });
+                }
+            });
+            if(selected.length === 0) { alert('请勾选要发货的配件，并且本次发货数量大于0'); return; }
+            let summary = selected.map(s => `${s.code} 发货 ${s.shipQty} 件`).join('\n');
+            alert(`已提交发货申请:\n${summary}\n实际业务将触发后端发货流程。`);
+            closeModal('directShipModal');
+        }
+		
+        document.addEventListener('DOMContentLoaded', () => {
+            const shipBtn = document.getElementById('directShipBtn');
+            if(shipBtn) shipBtn.addEventListener('click', openDirectShipModal);
+            document.querySelectorAll('.modal-overlay').forEach(modal => { modal.addEventListener('click', (e) => { if(e.target === modal) modal.classList.remove('active'); }); });
+        });
+    </script>
+</body>
+</html>
